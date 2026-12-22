@@ -7,6 +7,12 @@ nuScenes, KITTI and Waymo v2.
 **Result (nuScenes, 23 held-out scenes):** BEVFusion with track refinement reaches mAP 0.677 / NDS 0.729
 ([full report](eval/report/REPORT.md)).
 
+## Demo
+
+[![AutoLabel 3D demo: reviewing 3D boxes on a LiDAR scene](docs/demo/preview.jpg)](https://drive.google.com/file/d/16Vkgfg2LcUbXzHQsgGdANmrhtzWqzN2X/view)
+
+[Watch the demo (3 min)](https://drive.google.com/file/d/16Vkgfg2LcUbXzHQsgGdANmrhtzWqzN2X/view) or [download it from this repo](docs/demo/autolabel_3d_demo.mp4).
+
 ## About this copy
 
 This is a cleaned copy of a private team repository built by a team of 4 in the VinUni AI20K Build Phase, Cohort 4.
@@ -36,7 +42,7 @@ Giao diện thật từng bước (đăng nhập → dự án → frame → duy�
 Kiến trúc: [ARCHITECTURE.md](ARCHITECTURE.md) và [docs/architecture_diagram.md](docs/architecture_diagram.md).
 
 - **Live URL:** [AutoLabel 3D](https://cdanh0301.github.io/AutoLabel-Landing-Page/)
-- **Video Demo:** https://drive.google.com/drive/folders/13gDu0Ez1mR1st07yARV_nnoBUPUZblZ6
+- **Video Demo:** https://drive.google.com/file/d/16Vkgfg2LcUbXzHQsgGdANmrhtzWqzN2X/view
 - **Báo cáo kiểm thử:** [eval/results/report.md](eval/results/report.md)
 
 ## Workflow
