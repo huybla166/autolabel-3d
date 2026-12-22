@@ -147,12 +147,16 @@ async def test_auth_required_blocks_anonymous(api, user_store, monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_settings_and_relabel_are_per_user(api, user_store, project, manager):
+async def test_settings_and_relabel_are_per_user(api, user_store, project, manager, monkeypatch):
     """Mỗi người một bộ cài đặt; "Áp dụng lại" chỉ đụng frame giao cho người bấm hoặc chưa giao."""
     from src.api import routes
     from src.services import jobs, ui_settings
+    from src.services.detectors import DetectorEnsemble
 
     pid, url = project.id, f"/p/{project.id}/api/v1/settings"
+    # Dùng detector demo như lúc tạo dự án: test không cần requirements-ml.txt (ultralytics, trọng số)
+    demo = DetectorEnsemble(manager.config_loader(), manager.store(pid).root / "cache" / "detections")
+    monkeypatch.setattr(routes, "get_ensemble", lambda request=None: demo)
     kien = (await api.post("/api/v1/auth/register", json={"email": "k@x.vn", "name": "Kiên", "password": "secret1"})).json()
     inv = (await api.post(f"/api/v1/projects/{pid}/invites", json={"email": "d@x.vn", "role": "annotator"})).json()
     store = manager.store(pid)
