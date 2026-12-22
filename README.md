@@ -21,10 +21,6 @@ fine-tuned weights are not included, so some documents may mention files that ar
 Released under the original [MIT License](LICENSE); third-party code keeps its own license
 (for example `tools3d/third_party/mmdet3d_bevfusion/LICENSE`).
 
-**My part (Pham Quang Huy):** first version of the 2D auto-label pipeline and the LangGraph QA agent, the three-stream label
-QC module (`src/services/qc/`), SAM 2.1 (ONNX) click-to-box integration, evaluation of the VLM QA step, regression testing,
-and public deployment through Cloudflare Tunnel.
-
 ---
 
 The original documentation follows (in Vietnamese).
