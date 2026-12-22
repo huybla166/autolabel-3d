@@ -1,0 +1,88 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (never commit large data)
+data/
+autolabel_subset/
+autolabel_subset.zip
+*.db
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# Test coverage
+htmlcov/
+.coverage
+coverage.xml
+
+# Docker
+docker-compose.override.yml
+
+# Node (frontend)
+node_modules/
+.next/
+out/
+.nuxt/
+
+# Build
+*.pyc
+*.pyo
+
+# AI logs — tracked structure, ignored content
+.ai-log/*.jsonl
+.ai-log/archive/
+
+# nuScenes + model weights (lớn, không commit; tải bằng python scripts/download_weights.py)
+v1.0-mini*/
+*.tgz
+*.pt
+weights/
+# Dataset tải về (archive.zip của Kaggle ~33 GB) và gói scene đóng bằng scripts/pack_nuscenes_subset.py
+*.zip
+
+# Text encoder YOLOE do ultralytics tự tải về thư mục chạy
+mobileclip*.ts
+
+# Fine-tune 2D (tools2d/): kết quả huấn luyện của Ultralytics, dataset YOLO đổi từ nuImages, cache chấm
+runs/
+data/cache_eval2d/
+
+# Phần 3D: môi trường mmdet3d riêng, trọng số, info, dự đoán đầy đủ (chỉ eval/results/det3d/ được commit)
+.venv-mm3d/
+tools3d/work/
+tools3d/work*/
+*.pth
+# Bản clone repo DAM4SAM + checkpoint SAM 2.1 (tools2d/dam4sam.py)
+tools2d/DAM4SAM/
+
+# Server + tunnel công khai (scripts/start_public.ps1): PID, link, log
+.runtime/public/

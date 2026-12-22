@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoLabel 3D — Gán nhãn</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="ui-flow.css?v=3d74">
+  <link rel="stylesheet" href="styles.css?v=3d74">
+</head>
+
+<body class="workspace-page">
+
+  <!-- Top Navigation Bar (Unified with AutoLabel Suite) -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="projects.html" class="logo" style="margin-right: 6px;">
+        <i class="ri-box-3-fill logo-icon"></i>
+        <span>AutoLabel</span>
+      </a>
+      <nav class="nav topbar-nav">
+        <a href="projects.html" class="nav-item">Dự án</a>
+        <a href="frames.html" class="nav-item">Frame</a>
+        <a href="export.html" class="nav-item">Xuất dữ liệu</a>
+      </nav>
+
+      <a id="project-link" class="project-link hidden" href="/ui/projects.html" title="Danh sách dự án">← Dự án <b id="project-name"></b></a>
+
+      <!-- Quick Action Icons -->
+      <div class="top-actions"></div>
+    </div>
+
+    <!-- Right Tools & Mode Selection -->
+    <div class="topbar-right">
+      <div class="export-menu-wrap hidden" id="export-menu-wrap">
+        <button class="top-btn-icon" id="btn-export-menu" type="button" aria-haspopup="menu" aria-expanded="false"
+          title="Xuất nhãn các frame đã duyệt" style="width: auto; padding: 0 10px; gap: 5px; font-weight: 500; font-size: 13px;">
+          <i class="ri-download-2-line"></i><span>Xuất</span><i class="ri-arrow-down-s-line"></i>
+        </button>
+        <div class="export-menu hidden" id="export-menu" role="menu"></div>
+      </div>
+      <button class="top-btn-icon" id="btn-shortcuts" title="Phím tắt (?)" onclick="toggleShortcutsModal()" style="width: auto; padding: 0 10px; gap: 5px; font-weight: 500; font-size: 13px;">
+        <i class="ri-keyboard-line"></i>
+        <span>Phím tắt</span>
+      </button>
+      <button class="top-btn-icon" id="btn-guide" title="Hướng dẫn gán nhãn" onclick="toggleGuideModal()" style="width: auto; padding: 0 10px; gap: 5px; font-weight: 500; font-size: 13px;">
+        <i class="ri-book-open-line"></i>
+        <span>Hướng dẫn</span>
+      </button>
+      <button class="top-btn-icon" id="btn-fullscreen" title="Toàn màn hình" onclick="toggleFullscreen()"><i
+          class="ri-fullscreen-line"></i></button>
+
+      <!-- Một thanh tab duy nhất: bấm nút nào là sang màn hình của nút đó. Ảnh / Video / 3D là ba màn hình duyệt. -->
+      <nav class="tabs" role="tablist">
+        <button class="mode active" data-mode="image" role="tab" title="Gán nhãn từng ảnh">🖼 Ảnh</button>
+        <button class="mode" data-mode="video" role="tab" title="Gán nhãn video và lan truyền nhãn">🎞 Video</button>
+        <button class="mode" data-mode="3d" role="tab" title="Duyệt box 3D trên LiDAR và camera">🧊 3D</button>
+        <button class="tab active hidden" data-tab="review" role="tab" aria-hidden="true" tabindex="-1">Review</button>
+        <button class="tab dev-only hidden" data-tab="log" role="tab">Log</button>
+        <button class="tab dev-only hidden" data-tab="qc" role="tab">QC</button>
+        <button class="tab dev-only hidden" data-tab="metrics" role="tab">Metrics</button>
+      </nav>
+      <button class="tab settings-btn" data-tab="settings" id="btn-settings" title="Cài đặt"><i class="ri-settings-3-line"></i></button>
+
+      <!-- Reviewer Profile -->
+      <div class="user-profile topbar-user-profile" title="Người duyệt hiện tại">
+        <i class="ri-user-line avatar-icon"></i>
+        <input id="reviewer" type="text" maxlength="40" value="" placeholder="Tên người duyệt" class="reviewer-inline-input" title="Đổi tên người duyệt">
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workstation Layout -->
+  <main id="tab-review" class="tab-panel workstation-layout">
+
+    <!-- Left Vertical Icon Toolbar -->
+    <aside class="left-toolbar">
+      <button class="tool-btn active" id="tool-select" title="Chọn (Esc)">
+        <i class="ri-cursor-fill"></i>
+      </button>
+      <div class="tool-divider"></div>
+      <button class="tool-btn" id="tool-rect" title="Vẽ box (B)">
+        <i class="ri-checkbox-blank-line"></i>
+      </button>
+      <div class="tool-divider"></div>
+      <button class="tool-btn active" id="tool-tags" title="Hiện/ẩn tên nhãn">
+        <i class="ri-price-tag-3-line"></i>
+      </button>
+      <button class="tool-btn" id="tool-fit" title="Vừa khung (Ctrl+0)">
+        <i class="ri-aspect-ratio-line"></i>
+      </button>
+      <div class="tool-divider"></div>
+      <button class="tool-btn active" id="tool-queue" title="Danh sách frame" onclick="toggleQueuePanel()">
+        <i class="ri-list-check-2"></i>
+      </button>
+    </aside>
+
+    <!-- Collapsible Queue Drawer for Frames / Videos -->
+    <aside class="queue queue-drawer" id="queue-panel">
+      <div class="queue-drawer-header">
+        <div class="flex justify-between align-center">
+          <strong class="text-sm font-semibold" style="display: flex; align-items: center; gap: 6px;">
+            <i class="ri-list-check-2" style="color: var(--primary);"></i> Danh sách frame
+          </strong>
+          <button class="btn-icon-xs" onclick="toggleQueuePanel()" title="Thu gọn"><i class="ri-close-line"></i></button>
+        </div>
+        <div class="mt-2 flex gap-1">
+          <select id="queue-sort" class="form-select-sm" title="Sắp xếp">
+            <option value="order">Theo thứ tự</option>
+            <option value="risk">Khó nhất trước</option>
+          </select>
+        </div>
+      </div>
+      <div class="queue-filter" id="queue-filter">
+        <button data-status="" class="chip active">Tất cả</button>
+        <button data-status="auto" class="chip">Chưa mở</button>
+        <button data-status="editing" class="chip">Đang sửa</button>
+        <button data-status="approved" class="chip">Đã duyệt</button>
+        <button data-status="rejected" class="chip">Bị trả lại</button>
+      </div>
+      <ul id="queue-list" class="queue-list drawer-list"></ul>
+    </aside>
+
+    <aside class="queue hidden" id="video-panel">
+      <div class="panel-head">
+        <h2>Video</h2>
+        <button id="btn-upload" class="btn btn-ghost btn-sm"
+          title="Tải video lên để gán nhãn tự động">⬆ Tải video lên</button>
+        <input id="upload-input" type="file"
+          accept="video/mp4,video/quicktime,video/x-msvideo,video/x-matroska,video/webm,.mp4,.mov,.avi,.mkv,.webm"
+          hidden>
+      </div>
+      <p class="muted panel-note">Mỗi scene là một video. Video tải lên được cắt 10 fps, keyframe 2 fps.</p>
+      <ul id="video-list" class="queue-list"></ul>
+    </aside>
+
+    <!-- Center Workspace & Canvas -->
+    <section class="workspace">
+      <!-- Minimalist Status & Zoom Toolbar -->
+      <div class="toolbar">
+        <div class="frame-title">
+          <strong id="frame-id">—</strong>
+          <span id="frame-status" class="status-pill"></span>
+          <span class="timer hidden" title="Thời gian duyệt">⏱ <span id="timer">0:00</span></span>
+          <span class="muted detector" id="frame-detectors"></span>
+        </div>
+        <div class="toolbar-actions">
+          <label class="toggle" id="lidar-toggle"><input type="checkbox" id="show-lidar"> LiDAR <kbd>L</kbd></label>
+          <label class="toggle" title="Box độ tin cậy thấp, bấm để nhận"><input type="checkbox" id="show-sugg" checked> Gợi ý <span id="sugg-count"></span></label>
+          <label class="toggle score-filter" title="Box dưới ngưỡng bị ẩn và bỏ đi khi duyệt frame">Độ tin cậy ≥
+            <input type="range" id="min-score" min="0" max="1" step="0.05" value="0.3"><span id="min-score-val" class="mono">0.30</span><span id="min-score-count" class="muted"></span></label>
+          <label class="toggle model-pick" title="Mô hình 2D. Đổi sẽ gán nhãn lại các frame chưa mở">Mô hình
+            <select id="model2d" class="model-select"></select></label>
+          <button id="btn-click" class="btn btn-ghost" title="Bấm vào đối tượng để tạo box (M)">✨ Chọn thông minh <kbd>M</kbd></button>
+        </div>
+      </div>
+
+      <!-- Canvas -->
+      <div class="stage-row" id="stage-row">
+        <div class="canvas-wrap" id="canvas-wrap">
+          <div id="drop-hint" class="drop-hint hidden">Thả ảnh vào đây để gán nhãn</div>
+          <div id="canvas-scroll" class="canvas-scroll"><canvas id="canvas"></canvas></div>
+          <div id="edit-bar" class="edit-bar hidden">
+            <span id="edit-hint">Kéo góc hoặc cạnh để chỉnh box</span>
+            <select id="add-class" class="hidden"></select>
+            <button id="edit-save" class="btn btn-primary">Lưu box</button>
+            <button id="sugg-dismiss" class="btn btn-ghost hidden" title="Bỏ gợi ý này">Bỏ gợi ý</button>
+            <button id="edit-cancel" class="btn btn-ghost">Huỷ</button>
+          </div>
+          <div id="empty-state" class="empty-state">
+            <p>Chưa có frame nào.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Timeline (for scene mode) -->
+      <section id="timeline-panel" class="timeline-panel hidden">
+        <div class="timeline-head">
+          <strong id="timeline-title">Timeline</strong>
+          <span class="muted" id="timeline-meta"></span>
+          <span id="video-controls" class="video-controls">
+            <button id="btn-first" class="btn btn-ghost btn-sm" title="Frame đầu">⏮</button>
+            <button id="btn-prev" class="btn btn-ghost btn-sm" title="Frame trước (P)">◀</button>
+            <button id="btn-play" class="btn btn-ghost btn-sm" title="Phát (Space)">▶ Phát</button>
+            <button id="btn-next" class="btn btn-ghost btn-sm" title="Frame sau (N)">▶</button>
+            <button id="btn-last" class="btn btn-ghost btn-sm" title="Frame cuối">⏭</button>
+            <select id="prop-preset" class="model-select" title="Cách lan truyền"></select>
+            <button id="btn-propagate" class="btn btn-ghost btn-sm" title="Tự lan truyền khi duyệt frame. Bấm để chạy lại" disabled>↦ Lan truyền <kbd>T</kbd></button>
+            <span id="prop-job" class="prop-job hidden" role="status"></span>
+          </span>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </section>
+
+      <!-- Filmstrip (temporal consistency) -->
+      <div class="filmstrip-head" id="filmstrip-head">
+        <span>Theo thời gian</span>
+        <span class="muted" id="film-caption">Chọn một đối tượng để xem qua các frame</span>
+      </div>
+      <div class="filmstrip" id="filmstrip"></div>
+    </section>
+
+    <!-- Right Sidebar: Objects, Labels, Issues & Actions -->
+    <aside class="review-panel right-sidebar">
+      <div id="reject-banner" class="reject-banner hidden" role="status"></div>
+
+      <!-- Top Tabs -->
+      <div class="sidebar-tabs">
+        <button class="tab-btn active" data-tab-name="objects">Đối tượng</button>
+        <button class="tab-btn" data-tab-name="labels">Nhãn</button>
+      </div>
+
+      <!-- Header row: Items count, Sort by -->
+      <div class="items-control-row">
+        <span class="items-count">Tổng: <span id="totalItemsCount">0</span></span>
+        <div class="sort-wrap">
+          <span>Sắp xếp</span>
+          <select id="objSortSelect" class="sidebar-select">
+            <option value="id-asc">ID tăng dần</option>
+            <option value="risk">Mức rủi ro</option>
+            <option value="id-desc">ID giảm dần</option>
+          </select>
+        </div>
+        <div class="items-quick-icons">
+          <button class="side-icon-btn" id="btnQuickLockAll" title="Khóa tất cả"><i class="ri-lock-line"></i></button>
+          <button class="side-icon-btn" id="btnQuickHideAll" title="Ẩn tất cả"><i class="ri-eye-line"></i></button>
+          <button class="side-icon-btn" id="btnQuickFilter" title="Lọc theo độ tin cậy"><i class="ri-filter-line"></i></button>
+        </div>
+      </div>
+
+      <!-- Objects Scroll Container -->
+      <div class="review-scroll objects-scroll" id="review-scroll">
+        <div class="risk-summary" id="risk-summary"></div>
+        <section class="group group-qc hidden" id="qc-section">
+          <h3><span class="qc-mark">QC</span>Nhãn cuối <small>sửa hoặc xác nhận trước khi duyệt</small> <span class="count" id="count-qc">0</span></h3>
+          <div id="list-qc"></div>
+        </section>
+
+        <!-- High Risk -->
+        <section id="sweep-panel" class="group group-sweep hidden" aria-live="polite"></section>
+
+        <!-- High Risk -->
+        <section class="group group-high">
+          <div id="list-high"></div>
+          <span class="count hidden" id="count-high">0</span>
+        </section>
+
+        <!-- Medium Risk -->
+        <section class="group group-medium">
+          <div id="list-medium"></div>
+          <span class="count hidden" id="count-medium">0</span>
+        </section>
+
+        <!-- Low Risk -->
+        <section class="group group-low">
+          <button id="toggle-low" class="linklike" aria-expanded="true" style="display: none;"></button>
+          <button id="btn-approve-low" class="btn btn-good wide" style="margin-bottom: 8px;">✓ Duyệt hết rủi ro thấp
+            <kbd>A</kbd></button>
+          <div id="list-low"></div>
+          <span class="count hidden" id="count-low">0</span>
+        </section>
+
+        <!-- Done / Processed -->
+        <section class="group group-done">
+          <div id="list-done" class="done-list"></div>
+          <span class="count hidden" id="count-done">0</span>
+        </section>
+      </div>
+
+      <!-- Labels Tab Content -->
+      <div class="review-scroll labels-scroll hidden" id="labels-scroll">
+        <div class="labels-list-wrap" id="labels-list-wrap" style="padding: 12px;"></div>
+      </div>
+
+      <!-- Issues Tab Content -->
+      <div class="review-scroll issues-scroll hidden" id="issues-scroll">
+        <div class="issues-list-wrap" id="issues-list-wrap" style="padding: 12px;"></div>
+      </div>
+      <!-- Appearance Collapsible Section -->
+      <div class="appearance-box">
+        <div class="appearance-head" onclick="toggleAppearanceBox()">
+          <div class="flex align-center gap-1">
+            <i class="ri-arrow-down-s-line" id="appearanceArrowIcon"></i>
+            <strong>Hiển thị</strong>
+          </div>
+        </div>
+        <div class="appearance-content" id="appearanceContent">
+          <div class="color-by-row">
+            <span class="text-xs text-gray">Màu theo</span>
+            <div class="segmented-btn-group" id="colorModeGroup">
+              <button class="seg-btn active" data-color-mode="label">Nhãn</button>
+              <button class="seg-btn" data-color-mode="group">Nhóm</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Foot: Progress, Reject box, Actions, Shortcuts -->
+      <div class="review-foot sidebar-foot">
+        <div class="progress"><div id="progress-bar"></div></div>
+        <div id="reject-box" class="reject-box hidden">
+          <textarea id="reject-reason" rows="2" maxlength="500" placeholder="Lý do trả lại (bắt buộc), vd. sót xe bên trái, box #3 sai lớp"></textarea>
+          <div class="reject-actions">
+            <button id="reject-cancel" class="btn btn-ghost btn-sm" type="button">Huỷ</button>
+            <button id="reject-send" class="btn btn-del btn-sm" type="button">Trả lại frame</button>
+          </div>
+        </div>
+        <div class="foot-row">
+          <span id="progress-text" class="muted text-xs"></span>
+          <span class="foot-actions">
+            <button id="btn-undo" class="btn btn-ghost btn-sm" title="Hoàn tác (Ctrl+Z)" disabled>↶</button>
+            <button id="btn-redo" class="btn btn-ghost btn-sm" title="Làm lại (Ctrl+Y)" disabled>↷</button>
+            <button id="btn-reject" class="btn btn-ghost btn-sm" title="Trả lại frame kèm lý do (R)">Trả lại</button>
+            <button id="btn-approve-frame" class="btn btn-primary" style="padding: 6px 14px; font-size: 12px;">Duyệt frame <kbd>Enter</kbd></button>
+          </span>
+        </div>
+        <div class="shortcuts">
+          <kbd>K</kbd> giữ · <kbd>D</kbd> xoá · <kbd>E</kbd> sửa box · <kbd>A</kbd> duyệt lô · <kbd>N</kbd> frame sau · <a href="javascript:void(0)" onclick="toggleShortcutsModal()">tất cả phím <kbd>?</kbd></a>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- ===== Review 3D ===== -->
+  <main id="tab-review3d" class="tab-panel review-layout hidden">
+    <aside class="queue">
+      <div class="panel-head"><h2>Mô hình 3D</h2></div>
+      <div class="m3-model-box">
+        <select id="m3-model" title="Mô hình 3D"></select>
+        <div id="m3-model-info" class="muted m3-model-info"></div>
+      </div>
+      <div class="panel-head">
+        <h2>Keyframe</h2>
+        <select id="m3-sort" title="Sắp xếp">
+          <option value="order">Theo thứ tự</option>
+          <option value="risk">Khó nhất trước</option>
+        </select>
+      </div>
+      <ul id="m3-queue" class="queue-list"></ul>
+    </aside>
+
+    <section class="workspace">
+      <div class="toolbar">
+        <div class="frame-title">
+          <strong id="m3-frame-id">—</strong>
+          <span id="m3-status" class="status-pill"></span>
+          <span class="timer hidden" title="Thời gian duyệt">⏱ <span id="m3-timer">0:00</span></span>
+        </div>
+        <div class="toolbar-actions">
+          <label class="toggle score-filter" title="Ẩn box có độ tin cậy thấp">Độ tin cậy ≥
+            <input type="range" id="m3-min-score" min="0" max="1" step="0.05" value="0"><span id="m3-min-score-val" class="mono">0.00</span><span id="m3-min-score-count" class="muted"></span></label>
+          <label class="toggle" title="Ảnh 6 camera nhìn từ trên, chỉ khớp ở mặt đường"><input type="checkbox" id="m3-show-bevimg"> Ảnh BEV <kbd>I</kbd></label>
+          <label class="toggle"><input type="checkbox" id="m3-show-points" checked> LiDAR <kbd>L</kbd></label>
+          <select id="m3-color" title="Màu point cloud">
+            <option value="height">Màu theo độ cao</option>
+            <option value="intensity">Màu theo cường độ</option>
+          </select>
+          <span class="m3-seg">
+            <button id="m3-view-3d" class="btn btn-ghost btn-sm active">3D</button>
+            <button id="m3-view-bev" class="btn btn-ghost btn-sm" title="Nhìn từ trên xuống (V)">Từ trên <kbd>V</kbd></button>
+          </span>
+          <span class="m3-seg">
+            <select id="m3-new-class" title="Lớp cho box mới"></select>
+            <button id="m3-draw" class="btn btn-ghost btn-sm" title="Thêm box: bấm vào đối tượng, hoặc kéo từ đuôi đến đầu (B)">＋ Box <kbd>B</kbd></button>
+          </span>
+        </div>
+      </div>
+      <div class="m3-stage" id="m3-stage">
+        <canvas id="m3-canvas"></canvas>
+        <div id="m3-tip" class="m3-tip hidden"></div>
+        <div id="m3-hint" class="m3-hint muted">Kéo: xoay · Cuộn: thu phóng · Chuột phải: di chuyển · Bấm box: chọn</div>
+        <div id="m3-empty" class="empty-state hidden">
+          <p>Chưa có box 3D. Chạy “Dự đoán 3D” ở trang Dự án để tạo.</p>
+        </div>
+      </div>
+      <div class="m3-cams">
+        <div class="m3-cam-main">
+          <canvas id="m3-cam-canvas"></canvas>
+          <span id="m3-cam-name" class="m3-cam-label"></span>
+          <div class="m3-cam-zoom" role="group" aria-label="Thu phóng ảnh camera">
+            <button type="button" id="m3-cam-zoom-out" title="Thu nhỏ" aria-label="Thu nhỏ">−</button>
+            <button type="button" id="m3-cam-zoom-in" title="Phóng to" aria-label="Phóng to">+</button>
+            <button type="button" id="m3-cam-zoom-reset" title="Vừa khung (hoặc bấm đúp vào ảnh)" aria-label="Vừa khung" disabled>⟲</button>
+          </div>
+        </div>
+        <div class="m3-cam-strip" id="m3-cam-strip"></div>
+      </div>
+    </section>
+
+    <aside class="review-panel">
+      <div id="m3-reject-banner" class="reject-banner hidden" role="status"></div>
+      <div class="risk-summary" id="m3-risk-summary"></div>
+      <div class="review-scroll">
+        <div id="m3-edit" class="m3-edit hidden"></div>
+        <section class="group group-high">
+          <h3><span class="dot high"></span>Rủi ro cao <small>cần xem kỹ</small> <span class="count" id="m3-count-high">0</span></h3>
+          <div id="m3-list-high"></div>
+        </section>
+        <section class="group group-medium">
+          <h3><span class="dot medium"></span>Rủi ro trung bình <span class="count" id="m3-count-medium">0</span></h3>
+          <div id="m3-list-medium"></div>
+        </section>
+        <section class="group group-low">
+          <h3>
+            <button id="m3-toggle-low" class="linklike" aria-expanded="false"><span class="dot low"></span>Rủi ro thấp <small>camera đã xác nhận</small></button>
+            <span class="count" id="m3-count-low">0</span>
+          </h3>
+          <button id="m3-approve-low" class="btn btn-good wide">✓ Duyệt hết rủi ro thấp <kbd>A</kbd></button>
+          <div id="m3-list-low" class="collapsed"></div>
+        </section>
+        <section class="group group-done">
+          <h3>Đã xử lý <span class="count" id="m3-count-done">0</span></h3>
+          <div id="m3-list-done" class="done-list"></div>
+        </section>
+      </div>
+      <div class="review-foot">
+        <div class="progress"><div id="m3-progress-bar" class="m3-progress-bar"></div></div>
+        <div id="m3-reject-box" class="reject-box hidden">
+          <textarea id="m3-reject-reason" rows="2" maxlength="500" placeholder="Lý do trả lại (bắt buộc), vd. sót xe bên trái, box #3 sai lớp"></textarea>
+          <div class="reject-actions">
+            <button id="m3-reject-cancel" class="btn btn-ghost btn-sm" type="button">Huỷ</button>
+            <button id="m3-reject-send" class="btn btn-del btn-sm" type="button">Trả lại frame</button>
+          </div>
+        </div>
+        <div class="foot-row">
+          <span id="m3-progress-text" class="muted"></span>
+          <span class="foot-actions">
+            <button id="m3-btn-undo" class="btn btn-ghost btn-sm" title="Hoàn tác (Ctrl+Z)" disabled>↶</button>
+            <button id="m3-btn-redo" class="btn btn-ghost btn-sm" title="Làm lại (Ctrl+Y)" disabled>↷</button>
+            <button id="m3-btn-reject" class="btn btn-ghost btn-sm" title="Trả lại frame kèm lý do (R)">Trả lại</button>
+            <button id="m3-btn-propagate" class="btn btn-ghost btn-sm" title="Tự lan truyền khi duyệt frame. Bấm để chạy lại (T)" disabled>↦ Lan truyền</button>
+            <button id="m3-approve-frame" class="btn btn-primary">Duyệt frame <kbd>Enter</kbd></button>
+          </span>
+        </div>
+        <div class="shortcuts">
+          <kbd>K</kbd> giữ · <kbd>D</kbd> xoá · <kbd>E</kbd> sửa box · <kbd>A</kbd> duyệt lô · <kbd>1</kbd>–<kbd>6</kbd> camera · <a href="javascript:void(0)" onclick="toggleShortcutsModal()">tất cả phím <kbd>?</kbd></a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ===== Correction log ===== -->
+  <main id="tab-log" class="tab-panel hidden">
+    <div class="page" style="padding: 16px;">
+      <div class="page-head" style="display: flex; gap: 12px; align-items: center; margin-bottom: 16px;">
+        <h2>Nhật ký chỉnh sửa</h2>
+        <input id="log-frame" type="text" placeholder="Frame ID">
+        <button id="log-refresh" class="btn btn-ghost btn-sm">Tải lại</button>
+      </div>
+      <table class="data-table" id="log-table">
+        <thead>
+          <tr>
+            <th>Thời điểm</th>
+            <th>Frame</th>
+            <th>Đối tượng</th>
+            <th>Hành động</th>
+            <th>Độ tin cậy</th>
+            <th>Rủi ro</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <pre class="json-view" id="log-json" style="margin-top: 16px;">Chọn một dòng để xem JSON</pre>
+    </div>
+  </main>
+
+  <!-- ===== QC ===== -->
+  <main id="tab-qc" class="tab-panel hidden">
+    <div class="page">
+      <div class="page-head">
+        <h2>Kiểm soát chất lượng</h2>
+        <button id="qc-refresh" class="btn btn-ghost">Tải lại</button>
+      </div>
+
+      <section class="card qc-ready" id="qc-ready">
+        <div class="qc-ready-head">
+          <h3>Sẵn sàng phát hành</h3>
+          <span id="qc-status" class="release-pill">—</span>
+        </div>
+        <p class="muted">Chỉ liệt kê mục chưa đạt. Frame còn lỗi sẽ không được xuất.</p>
+        <ul id="qc-checks" class="qc-checks"></ul>
+      </section>
+
+      <div class="two-col">
+        <section class="card">
+          <h3>Audit ngẫu nhiên</h3>
+          <p class="muted">Lấy mẫu ngẫu nhiên box đã duyệt theo lô để ước lượng tỉ lệ sai còn lọt. Mẫu sai thì frame được mở lại để sửa.</p>
+          <div class="qc-actions">
+            <button id="audit-sample-object" class="btn btn-ghost btn-sm">＋ Mẫu đối tượng duyệt theo lô</button>
+            <button id="audit-sample-frame" class="btn btn-ghost btn-sm">＋ Mẫu frame</button>
+          </div>
+          <table class="data-table qc-audit-table" id="audit-table"></table>
+          <div id="audit-viewer" class="audit-viewer hidden">
+            <div class="audit-head"><strong id="audit-title"></strong><span class="muted" id="audit-progress"></span></div>
+            <p class="audit-question" id="audit-question"></p>
+            <canvas id="audit-canvas" width="640" height="360"></canvas>
+            <div class="qc-actions">
+              <button id="audit-ok" class="btn btn-good btn-sm">✓ Đúng <kbd>Y</kbd></button>
+              <button id="audit-error" class="btn btn-del btn-sm">✗ Sai <kbd>X</kbd></button>
+              <input id="audit-note" type="text" maxlength="300" placeholder="Ghi chú khi sai (tuỳ chọn)">
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Kiểm nhanh file nhãn</h3>
+          <p class="muted">Kiểm file nhãn từ bên ngoài (thuê ngoài, tool khác, bản xuất cũ) theo cài đặt hiện tại, không ghi vào dự án. Nhận COCO <code>.json</code>, <code>labels.jsonl</code> hoặc <code>{"frames": [...]}</code>. Frame đã có trong dự án được đối chiếu thêm với LiDAR và detection đã lưu.</p>
+          <div class="qc-actions">
+            <input id="qc-file" type="file" accept=".json,.jsonl,application/json">
+            <button id="qc-run" class="btn btn-primary btn-sm">Kiểm tra</button>
+          </div>
+          <div id="qc-summary" class="qc-summary"></div>
+          <div class="qc-table-wrap"><table class="data-table" id="qc-table"></table></div>
+          <canvas id="qc-canvas" class="hidden" width="640" height="360"></canvas>
+          <p class="muted qc-legend hidden" id="qc-legend"><span class="sw sw-label"></span> nhãn trong file · <span class="sw sw-bad"></span> nhãn có lỗi · <span class="sw sw-sugg"></span> gợi ý (đối tượng bị sót)</p>
+        </section>
+      </div>
+
+      <section class="card">
+        <h3>Lỗi còn mở trên frame đã duyệt</h3>
+        <p class="muted">Lỗi QC chưa sửa hoặc chưa xác nhận, track đổi lớp giữa các frame, đối tượng có log chỉnh sửa không khớp nhãn đang lưu. Bấm một dòng để mở frame.</p>
+        <div class="qc-table-wrap"><table class="data-table" id="qc-open-table"></table></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== Metrics & Export ===== -->
+  <!-- ===== Cài đặt ===== -->
+  <main id="tab-settings" class="tab-panel hidden">
+    <div class="page">
+      <div class="page-head">
+        <h2>Cài đặt</h2>
+      </div>
+      <section class="card">
+        <div class="card-head">
+          <h3>Gán nhãn 2D và lan truyền</h3>
+        </div>
+        <p class="muted">Tự lưu khi đổi. Rê chuột vào <i class="ri-information-line"></i> để xem giải thích.</p>
+        <div id="relabel-pending" class="relabel-pending hidden"></div>
+        <form id="settings-form" class="settings-form" autocomplete="off"></form>
+      </section>
+      <div class="two-col">
+        <section class="card">
+          <h3>Áp dụng lại</h3>
+          <p class="muted" title="Không ảnh hưởng frame đã mở hoặc đã duyệt">Áp cài đặt mới cho các frame chưa mở.</p>
+          <button id="relabel-run" class="btn btn-primary btn-sm" type="button">↻ Áp dụng lại</button>
+          <button id="settings-reset" class="btn btn-ghost btn-sm" type="button" title="Khôi phục cài đặt mặc định">Về mặc định</button>
+          <div class="job-status" id="relabel-status"></div>
+        </section>
+        <section class="card">
+          <h3>Đánh giá</h3>
+          <p class="muted" title="Chạy nền, mất vài phút">So sánh các cách xử lý trên frame có nhãn gốc.</p>
+          <button id="eval-run" class="btn btn-primary btn-sm" type="button">▶ Chạy đánh giá</button>
+          <div class="job-status" id="eval-status"></div>
+        </section>
+      </div>
+      <section class="card" id="eval-result-card">
+        <h3>Kết quả đánh giá gần nhất</h3>
+        <p class="muted" id="eval-result-note">Chưa chạy.</p>
+        <div class="table-wrap"><table class="data-table" id="eval2d-table"></table></div>
+        <div class="table-wrap"><table class="data-table" id="evalprop-table"></table></div>
+      </section>
+    </div>
+  </main>
+
+  <main id="tab-metrics" class="tab-panel hidden">
+    <div class="page" style="padding: 16px;">
+      <div class="page-head" style="display: flex; gap: 12px; align-items: center; margin-bottom: 16px;">
+        <h2>Chỉ số đánh giá</h2>
+        <button id="metrics-refresh" class="btn btn-ghost btn-sm">Tải lại</button>
+      </div>
+      <div class="tiles" id="tiles"></div>
+      <div class="two-col">
+        <section class="card">
+          <h3>Tỉ lệ phải sửa theo mức rủi ro</h3>
+          <p class="muted">Triage đúng thì nhóm high có tỉ lệ sửa cao hơn hẳn nhóm low. Nhóm low duyệt theo lô nên tỉ lệ sửa ≈ 0 theo định nghĩa. Tỉ lệ lỗi thật xem ở <strong>QC → Audit ngẫu nhiên</strong>.</p>
+          <table class="data-table" id="level-table"></table>
+        </section>
+        <section class="card">
+          <h3>Độ chính xác của từng issue code</h3>
+          <p class="muted">Tỉ lệ đối tượng gắn issue thật sự bị người sửa (precision của từng check).</p>
+          <table class="data-table" id="issue-table"></table>
+        </section>
+      </div>
+      <section class="card prod-card">
+        <div class="card-head">
+          <h3>Năng suất</h3>
+          <span class="card-actions">
+            <a id="csv-frames" class="btn btn-ghost btn-sm" download>⭳ CSV từng frame</a>
+            <a id="csv-summary" class="btn btn-ghost btn-sm" download>⭳ CSV tổng hợp</a>
+          </span>
+        </div>
+        <p class="muted">Người duyệt: frame/giờ theo thời gian duyệt đo được; một phiên gồm các lần duyệt cách nhau tối đa 30 phút. Gán nhãn tự động: frame/giờ theo từng lần chạy (detect + QA).</p>
+        <div class="table-wrap"><table class="data-table" id="prod-table"></table></div>
+        <div class="table-wrap"><table class="data-table" id="infer-table"></table></div>
+      </section>
+
+      <section class="card">
+        <h3>Tracking (chuẩn TrackEval)</h3>
+        <p class="muted">Nhãn 2D theo <code>track_id</code> so với nhãn gốc nuScenes (IoU ≥ 0,5): HOTA = √(DetA · AssA); MOTA phạt sót, thừa và đổi ID; IDF1 theo ghép ID toàn cục. Chạy cả 3D: <code>python -m src.cli trackeval</code>.</p>
+        <div class="table-wrap"><table class="data-table" id="track-table"></table></div>
+      </section>
+      <section id="metrics3d" class="hidden">
+        <div class="page-head"><h2>So sánh mô hình 3D</h2></div>
+        <section class="card">
+          <p class="muted" id="m3-compare-note">Chấm theo chuẩn nuScenes (mAP, NDS) trên các scene val có sẵn.</p>
+          <div class="table-wrap"><table class="data-table" id="m3-compare-table"></table></div>
+        </section>
+        <div class="page-head"><h2>Duyệt 3D</h2></div>
+        <div class="tiles" id="m3-tiles"></div>
+        <div class="two-col">
+          <section class="card">
+            <h3>Tỉ lệ phải sửa theo kết luận kiểm chứng</h3>
+            <p class="muted">Tính từ thao tác của người duyệt. Box nhóm Đúng phải hiếm khi bị sửa.</p>
+            <table class="data-table" id="m3-verdict-table"></table>
+          </section>
+          <section class="card">
+            <h3>Xuất nhãn 3D</h3>
+            <p>Frame 3D <strong>đã duyệt</strong> được xuất theo chuẩn nuScenes (<code>labels3d_nusc.json</code>, hệ toàn cục) kèm log thao tác.</p>
+            <button id="m3-export" class="btn btn-primary">Xuất nhãn 3D</button>
+            <button id="m3-export-kitti" class="btn btn-ghost" title="KITTI object (camera trước)">Xuất KITTI</button>
+            <div id="m3-export-result"></div>
+          </section>
+        </div>
+        <section class="card prod-card">
+          <div class="card-head">
+            <h3>Năng suất (3D)</h3>
+            <span class="card-actions">
+              <a id="m3-csv-frames" class="btn btn-ghost btn-sm" download>⭳ CSV từng frame</a>
+              <a id="m3-csv-summary" class="btn btn-ghost btn-sm" download>⭳ CSV tổng hợp</a>
+            </span>
+          </div>
+          <p class="muted">Người duyệt: frame/giờ theo thời gian duyệt đo được; một phiên gồm các lần duyệt cách nhau tối đa 30 phút. Gán nhãn tự động: frame/giờ theo từng lần chạy (detect + QA).</p>
+          <div class="table-wrap"><table class="data-table" id="m3-prod-table"></table></div>
+          <div class="table-wrap"><table class="data-table" id="m3-infer-table"></table></div>
+        </section>
+      </section>
+
+      <section class="card timing-card">
+        <div class="card-head">
+          <h3>Thời gian từng bước xử lý</h3>
+          <span class="card-actions"><button id="timing-refresh" class="btn btn-ghost btn-sm" type="button">Tải lại</button></span>
+        </div>
+        <p class="muted" id="timing-note">Đo khi gán nhãn tự động. 2D: detect, chiếu LiDAR, optical flow, QA. 3D: detect 6 camera, đọc point cloud, kiểm chứng.</p>
+        <div class="table-wrap"><table class="data-table" id="timing-table"></table></div>
+      </section>
+
+      <div class="page-head"><h2>Xuất dataset</h2></div>
+      <section class="card export-card">
+        <p>Chỉ xuất frame <strong>đã duyệt</strong> và không còn lỗi QC. Gồm <code>coco.json</code>, <code>labels.jsonl</code> (box, lớp, risk, issue, hành động của người), <code>corrections.jsonl</code>, <code>qc_log.jsonl</code>, <code>qa_report.md</code> (checklist QC + audit), <code>manifest.json</code> (trạng thái READY, nguồn gốc nhãn, SHA256 từng file).</p>
+        <div class="export-actions">
+          <button id="btn-export" class="btn btn-primary">Xuất dataset</button>
+          <label class="toggle" title="Không xuất nếu còn lỗi QC"><input type="checkbox" id="export-ready"> Chỉ xuất khi đạt QC</label>
+        </div>
+        <div id="export-result"></div>
+        <h4>Các lần xuất</h4>
+        <ul id="export-list" class="export-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <!-- Màn hẹp (< 1100 px): danh sách bên trái và cột Đối tượng thành ngăn kéo -->
+  <div class="drawer-bar" id="drawer-bar">
+    <button class="drawer-toggle" data-drawer="left" type="button"><i class="ri-menu-line"></i> Danh sách</button>
+    <button class="drawer-toggle" data-drawer="right" type="button">Đối tượng <i class="ri-layout-right-line"></i></button>
+  </div>
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <!-- Hướng dẫn lần đầu: 3 bước -->
+  <div id="onboard" class="onboard hidden" role="dialog" aria-labelledby="onboard-title">
+    <div class="onboard-card">
+      <h3 id="onboard-title">Duyệt một frame trong 3 bước</h3>
+      <ol class="onboard-steps">
+        <li><b>Duyệt lô rủi ro thấp</b><span>Box xanh lá có độ tin cậy cao. Lướt qua rồi bấm “Duyệt hết rủi ro thấp” (<kbd>A</kbd>).</span></li>
+        <li><b>Sửa box rủi ro cao</b><span>Box đỏ hoặc cam: giữ <kbd>K</kbd>, xoá <kbd>D</kbd>, đổi lớp <kbd>C</kbd>, hoặc kéo góc box để sửa. Thay đổi tự lưu, <kbd>Ctrl</kbd>+<kbd>Z</kbd> để hoàn tác.</span></li>
+        <li><b>Duyệt frame</b><span>Xong hết box thì bấm “Duyệt frame” (<kbd>Enter</kbd>) để sang frame sau.</span></li>
+      </ol>
+      <div class="onboard-actions"><button class="btn btn-primary" type="button" id="onboard-ok">Bắt đầu</button></div>
+    </div>
+  </div>
+
+  <!-- Workspace Helper Scripts -->
+  <script>
+    // Menu Dropdown toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const menuDropdown = document.getElementById('menuDropdown');
+    if (menuBtn && menuDropdown) {
+      menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        menuDropdown.classList.toggle('show');
+      });
+      document.addEventListener('click', () => {
+        menuDropdown.classList.remove('show');
+      });
+    }
+
+    // Toggle Queue Panel
+    function toggleQueuePanel() {
+      const q = document.getElementById('queue-panel');
+      const btn = document.getElementById('tool-queue');
+      if (q) {
+        q.classList.toggle('hidden');
+        if (btn) btn.classList.toggle('active', !q.classList.contains('hidden'));
+      }
+    }
+
+    // Toggle Appearance Box
+    function toggleAppearanceBox() {
+      const content = document.getElementById('appearanceContent');
+      const arrow = document.getElementById('appearanceArrowIcon');
+      if (content && arrow) {
+        content.classList.toggle('collapsed');
+        arrow.className = content.classList.contains('collapsed') ? 'ri-arrow-right-s-line' : 'ri-arrow-down-s-line';
+      }
+    }
+
+    // Fullscreen toggle
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => { });
+      } else {
+        document.exitFullscreen().catch(() => { });
+      }
+    }
+
+    // Sync Item Count
+    setInterval(() => {
+      const el = document.getElementById('totalItemsCount');
+      if (el) {
+        const total = document.querySelectorAll('.obj-card, .low-row').length;
+        el.textContent = total;
+      }
+    }, 500);
+  </script>
+
+  <script src="common.js?v=3d74"></script>
+  <script src="dialog.js?v=3d74"></script>
+  <script src="app.js?v=3d74"></script>
+  <script type="module" src="app3d.js?v=3d74"></script>
+
+  <script>
+    // ---------- Left Toolbar Interaction Controller ----------
+    let currentTool = 'select'; // 'select' | 'pan' | 'rect' | 'poly'
+
+    function setActiveTool(toolName, silent = false) {
+      currentTool = toolName;
+      ['select', 'pan', 'rect', 'poly'].forEach((t) => {
+        const btn = document.getElementById('tool-' + t);
+        if (btn) btn.classList.toggle('active', t === toolName);
+      });
+
+      const canvasScroll = document.getElementById('canvas-scroll');
+      const canvasEl = document.getElementById('canvas');
+
+      if (toolName === 'select') {
+        if (typeof cancelEdit === 'function') cancelEdit();
+        if (canvasScroll) canvasScroll.style.cursor = 'default';
+        if (canvasEl) canvasEl.style.cursor = 'default';
+        if (!silent && typeof toast === 'function') toast('Công cụ chọn');
+      } else if (toolName === 'pan') {
+        if (typeof cancelEdit === 'function') cancelEdit();
+        if (canvasScroll) canvasScroll.style.cursor = 'grab';
+        if (canvasEl) canvasEl.style.cursor = 'grab';
+        if (!silent && typeof toast === 'function') toast('Kéo trên ảnh để di chuyển khung nhìn');
+      } else if (toolName === 'rect') {
+        if (canvasScroll) canvasScroll.style.cursor = 'crosshair';
+        if (canvasEl) canvasEl.style.cursor = 'crosshair';
+        const btnAdd = document.getElementById('btn-add');
+        if (btnAdd) {
+          btnAdd.click();
+        } else if (typeof startAdd === 'function' && typeof cancelEdit === 'function') {
+          if (typeof S !== 'undefined' && S.mode === 'add') cancelEdit();
+          else startAdd();
+        }
+        const btn3dAdd = document.getElementById('btn3d-add');
+        if (btn3dAdd) btn3dAdd.click();
+      } else if (toolName === 'poly') {
+        if (canvasScroll) canvasScroll.style.cursor = 'crosshair';
+        if (canvasEl) canvasEl.style.cursor = 'crosshair';
+        const showMask = document.getElementById('show-mask');
+        if (showMask && !showMask.checked) {
+          showMask.checked = true;
+          showMask.dispatchEvent(new Event('change'));
+        }
+        // Chế độ "Chọn thông minh" (SAM 2.1: bấm điểm hoặc kéo khung thô) do app.js bật / tắt qua cùng nút này (startClick);
+        // không bấm btn-add ở đây, nếu không hai chế độ vẽ box và chọn thông minh cùng bật
+      }
+    }
+
+    // Attach Left Toolbar Listeners
+    const toolSelect = document.getElementById('tool-select');
+    if (toolSelect) toolSelect.addEventListener('click', () => setActiveTool('select'));
+
+    const toolRect = document.getElementById('tool-rect');
+    if (toolRect) toolRect.addEventListener('click', () => setActiveTool('rect'));
+
+    const toolFit = document.getElementById('tool-fit');
+    if (toolFit) {
+      toolFit.addEventListener('click', () => {
+        if (typeof setZoom === 'function') setZoom(1);
+        const box = document.getElementById('canvas-scroll');
+        if (box) { box.scrollLeft = 0; box.scrollTop = 0; }
+        const btnReset = document.getElementById('btn-zoom-reset') || document.getElementById('btn3d-reset');
+        if (btnReset) btnReset.click();
+        if (typeof toast === 'function') toast('Vừa khung (100%)');
+      });
+    }
+
+    const toolTags = document.getElementById('tool-tags');
+    if (toolTags) {
+      toolTags.addEventListener('click', () => {
+        if (typeof S !== 'undefined') {
+          S.hideTags = !S.hideTags;
+          toolTags.classList.toggle('active', !S.hideTags);
+          if (typeof draw === 'function') draw();
+          if (typeof toast === 'function') toast(S.hideTags ? 'Đã ẩn tên nhãn' : 'Đã hiện tên nhãn');
+        }
+      });
+    }
+
+    // Smooth Pan Drag Handler when in Pan mode
+    const canvasScroll = document.getElementById('canvas-scroll');
+    if (canvasScroll) {
+      canvasScroll.addEventListener('mousedown', (e) => {
+        if (currentTool === 'pan' && e.button === 0) {
+          e.preventDefault();
+          e.stopPropagation();
+          let startX = e.clientX, startY = e.clientY;
+          let startLeft = canvasScroll.scrollLeft, startTop = canvasScroll.scrollTop;
+          canvasScroll.style.cursor = 'grabbing';
+          const cEl = document.getElementById('canvas');
+          if (cEl) cEl.style.cursor = 'grabbing';
+
+          function onMouseMove(me) {
+            canvasScroll.scrollLeft = startLeft - (me.clientX - startX);
+            canvasScroll.scrollTop = startTop - (me.clientY - startY);
+          }
+          function onMouseUp() {
+            if (currentTool === 'pan') {
+              canvasScroll.style.cursor = 'grab';
+              if (cEl) cEl.style.cursor = 'grab';
+            }
+            window.removeEventListener('mousemove', onMouseMove);
+            window.removeEventListener('mouseup', onMouseUp);
+          }
+          window.addEventListener('mousemove', onMouseMove);
+          window.addEventListener('mouseup', onMouseUp);
+        }
+      }, true);
+    }
+
+    // Keyboard Shortcuts sync with toolbar
+    window.addEventListener('keydown', (e) => {
+      const inField = ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName);
+      if (inField) return;
+      if (e.key === 'Escape') {
+        setActiveTool('select', true);
+      } else if (e.key === 'b' || e.key === 'B') {
+        setActiveTool('rect', true);
+      }
+    });
+
+    // Topbar quick save/approve
+    const btnSaveFrame = document.getElementById('btn-save-frame');
+    if (btnSaveFrame) {
+      btnSaveFrame.addEventListener('click', () => {
+        const btnApprove = document.getElementById('btn-approve-frame') || document.getElementById('btn3d-approve');
+        if (btnApprove) btnApprove.click();
+      });
+    }
+
+    // ---------- Right Sidebar Tabs Controller (Objects, Labels, Issues) ----------
+    const sideTabBtns = document.querySelectorAll('.sidebar-tabs .tab-btn');
+    sideTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sideTabBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tabName;
+        const revScroll = document.getElementById('review-scroll');
+        const lblScroll = document.getElementById('labels-scroll');
+        const issScroll = document.getElementById('issues-scroll');
+        if (revScroll) revScroll.classList.toggle('hidden', tab !== 'objects');
+        if (lblScroll) {
+          lblScroll.classList.toggle('hidden', tab !== 'labels');
+          if (tab === 'labels' && typeof renderLabelsTab === 'function') renderLabelsTab();
+        }
+        if (issScroll) {
+          issScroll.classList.toggle('hidden', tab !== 'issues');
+          if (tab === 'issues' && typeof renderIssuesTab === 'function') renderIssuesTab();
+        }
+      });
+    });
+
+    // Click label item in Labels tab to select matching object
+    const labelsScroll = document.getElementById('labels-scroll');
+    if (labelsScroll) {
+      labelsScroll.addEventListener('click', (e) => {
+        const item = e.target.closest('.label-stat-item');
+        if (!item) return;
+        const lbl = item.dataset.label;
+        if (!lbl || typeof S === 'undefined' || !S.frame) return;
+        const targetObj = S.frame.objects.find((o) => o.review.status !== 'deleted' && (o.review.final_label || o.label) === lbl);
+        if (targetObj) {
+          if (typeof select === 'function') select(targetObj.object_id);
+          const objTab = document.querySelector('.sidebar-tabs .tab-btn[data-tab-name="objects"]');
+          if (objTab) objTab.click();
+          setTimeout(() => {
+            revealIn(document.querySelector(`.obj-card[data-oid="${CSS.escape(targetObj.object_id)}"]`));
+          }, 50);
+          if (typeof toast === 'function') toast(`Đã chọn đối tượng #${targetObj.object_id} (${lbl})`);
+        } else {
+          if (typeof toast === 'function') toast(`Frame này không có đối tượng lớp ${lbl}`);
+        }
+      });
+    }
+
+    // Click issue item in Issues tab to navigate directly to object
+    const issuesScroll = document.getElementById('issues-scroll');
+    if (issuesScroll) {
+      issuesScroll.addEventListener('click', (e) => {
+        const item = e.target.closest('.issue-stat-item');
+        if (!item) return;
+        const oid = item.dataset.oid;
+        if (!oid) return;
+        if (typeof select === 'function') select(oid);
+        const objTab = document.querySelector('.sidebar-tabs .tab-btn[data-tab-name="objects"]');
+        if (objTab) objTab.click();
+        setTimeout(() => {
+          revealIn(document.querySelector(`.obj-card[data-oid="${CSS.escape(oid)}"]`));
+        }, 50);
+        if (typeof toast === 'function') toast(`Đã chọn đối tượng #${oid} (có cảnh báo QC)`);
+      });
+    }
+
+    // ---------- Sort Dropdown Controller ----------
+    const objSortSelect = document.getElementById('objSortSelect');
+    if (objSortSelect) {
+      objSortSelect.addEventListener('change', (e) => {
+        if (typeof S !== 'undefined') {
+          S.objSort = e.target.value;
+          if (typeof renderPanel === 'function') renderPanel();
+          if (typeof toast === 'function') {
+            const txt = e.target.options[e.target.selectedIndex].text;
+            toast(`Sắp xếp: ${txt}`);
+          }
+        }
+      });
+    }
+
+    // ---------- Right Sidebar Quick Action Buttons ----------
+    const btnQuickLockAll = document.getElementById('btnQuickLockAll');
+    if (btnQuickLockAll) {
+      btnQuickLockAll.addEventListener('click', () => {
+        if (typeof S === 'undefined' || !S.frame) return;
+        S.allLocked = !S.allLocked;
+        S.frame.objects.forEach((o) => { o.locked = S.allLocked; });
+        const icon = btnQuickLockAll.querySelector('i');
+        if (icon) icon.className = S.allLocked ? 'ri-lock-fill' : 'ri-lock-line';
+        btnQuickLockAll.classList.toggle('active', S.allLocked);
+        if (typeof renderPanel === 'function') renderPanel();
+        if (typeof toast === 'function') toast(S.allLocked ? 'Đã khóa tất cả đối tượng' : 'Đã mở khóa tất cả đối tượng');
+      });
+    }
+
+    const btnQuickHideAll = document.getElementById('btnQuickHideAll');
+    if (btnQuickHideAll) {
+      btnQuickHideAll.addEventListener('click', () => {
+        if (typeof S === 'undefined') return;
+        S.hideAllBoxes = !S.hideAllBoxes;
+        const icon = btnQuickHideAll.querySelector('i');
+        if (icon) icon.className = S.hideAllBoxes ? 'ri-eye-off-line' : 'ri-eye-line';
+        btnQuickHideAll.classList.toggle('active', S.hideAllBoxes);
+        if (typeof draw === 'function') draw();
+        if (typeof toast === 'function') toast(S.hideAllBoxes ? 'Đã ẩn tất cả box' : 'Đã hiện tất cả box');
+      });
+    }
+
+    // Nút lọc nhanh: bật / tắt giữa 0 (hiện mọi box) và 0,30 (mặc định)
+    const btnQuickFilter = document.getElementById('btnQuickFilter');
+    if (btnQuickFilter) {
+      btnQuickFilter.addEventListener('click', () => {
+        if (typeof S === 'undefined' || typeof window.setMinScore !== 'function') return;
+        window.setMinScore(S.minScore > 0 ? 0 : 0.3);
+        if (typeof toast === 'function') toast(S.minScore > 0 ? 'Chỉ hiện box có độ tin cậy ≥ 0,30' : 'Hiện tất cả box');
+      });
+    }
+
+    // ---------- Object Cards Icon Actions (Lock, Assign, Visibility, Pin, More) ----------
+    const reviewPanel = document.querySelector('.review-panel');
+    if (reviewPanel) {
+      reviewPanel.addEventListener('click', (e) => {
+        const btn = e.target.closest('.card-icon-action-btn');
+        if (btn) {
+          e.stopPropagation();
+          const card = btn.closest('.obj-card');
+          const oid = card?.dataset.oid;
+          const actType = btn.dataset.act;
+          if (!oid || typeof S === 'undefined' || !S.frame) return;
+          const o = S.frame.objects.find((x) => x.object_id === oid);
+          if (!o) return;
+
+          if (actType === 'LOCK') {
+            o.locked = !o.locked;
+            btn.classList.toggle('active', o.locked);
+            const icon = btn.querySelector('i');
+            if (icon) icon.className = o.locked ? 'ri-lock-fill' : 'ri-lock-line';
+            btn.title = o.locked ? 'Mở khóa' : 'Khóa';
+            const sel = card.querySelector('select[data-class]');
+            if (sel) sel.disabled = o.locked || S.frame.status === 'approved';
+            if (typeof toast === 'function') toast(o.locked ? `Đã khóa đối tượng #${oid}` : `Đã mở khóa đối tượng #${oid}`);
+          } else if (actType === 'ASSIGN') {
+            const curUser = (typeof reviewer === 'function') ? reviewer() : 'annotator';
+            window.uiPrompt('Tên người phụ trách (để trống nếu không gán)', o.assigned || curUser, { title: `Người phụ trách đối tượng #${oid}` }).then((assigned) => {
+              if (assigned === null) return;
+              o.assigned = assigned.trim();
+              btn.classList.toggle('active', !!o.assigned);
+              btn.title = `Người phụ trách: ${o.assigned || 'Chưa gán'}`;
+              if (typeof toast === 'function') toast(o.assigned ? `Đã gán đối tượng #${oid} cho ${o.assigned}` : `Đã bỏ gán đối tượng #${oid}`);
+            });
+          } else if (actType === 'VISIBILITY') {
+            o.hidden = !o.hidden;
+            btn.classList.toggle('active', o.hidden);
+            const icon = btn.querySelector('i');
+            if (icon) icon.className = o.hidden ? 'ri-eye-off-line' : 'ri-eye-line';
+            btn.title = o.hidden ? 'Hiện box' : 'Ẩn box';
+            if (typeof draw === 'function') draw();
+            if (typeof toast === 'function') toast(o.hidden ? `Đã ẩn box #${oid}` : `Đã hiện box #${oid}`);
+          } else if (actType === 'PIN') {
+            o.pinned = !o.pinned;
+            btn.classList.toggle('active', o.pinned);
+            const icon = btn.querySelector('i');
+            if (icon) icon.className = o.pinned ? 'ri-pushpin-fill' : 'ri-pushpin-line';
+            btn.title = o.pinned ? 'Bỏ ghim' : 'Ghim';
+            if (typeof renderPanel === 'function') renderPanel();
+            if (typeof toast === 'function') toast(o.pinned ? `Đã ghim đối tượng #${oid} lên đầu` : `Đã bỏ ghim đối tượng #${oid}`);
+          }
+          return;
+        }
+
+        const moreBtn = e.target.closest('.card-more-btn');
+        if (moreBtn) {
+          e.stopPropagation();
+          const card = moreBtn.closest('.obj-card');
+          const details = card?.querySelector('.card-details');
+          if (details) {
+            details.open = !details.open;
+          }
+          return;
+        }
+      });
+    }
+
+
+
+    // ---------- Appearance Collapsible Box Controls ----------
+    const segBtns = document.querySelectorAll('#colorModeGroup .seg-btn');
+    segBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        segBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (typeof S !== 'undefined') {
+          S.colorMode = btn.dataset.colorMode || 'label';
+          if (typeof draw === 'function') draw();
+          if (typeof toast === 'function') toast(`Màu theo ${btn.textContent.toLowerCase()}`);
+        }
+      });
+    });
+
+    // Modal phím tắt
+    window.toggleShortcutsModal = function() {
+      const modal = document.getElementById('shortcutsModal');
+      if (modal) {
+        modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+      }
+    };
+
+    // Modal hướng dẫn gán nhãn: đọc guideline.md (cùng thư mục /ui), dựng HTML bằng bộ đọc markdown tối giản
+    // (tiêu đề, bảng, danh sách, **đậm**, `mã`)
+    function mdInline(t) {
+      return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+    }
+    function mdToHtml(md) {
+      const out = [];
+      let list = false, table = null, para = [];
+      const flush = () => {
+        if (para.length) { out.push(`<p>${mdInline(para.join(' '))}</p>`); para = []; }
+        if (list) { out.push('</ul>'); list = false; }
+        if (table) {
+          const [head, , ...rows] = table;
+          const cells = (r) => r.replace(/^\||\|$/g, '').split('|').map((c) => mdInline(c.trim()));
+          out.push(`<table><thead><tr>${cells(head).map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>`
+            + rows.map((r) => `<tr>${cells(r).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('') + '</tbody></table>');
+          table = null;
+        }
+      };
+      for (const raw of md.split('\n')) {
+        const line = raw.trimEnd();
+        if (/^\|/.test(line)) { if (!table) { flush(); table = []; } table.push(line); continue; }
+        if (table) flush();
+        const h = line.match(/^(#{1,3}) (.*)/);
+        if (h) { flush(); out.push(`<h${h[1].length + 2}>${mdInline(h[2])}</h${h[1].length + 2}>`); continue; }
+        const li = line.match(/^- (.*)/);
+        if (li) { if (para.length) flush(); if (!list) { out.push('<ul>'); list = true; } out.push(`<li>${mdInline(li[1])}</li>`); continue; }
+        if (/^\s+\S/.test(line) && list) { out[out.length - 1] = out[out.length - 1].replace(/<\/li>$/, ` ${mdInline(line.trim())}</li>`); continue; }
+        if (!line) { flush(); continue; }
+        if (list) flush();
+        para.push(line);
+      }
+      flush();
+      return out.join('');
+    }
+    window.toggleGuideModal = async function() {
+      const modal = document.getElementById('guideModal');
+      if (!modal) return;
+      if (modal.style.display === 'flex') { modal.style.display = 'none'; return; }
+      modal.style.display = 'flex';
+      const body = document.getElementById('guide-body');
+      if (body.dataset.loaded) return;
+      try {
+        const r = await fetch('guideline.md', { cache: 'no-cache' });
+        body.innerHTML = mdToHtml(await r.text());
+        body.dataset.loaded = '1';
+      } catch (err) {
+        body.textContent = 'Không tải được hướng dẫn: ' + err.message;
+      }
+    };
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === '?' && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+        e.preventDefault();
+        toggleShortcutsModal();
+      }
+    });
+  </script>
+
+  <!-- Modal hướng dẫn gán nhãn (src/web/guideline.md) -->
+  <div id="guideModal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;" onclick="if(event.target === this) this.style.display='none'">
+    <div class="modal-card" style="background: #fff; border-radius: 10px; max-width: 860px; width: 92%; max-height: 88vh; display: flex; flex-direction: column; box-shadow: 0 10px 25px rgba(0,0,0,0.2); overflow: hidden;">
+      <div style="padding: 14px 20px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between;">
+        <h3 style="margin: 0; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+          <i class="ri-book-open-line text-blue"></i> Hướng dẫn gán nhãn
+        </h3>
+
+        <button class="btn-icon-xs" onclick="document.getElementById('guideModal').style.display='none'" style="cursor: pointer; border: none; background: transparent; font-size: 18px;"><i class="ri-close-line"></i></button>
+      </div>
+      <div id="guide-body" class="guide-body">Đang tải…</div>
+    </div>
+  </div>
+
+  <!-- Modal Danh Sách Phím Tắt -->
+  <div id="shortcutsModal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center;" onclick="if(event.target === this) this.style.display='none'">
+    <div class="modal-card" style="background: #fff; border-radius: 10px; max-width: 560px; width: 90%; max-height: 85vh; display: flex; flex-direction: column; box-shadow: 0 10px 25px rgba(0,0,0,0.2); overflow: hidden;">
+      <div style="padding: 16px 20px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between;">
+        <h3 style="margin: 0; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+          <i class="ri-keyboard-line text-blue"></i> Phím tắt
+        </h3>
+        <button class="btn-icon-xs" onclick="document.getElementById('shortcutsModal').style.display='none'" style="cursor: pointer; border: none; background: transparent; font-size: 18px;"><i class="ri-close-line"></i></button>
+      </div>
+      <div style="padding: 18px 24px; overflow-y: auto; font-size: 13px; line-height: 1.6;">
+        <table style="width: 100%; border-collapse: separate; border-spacing: 0 8px;">
+          <thead>
+            <tr style="color: var(--text-muted, #64748b); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;">
+              <th style="text-align: left; padding: 0 0 6px 4px; width: 38%;">Chức năng</th>
+              <th style="text-align: left; padding: 0 0 6px 4px;">Phím</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: #f8fafc; border-radius: 6px;">
+              <td style="padding: 8px 10px; font-weight: 600; color: #1e293b;">Vẽ và sửa box</td>
+              <td style="padding: 8px 10px;">
+                <span style="display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">B</kbd> Vẽ box mới</span>
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">E</kbd> Sửa box</span>
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">Enter</kbd> Lưu box</span>
+                </span>
+              </td>
+            </tr>
+            <tr style="background: #ffffff; border-radius: 6px;">
+              <td style="padding: 8px 10px; font-weight: 600; color: #1e293b;">Giữ và xoá box</td>
+              <td style="padding: 8px 10px;">
+                <span style="display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05); color: #15803d;">K</kbd> Giữ box</span>
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05); color: #b91c1c;">D</kbd> / <kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05); color: #b91c1c;">Del</kbd> Xoá box</span>
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">C</kbd> Đổi lớp</span>
+                </span>
+              </td>
+            </tr>
+            <tr style="background: #f8fafc; border-radius: 6px;">
+              <td style="padding: 8px 10px; font-weight: 600; color: #1e293b;">Duyệt frame</td>
+              <td style="padding: 8px 10px;">
+                <span style="display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05); color: #2563eb;">Enter</kbd> Duyệt frame</span>
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">A</kbd> Duyệt rủi ro thấp</span>
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05); color: #c2410c;">R</kbd> Trả lại</span>
+                </span>
+              </td>
+            </tr>
+            <tr style="background: #ffffff; border-radius: 6px;">
+              <td style="padding: 8px 10px; font-weight: 600; color: #1e293b;">Chọn đối tượng</td>
+              <td style="padding: 8px 10px;">
+                <span style="display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">↑</kbd> <kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">↓</kbd> Đối tượng trước / sau</span>
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">Esc</kbd> Bỏ chọn</span>
+                </span>
+              </td>
+            </tr>
+            <tr style="background: #f8fafc; border-radius: 6px;">
+              <td style="padding: 8px 10px; font-weight: 600; color: #1e293b;">Chuyển frame và phát video</td>
+              <td style="padding: 8px 10px;">
+                <span style="display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">N</kbd> Frame sau</span>
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">P</kbd> Frame trước</span>
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">Space</kbd> Phát / Tạm dừng</span>
+                </span>
+              </td>
+            </tr>
+            <tr style="background: #ffffff; border-radius: 6px;">
+              <td style="padding: 8px 10px; font-weight: 600; color: #1e293b;">Hiển thị và thu phóng</td>
+              <td style="padding: 8px 10px;">
+                <span style="display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">L</kbd> Bật/tắt LiDAR</span>
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">G</kbd> Bật/tắt nhãn gốc</span>
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">+</kbd> / <kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">−</kbd> Thu phóng</span>
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">0</kbd> Vừa khung</span>
+                </span>
+              </td>
+            </tr>
+            <tr style="background: #f8fafc; border-radius: 6px;">
+              <td style="padding: 8px 10px; font-weight: 600; color: #1e293b;">Hoàn tác và làm lại</td>
+              <td style="padding: 8px 10px;">
+                <span style="display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">Ctrl+Z</kbd> Hoàn tác</span>
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">Ctrl+Y</kbd> Làm lại</span>
+                  <span><kbd style="padding: 3px 7px; background: #fff; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">?</kbd> Bật/tắt bảng này</span>
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="padding: 12px 24px; border-top: 1px solid var(--border-light, #e2e8f0); text-align: right; background: #fafafa;">
+        <button class="btn btn-primary" onclick="document.getElementById('shortcutsModal').style.display='none'">Đóng</button>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

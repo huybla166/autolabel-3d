@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nhật ký — AutoLabel</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="ui-flow.css?v=3d74">
+</head>
+
+<body>
+  <header class="header">
+    <div class="header-left">
+      <a href="projects.html" class="logo"><i class="ri-box-3-fill logo-icon"></i><span>AutoLabel</span></a>
+      <nav class="nav">
+        <a href="projects.html" class="nav-item">Dự án</a>
+        <a href="frames.html" class="nav-item">Frame</a>
+        <a href="export.html" class="nav-item">Xuất dữ liệu</a>
+        <a href="audit.html" class="nav-item active">Nhật ký</a>
+      </nav>
+    </div>
+    <div class="header-right"><div class="user-profile" id="userBox"></div></div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="projects-section-header">
+      <h2>Nhật ký <span class="muted" id="scope" style="font-size: 13px; font-weight: normal; margin-left: 8px;"></span></h2>
+    </div>
+    <div class="toolbar-row">
+      <select id="fProject" class="fr-select" title="Dự án"><option value="">Mọi dự án</option></select>
+      <div class="search-box"><input type="text" id="fUser" placeholder="Tên hoặc email…"><button class="search-btn"><i class="ri-search-line"></i></button></div>
+      <select id="fAction" class="fr-select" title="Hành động"><option value="">Mọi hành động</option></select>
+      <span class="fr-count" id="count"></span>
+    </div>
+    <div class="au-wrap">
+      <table class="au-table">
+        <thead><tr><th>Thời gian</th><th>Người</th><th>Hành động</th><th>Dự án</th><th>Chi tiết</th><th>IP</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="common.js?v=3d74"></script>
+  <script src="audit.js?v=3d74"></script>
+</body>
+
+</html>

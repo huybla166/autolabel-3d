@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frame của dự án — AutoLabel</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="ui-flow.css?v=3d74">
+</head>
+
+<body>
+  <header class="header">
+    <div class="header-left">
+      <a href="projects.html" class="logo">
+        <i class="ri-box-3-fill logo-icon"></i>
+        <span>AutoLabel</span>
+      </a>
+      <nav class="nav">
+        <a href="projects.html" class="nav-item">Dự án</a>
+        <a href="frames.html" class="nav-item active">Frame</a>
+        <a href="export.html" class="nav-item" id="navExport">Xuất dữ liệu</a>
+        <a href="audit.html" class="nav-item hidden" id="navAudit">Nhật ký</a>
+      </nav>
+    </div>
+    <div class="header-right">
+      <div class="user-profile" id="userBox"></div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="back-bar" style="justify-content: flex-end;">
+      <div class="fr-actions">
+        <a class="btn-default" id="btnOpenWorkspace" href="index.html"><i class="ri-edit-circle-line"></i> Mở workspace</a>
+        <a class="btn-default" id="btnExport" href="export.html"><i class="ri-download-cloud-line"></i> Xuất dữ liệu</a>
+      </div>
+    </div>
+
+    <div class="project-header-card" id="projectCard">
+      <div class="project-title-row">
+        <div class="project-title">
+          <span id="projectTitle">…</span>
+          <i class="ri-edit-line hidden" id="btnRename" title="Đổi tên dự án"></i>
+        </div>
+      </div>
+      <div class="fr-meta" id="projectMeta"></div>
+      <div class="fr-stats" id="projectStats"></div>
+      <div class="fr-classes" id="classChips"></div>
+    </div>
+
+    <div class="toolbar-row">
+      <div class="search-box">
+        <input type="text" id="search" placeholder="Tìm frame…">
+        <button class="search-btn" title="Tìm"><i class="ri-search-line"></i></button>
+      </div>
+      <select id="statusFilter" class="fr-select" title="Lọc theo trạng thái">
+        <option value="all">Mọi trạng thái</option>
+        <option value="auto">Chưa mở</option>
+        <option value="editing">Đang sửa</option>
+        <option value="rejected">Bị trả lại</option>
+        <option value="approved">Đã duyệt</option>
+      </select>
+      <select id="whoFilter" class="fr-select" title="Lọc theo người được giao">
+        <option value="all">Mọi người</option>
+        <option value="me">Giao cho tôi</option>
+        <option value="none">Chưa giao</option>
+      </select>
+      <select id="sort" class="fr-select" title="Sắp xếp">
+        <option value="order">Theo thứ tự</option>
+        <option value="risk">Rủi ro cao trước</option>
+        <option value="pending">Nhiều box chờ trước</option>
+      </select>
+      <span class="fr-count" id="count"></span>
+    </div>
+
+    <div class="tasks-list" id="tasksList"></div>
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="common.js?v=3d74"></script>
+  <script src="dialog.js?v=3d74"></script>
+  <script src="frames.js?v=3d74"></script>
+</body>
+
+</html>

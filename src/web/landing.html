@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoLabel 3D — Gán nhãn tự động camera và LiDAR cho xe tự lái</title>
+  <meta name="description" content="Gán nhãn tự động camera 2D và LiDAR 3D cho xe tự lái. QA Agent chấm mức rủi ro từng box, người duyệt chỉ cần xử lý các ca khó.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="ui-flow.css?v=3d74">
+  <link rel="stylesheet" href="landing.css?v=1.0">
+  <script>
+    // Khởi tạo theme tức thì trước khi render để tránh chớp màn hình (FOUC)
+    (function() {
+      try {
+        var t = localStorage.getItem('autolabel_theme');
+        if (!t) {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="lp-body">
+
+  <!-- Background Ambient Glow -->
+  <div class="lp-bg-glow"></div>
+
+  <!-- Header / Navigation -->
+  <header class="lp-header header">
+    <div class="lp-container">
+      <nav class="lp-navbar">
+        <a href="landing.html" class="lp-brand">
+          <div class="lp-brand-icon">
+            <i class="ri-box-3-fill"></i>
+          </div>
+          <span>AutoLabel</span>
+          <span class="lp-brand-badge">3D</span>
+        </a>
+
+        <ul class="lp-nav-links">
+          <li><a href="#features" class="lp-nav-link">Tính năng</a></li>
+          <li><a href="#how-it-works" class="lp-nav-link">Quy trình</a></li>
+          <li><a href="#review-exception" class="lp-nav-link">Duyệt rủi ro</a></li>
+          <li><a href="#specs" class="lp-nav-link">Định dạng</a></li>
+          <li><a href="projects.html" class="lp-nav-link">Dự án</a></li>
+        </ul>
+
+        <div class="lp-nav-actions header-right">
+          <!-- Nút chuyển chế độ Sáng / Tối chính thức của hệ thống AutoLabel -->
+          <button class="theme-toggle-btn" type="button" aria-label="Chế độ sáng / tối"></button>
+
+          <a href="login.html" class="lp-btn lp-btn-ghost" id="lpUserNav">
+            <i class="ri-user-line"></i>
+            <span>Đăng nhập</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="lp-hero">
+    <div class="lp-container">
+      <!-- Announcement Pill -->
+      <div class="lp-hero-badge">
+        <span class="lp-badge-dot"></span>
+        <span>QA Agent đa tín hiệu, chỉ duyệt các ca rủi ro</span>
+      </div>
+
+      <!-- Main Title -->
+      <h1 class="lp-hero-title">
+        Từ dữ liệu cảm biến thô<br>
+        <span class="lp-text-gradient">đến bộ nhãn 3D chính xác</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="lp-hero-sub">
+        Gán nhãn tự động camera 2D và LiDAR 3D cho xe tự lái. Mô hình gán nhãn trước, QA Agent lọc rủi ro, người duyệt chỉ xử lý số ít ca khó.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="lp-hero-ctas">
+        <a href="projects.html" class="lp-btn lp-btn-primary lp-btn-lg">
+          <i class="ri-rocket-line"></i>
+          <span>Vào ứng dụng</span>
+          <i class="ri-arrow-right-line"></i>
+        </a>
+        <a href="#how-it-works" class="lp-btn lp-btn-secondary lp-btn-lg">
+          <i class="ri-play-circle-line"></i>
+          <span>Cách hoạt động</span>
+        </a>
+      </div>
+
+      <!-- Proof Points Checklist -->
+      <div class="lp-hero-proof">
+        <div class="lp-proof-item">
+          <i class="ri-checkbox-circle-fill"></i>
+          <span>Đồng bộ camera 2D và LiDAR 3D</span>
+        </div>
+        <div class="lp-proof-item">
+          <i class="ri-checkbox-circle-fill"></i>
+          <span>Hỗ trợ video, ảnh, nuScenes, KITTI</span>
+        </div>
+        <div class="lp-proof-item">
+          <i class="ri-checkbox-circle-fill"></i>
+          <span>Tự làm mờ khuôn mặt và biển số</span>
+        </div>
+      </div>
+
+      <!-- Interactive Showcase Mockup -->
+      <div class="lp-mockup-wrapper">
+        <div class="lp-mockup-glow"></div>
+        <div class="lp-mockup-window">
+          <!-- Window Titlebar -->
+          <div class="lp-mockup-titlebar">
+            <div class="lp-mockup-dots">
+              <span class="lp-mockup-dot lp-dot-red"></span>
+              <span class="lp-mockup-dot lp-dot-yellow"></span>
+              <span class="lp-mockup-dot lp-dot-green"></span>
+            </div>
+            <!-- View Selector Tabs -->
+            <div class="lp-mockup-tabs">
+              <button type="button" class="lp-mockup-tab active" data-view="bev">
+                <i class="ri-box-3-line"></i>
+                <span>LiDAR 3D (BEV)</span>
+              </button>
+              <button type="button" class="lp-mockup-tab" data-view="cam">
+                <i class="ri-camera-lens-line"></i>
+                <span>Camera 2D</span>
+              </button>
+              <button type="button" class="lp-mockup-tab" data-view="qa">
+                <i class="ri-shield-check-line"></i>
+                <span>QA Agent</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mockup Views Content -->
+          <div class="lp-mockup-content">
+            <!-- VIEW 1: 3D LiDAR BEV -->
+            <div class="lp-mock-view active" id="view-bev">
+              <div class="lp-bev-canvas">
+                <img src="demo_lidar_bev.png" alt="Point cloud LiDAR nhìn từ trên xuống (BEV)" class="lp-lidar-img">
+              </div>
+            </div>
+
+            <!-- VIEW 2: Camera 2D Fusion -->
+            <div class="lp-mock-view" id="view-cam">
+              <div class="lp-cam-view">
+                <img src="demo_camera_2d.png" alt="Box 2D trên ảnh camera" class="lp-cam-img">
+              </div>
+            </div>
+
+            <!-- VIEW 3: QA Agent Breakdown -->
+            <div class="lp-mock-view" id="view-qa">
+              <div class="lp-qa-view">
+                <div class="lp-qa-header">
+                  <div class="lp-qa-title">
+                    <i class="ri-cpu-line" style="color: #3b82f6;"></i>
+                    <span>QA Agent — Kiểm tra đối tượng #box-car-104</span>
+                  </div>
+                  <span class="lp-qa-status-pill lp-status-ok">Đạt</span>
+                </div>
+
+                <div class="lp-qa-grid">
+                  <div class="lp-qa-card">
+                    <div class="lp-qa-card-head">
+                      <span>1. Độ tin cậy</span>
+                      <span class="lp-qa-status-pill lp-status-ok">TỐT</span>
+                    </div>
+                    <div class="lp-qa-card-val">0,94 <span style="font-size: 12px; color: #94a3b8; font-weight: normal;">(YOLOE-26L + BEVFusion)</span></div>
+                  </div>
+
+                  <div class="lp-qa-card">
+                    <div class="lp-qa-card-head">
+                      <span>2. Điểm LiDAR</span>
+                      <span class="lp-qa-status-pill lp-status-ok">TỐT</span>
+                    </div>
+                    <div class="lp-qa-card-val">186 điểm <span style="font-size: 12px; color: #94a3b8; font-weight: normal;">(đủ điểm)</span></div>
+                  </div>
+
+                  <div class="lp-qa-card">
+                    <div class="lp-qa-card-head">
+                      <span>3. Ổn định theo thời gian</span>
+                      <span class="lp-qa-status-pill lp-status-ok">TỐT</span>
+                    </div>
+                    <div class="lp-qa-card-val">Nhất quán <span style="font-size: 12px; color: #94a3b8; font-weight: normal;">(frame t-2 đến t+2)</span></div>
+                  </div>
+
+                  <div class="lp-qa-card">
+                    <div class="lp-qa-card-head">
+                      <span>4. Kích thước hợp lý</span>
+                      <span class="lp-qa-status-pill lp-status-ok">TỐT</span>
+                    </div>
+                    <div class="lp-qa-card-val">4,5 × 1,8 × 1,5 m <span style="font-size: 12px; color: #94a3b8; font-weight: normal;">(đúng cỡ ô tô)</span></div>
+                  </div>
+                </div>
+
+                <div class="lp-qa-decision">
+                  <div class="lp-qa-decision-left">
+                    <i class="ri-checkbox-circle-fill" style="color: #34d399; font-size: 24px;"></i>
+                    <div>
+                      <div class="lp-qa-decision-text">Rủi ro = 0,60·(1 − độ tin cậy) + 0,25·LiDAR + 0,15·kích thước</div>
+                      <div class="lp-qa-decision-sub">Mức rủi ro: <b style="color: var(--lp-accent-green);">0,06 &lt; 0,17</b></div>
+                    </div>
+                  </div>
+                  <div class="lp-qa-verdict-badge lp-verdict-low">
+                    🟢 Duyệt hàng loạt
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Why It Matters -->
+  <section class="lp-section" id="features">
+    <div class="lp-container">
+      <div class="lp-section-header">
+        <span class="lp-section-pill">TÍNH NĂNG</span>
+        <h2 class="lp-section-title">Phần lớn thời gian gán nhãn thủ công dành cho những box quá dễ</h2>
+        <p class="lp-section-desc">
+          AutoLabel 3D đảo ngược quy trình. Mô hình làm trước phần việc lặp lại, QA Agent kiểm tra chất lượng, người duyệt chỉ xử lý các ca ngoại lệ.
+        </p>
+      </div>
+
+      <div class="lp-grid-3">
+        <!-- Card 1: Review by Exception (Tia sét 3D + Bounding Box phân tầng chuyển động) -->
+        <div class="lp-card">
+          <div class="lp-card-icon-3d lp-3d-flash">
+            <div class="lp-3d-glow lp-glow-cyan"></div>
+            <div class="lp-3d-symbol lp-3d-symbol-flash" aria-label="Chỉ duyệt ca rủi ro">
+              <div class="lp-3d-flash-shape">
+                <i class="ri-flashlight-fill"></i>
+              </div>
+              <div class="lp-3d-orbit-ring ring-1"></div>
+              <div class="lp-3d-orbit-ring ring-2"></div>
+              <div class="lp-3d-bbox-badge"><i class="ri-checkbox-circle-fill"></i></div>
+            </div>
+          </div>
+          <h3 class="lp-card-title">Chỉ duyệt ca rủi ro</h3>
+          <p class="lp-card-desc">
+            Không cần xem lại toàn bộ dữ liệu. Hệ thống xếp hạng mức rủi ro và gom các box an toàn để duyệt hàng loạt bằng một cú bấm.
+          </p>
+        </div>
+
+        <!-- Card 2: QA Agent 4 Trụ Cột (Khiên an ninh 3D bảo mật đa lớp + Vành đai Radar quét) -->
+        <div class="lp-card">
+          <div class="lp-card-icon-3d lp-3d-shield">
+            <div class="lp-3d-glow lp-glow-purple"></div>
+            <div class="lp-3d-symbol lp-3d-symbol-shield" aria-label="QA Agent 4 tín hiệu">
+              <div class="lp-3d-shield-shape">
+                <i class="ri-shield-check-fill"></i>
+              </div>
+              <div class="lp-3d-radar-sweep"></div>
+              <div class="lp-3d-orbit-satellite sat-1"><i class="ri-cpu-line"></i></div>
+              <div class="lp-3d-orbit-satellite sat-2"><i class="ri-focus-3-line"></i></div>
+            </div>
+          </div>
+          <h3 class="lp-card-title">QA Agent 4 tín hiệu</h3>
+          <p class="lp-card-desc">
+            Mỗi box được kiểm tra chéo qua độ tin cậy của mô hình, số điểm LiDAR, độ ổn định qua các frame và kích thước thực tế.
+          </p>
+        </div>
+
+        <!-- Card 3: Lan Truyền Nhãn Thông Minh (Mạng đồ thị nút 3D kết nối luồng lan truyền) -->
+        <div class="lp-card">
+          <div class="lp-card-icon-3d lp-3d-merge">
+            <div class="lp-3d-glow lp-glow-blue"></div>
+            <div class="lp-3d-symbol lp-3d-symbol-nodes" aria-label="Lan truyền nhãn">
+              <div class="lp-3d-node-main">
+                <i class="ri-git-merge-fill"></i>
+              </div>
+              <div class="lp-3d-node-pulse pulse-1"></div>
+              <div class="lp-3d-node-pulse pulse-2"></div>
+              <div class="lp-3d-node-child node-a"><i class="ri-box-3-fill"></i></div>
+              <div class="lp-3d-node-child node-b"><i class="ri-box-3-fill"></i></div>
+            </div>
+          </div>
+          <h3 class="lp-card-title">Lan truyền nhãn</h3>
+          <p class="lp-card-desc">
+            Duyệt xong một keyframe, nhãn tự lan truyền sang các frame kế tiếp nhờ optical flow và chuyển động của xe (ego-pose).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: How It Works -->
+  <section class="lp-section lp-section-compact" id="how-it-works" style="background: var(--lp-bg-subtle);">
+    <div class="lp-container">
+      <div class="lp-section-header">
+        <span class="lp-section-pill">QUY TRÌNH</span>
+        <h2 class="lp-section-title">Từ dữ liệu thô đến bộ nhãn sẵn sàng huấn luyện</h2>
+        <p class="lp-section-desc">
+          Ba bước chuẩn bị dữ liệu cho xe tự lái.
+        </p>
+      </div>
+
+      <div class="lp-steps-container">
+        <!-- Step 1 -->
+        <div class="lp-step-card">
+          <span class="lp-step-num">BƯỚC 01</span>
+          <h3 class="lp-step-title">Tải dữ liệu lên</h3>
+          <p class="lp-step-text">
+            Tải lên video, ảnh hoặc dataset LiDAR + camera (nuScenes, KITTI). Hệ thống tự cắt keyframe và đồng bộ toạ độ các cảm biến.
+          </p>
+          <span class="lp-step-tag"><i class="ri-upload-cloud-line"></i> Nạp dữ liệu</span>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="lp-step-card">
+          <span class="lp-step-num">BƯỚC 02</span>
+          <h3 class="lp-step-title">Gán nhãn tự động và chấm rủi ro</h3>
+          <p class="lp-step-text">
+            YOLOE-26L và BEVFusion tạo box 2D và 3D. QA Agent chấm mức rủi ro từng box: Thấp (&lt; 0,17), Trung bình và Cao.
+          </p>
+          <span class="lp-step-tag"><i class="ri-cpu-line"></i> QA đa tín hiệu</span>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="lp-step-card">
+          <span class="lp-step-num">BƯỚC 03</span>
+          <h3 class="lp-step-title">Duyệt và xuất dữ liệu</h3>
+          <p class="lp-step-text">
+            Duyệt hàng loạt box an toàn, sửa box bị cảnh báo bằng ✨ Chọn thông minh (SAM 2.1), rồi xuất COCO, YOLO, Pascal VOC, CVAT (2D) hoặc nuScenes, KITTI, Waymo (3D).
+          </p>
+          <span class="lp-step-tag"><i class="ri-file-download-line"></i> Sẵn sàng huấn luyện</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Review by Exception -->
+  <section class="lp-section" id="review-exception">
+    <div class="lp-container">
+      <div class="lp-section-header">
+        <span class="lp-section-pill">MỨC RỦI RO</span>
+        <h2 class="lp-section-title">Phân loại rủi ro tự động</h2>
+        <p class="lp-section-desc">
+          Chỉ khoảng 10% trường hợp cần người duyệt can thiệp.
+        </p>
+      </div>
+
+      <div class="lp-risk-grid">
+        <!-- Low Risk -->
+        <div class="lp-risk-card lp-risk-low">
+          <div class="lp-risk-header">
+            <span class="lp-risk-pill lp-pill-low">RỦI RO THẤP</span>
+            <span class="lp-risk-threshold">Rủi ro &lt; 0,17</span>
+          </div>
+          <h3 class="lp-risk-title">Gom lại để duyệt hàng loạt</h3>
+          <p class="lp-risk-desc">
+            Đối tượng rõ ràng, đủ điểm LiDAR, track ổn định qua nhiều frame. Tỷ lệ sai chỉ 9% trên tập thử nghiệm.
+          </p>
+          <div class="lp-risk-action">
+            <i class="ri-check-double-line" style="color: var(--lp-accent-green);"></i>
+            <span>Duyệt hàng loạt bằng một cú bấm</span>
+          </div>
+        </div>
+
+        <!-- Medium Risk -->
+        <div class="lp-risk-card lp-risk-med">
+          <div class="lp-risk-header">
+            <span class="lp-risk-pill lp-pill-med">RỦI RO TRUNG BÌNH</span>
+            <span class="lp-risk-threshold">0,17 ≤ Rủi ro &lt; 0,40</span>
+          </div>
+          <h3 class="lp-risk-title">Cần xem lại</h3>
+          <p class="lp-risk-desc">
+            Đối tượng bị che một phần, ở xa nên ít điểm LiDAR, hoặc độ tin cậy trung bình. Người duyệt xem nhanh để xác nhận.
+          </p>
+          <div class="lp-risk-action">
+            <i class="ri-eye-line" style="color: var(--lp-accent-amber);"></i>
+            <span>Kiểm tra và nhận gợi ý</span>
+          </div>
+        </div>
+
+        <!-- High Risk -->
+        <div class="lp-risk-card lp-risk-high">
+          <div class="lp-risk-header">
+            <span class="lp-risk-pill lp-pill-high">RỦI RO CAO</span>
+            <span class="lp-risk-threshold">Rủi ro ≥ 0,40</span>
+          </div>
+          <h3 class="lp-risk-title">Ưu tiên xử lý trước</h3>
+          <p class="lp-risk-desc">
+            Lớp mâu thuẫn, kích thước bất thường hoặc box chập chờn giữa các frame. Được đưa lên đầu danh sách để sửa kỹ.
+          </p>
+          <div class="lp-risk-action">
+            <i class="ri-alert-line" style="color: var(--lp-accent-red);"></i>
+            <span>Sửa box / Đổi lớp / Giữ / Xoá</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Tech & Specs Grid -->
+  <section class="lp-section lp-section-compact" id="specs" style="background: var(--lp-bg-subtle);">
+    <div class="lp-container">
+      <div class="lp-section-header">
+        <span class="lp-section-pill">CÔNG NGHỆ</span>
+        <h2 class="lp-section-title">Sẵn sàng cho quy mô lớn</h2>
+        <p class="lp-section-desc">
+          Hiệu năng cao, bảo mật và dễ tích hợp vào hệ thống MLOps.
+        </p>
+      </div>
+
+      <div class="lp-grid-4">
+        <!-- Spec 1: Mô hình Hiện đại (Khối não bộ AI 3D phát sáng + Synapse luân chuyển) -->
+        <div class="lp-spec-card">
+          <div class="lp-card-icon-3d lp-3d-model">
+            <div class="lp-3d-glow lp-glow-blue"></div>
+            <div class="lp-3d-symbol lp-3d-symbol-brain" aria-label="Mô hình hiện đại">
+              <div class="lp-3d-brain-core"><i class="ri-brain-line"></i></div>
+              <div class="lp-3d-halo halo-1"></div>
+              <div class="lp-3d-sparkle spark-1"><i class="ri-sparkling-fill"></i></div>
+              <div class="lp-3d-sparkle spark-2"><i class="ri-cpu-line"></i></div>
+            </div>
+          </div>
+          <h4 class="lp-spec-title">Mô hình hiện đại</h4>
+          <p class="lp-spec-text">YOLOE-26L v2 đa miền, BEVFusion kết hợp LiDAR và camera, SAM 2.1 cho Chọn thông minh.</p>
+        </div>
+
+        <!-- Spec 2: Bảo mật & Quyền riêng tư (Ổ khóa an ninh 3D đóng mở + Khiên quét) -->
+        <div class="lp-spec-card">
+          <div class="lp-card-icon-3d lp-3d-lock">
+            <div class="lp-3d-glow lp-glow-cyan"></div>
+            <div class="lp-3d-symbol lp-3d-symbol-lock" aria-label="Bảo mật và quyền riêng tư">
+              <div class="lp-3d-lock-body"><i class="ri-shield-keyhole-line"></i></div>
+              <div class="lp-3d-shield-ring"></div>
+              <div class="lp-3d-shutter-blade blade-1"></div>
+              <div class="lp-3d-shutter-blade blade-2"></div>
+            </div>
+          </div>
+          <h4 class="lp-spec-title">Bảo mật và quyền riêng tư</h4>
+          <p class="lp-spec-text">Tự làm mờ khuôn mặt và biển số trước khi hiển thị. Chạy được trên máy chủ nội bộ.</p>
+        </div>
+
+        <!-- Spec 3: Xuất Chuẩn Đa Dạng (Tệp dữ liệu 3D phân tầng lơ lửng + Mũi tên trích xuất) -->
+        <div class="lp-spec-card">
+          <div class="lp-card-icon-3d lp-3d-export">
+            <div class="lp-3d-glow lp-glow-purple"></div>
+            <div class="lp-3d-symbol lp-3d-symbol-export" aria-label="Nhiều định dạng xuất">
+              <div class="lp-3d-dataset-stack layer-top"><i class="ri-file-code-line"></i></div>
+              <div class="lp-3d-dataset-stack layer-mid"></div>
+              <div class="lp-3d-dataset-stack layer-bot"></div>
+              <div class="lp-3d-export-arrow"><i class="ri-download-2-line"></i></div>
+            </div>
+          </div>
+          <h4 class="lp-spec-title">Nhiều định dạng xuất</h4>
+          <p class="lp-spec-text">2D: COCO, YOLO, Pascal VOC, CVAT. 3D: nuScenes, KITTI, Waymo.</p>
+        </div>
+
+        <!-- Spec 4: Audit Log Minh Bạch (Đồng hồ / Vòng quay lịch sử 3D với con trỏ thời gian) -->
+        <div class="lp-spec-card">
+          <div class="lp-card-icon-3d lp-3d-audit">
+            <div class="lp-3d-glow lp-glow-emerald"></div>
+            <div class="lp-3d-symbol lp-3d-symbol-audit" aria-label="Nhật ký minh bạch">
+              <div class="lp-3d-audit-dial"><i class="ri-history-line"></i></div>
+              <div class="lp-3d-audit-dial-ring"></div>
+              <div class="lp-3d-audit-marker marker-tick"></div>
+              <div class="lp-3d-audit-badge"><i class="ri-check-line"></i></div>
+            </div>
+          </div>
+          <h4 class="lp-spec-title">Nhật ký minh bạch</h4>
+          <p class="lp-spec-text">Mọi thao tác đều được ghi nhật ký. Dữ liệu được kiểm tra tự động trước khi xuất.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metrics Showcase -->
+  <section class="lp-section">
+    <div class="lp-container">
+      <div class="lp-metrics-strip">
+        <div class="lp-metric-item">
+          <div class="lp-metric-val">10x</div>
+          <div class="lp-metric-label">Tốc độ chuẩn bị dữ liệu</div>
+        </div>
+        <div class="lp-metric-item">
+          <div class="lp-metric-val">95%</div>
+          <div class="lp-metric-label">Tỷ lệ phát hiện lỗi</div>
+        </div>
+        <div class="lp-metric-item">
+          <div class="lp-metric-val">&lt; 0,17</div>
+          <div class="lp-metric-label">Ngưỡng rủi ro để duyệt hàng loạt</div>
+        </div>
+        <div class="lp-metric-item">
+          <div class="lp-metric-val">100%</div>
+          <div class="lp-metric-label">Dữ liệu nằm trong tay bạn</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA Banner -->
+  <section class="lp-section lp-section-compact">
+    <div class="lp-container">
+      <div class="lp-cta-card">
+        <h2 class="lp-cta-title">Chuẩn bị dữ liệu huấn luyện xe tự lái nhanh hơn</h2>
+        <p class="lp-cta-sub">
+          Tạo dự án đầu tiên trong vài phút. Mô hình và QA Agent lo phần việc lặp lại.
+        </p>
+        <div class="lp-cta-actions">
+          <a href="projects.html" class="lp-btn lp-btn-primary lp-btn-lg">
+            <i class="ri-add-line"></i>
+            <span>Tạo dự án</span>
+          </a>
+          <a href="login.html" class="lp-btn lp-btn-secondary lp-btn-lg">
+            <i class="ri-user-follow-line"></i>
+            <span>Đăng nhập</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="lp-footer">
+    <div class="lp-container">
+      <div class="lp-footer-grid">
+        <div class="lp-footer-brand">
+          <a href="landing.html" class="lp-brand">
+            <div class="lp-brand-icon">
+              <i class="ri-box-3-fill"></i>
+            </div>
+            <span>AutoLabel</span>
+            <span class="lp-brand-badge">3D</span>
+          </a>
+          <p>
+            Gán nhãn tự động ảnh và LiDAR (2D / 3D) cho xe tự lái, kiểm tra bằng QA Agent đa tín hiệu.
+          </p>
+        </div>
+
+        <div class="lp-footer-col">
+          <h4>Ứng dụng</h4>
+          <ul>
+            <li><a href="projects.html">Dự án</a></li>
+            <li><a href="frames.html">Frame</a></li>
+            <li><a href="export.html">Xuất dữ liệu</a></li>
+            <li><a href="login.html">Đăng nhập</a></li>
+          </ul>
+        </div>
+
+        <div class="lp-footer-col">
+          <h4>Quy trình</h4>
+          <ul>
+            <li><a href="#how-it-works">Nạp dữ liệu</a></li>
+            <li><a href="#features">QA Agent đa tín hiệu</a></li>
+            <li><a href="#review-exception">Mức rủi ro</a></li>
+            <li><a href="#specs">Định dạng hỗ trợ</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="common.js?v=3d74"></script>
+  <script>
+    // Xử lý chuyển đổi Tab trên Interactive Mockup
+    (function initMockup() {
+      var tabs = document.querySelectorAll('.lp-mockup-tab');
+      var views = {
+        bev: document.getElementById('view-bev'),
+        cam: document.getElementById('view-cam'),
+        qa: document.getElementById('view-qa')
+      };
+
+      tabs.forEach(function(tab) {
+        tab.addEventListener('click', function() {
+          var viewName = this.getAttribute('data-view');
+          tabs.forEach(function(t) { t.classList.remove('active'); });
+          this.classList.add('active');
+
+          Object.keys(views).forEach(function(k) {
+            if (views[k]) {
+              views[k].classList.toggle('active', k === viewName);
+            }
+          });
+        });
+      });
+    })();
+
+    // Đồng bộ theme với hệ thống
+    (function syncTheme() {
+      // Lắng nghe thay đổi từ các tab khác
+      window.addEventListener('storage', function(e) {
+        if (e.key === 'autolabel_theme' && e.newValue) {
+          document.documentElement.setAttribute('data-theme', e.newValue);
+        }
+      });
+
+      // Đồng bộ khi có thay đổi theme
+      window.addEventListener('storage', function(e) {
+        if (e.key === 'autolabel_theme' && e.newValue) {
+          document.documentElement.setAttribute('data-theme', e.newValue);
+          if (window.ALC && typeof window.ALC.initTheme === 'function') {
+            window.ALC.initTheme();
+          }
+        }
+      });
+    })();
+
+    // Render thông tin người dùng nếu đã đăng nhập thông qua common.js
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.ALC && typeof window.ALC.renderUser === 'function') {
+        var userEl = document.getElementById('lpUserNav');
+        if (userEl) {
+          window.ALC.renderUser(userEl).catch(function() {});
+        }
+      }
+    });
+  </script>
+</body>
+</html>

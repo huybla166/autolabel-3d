@@ -1,0 +1,99 @@
+{
+ "images": 1000,
+ "models": {
+  "yoloe_v2": {
+   "mAP50": 0.7784,
+   "images": 1000,
+   "per_class": {
+    "car": {
+     "ap50": 0.9114,
+     "gt": 2879
+    },
+    "truck": {
+     "ap50": 0.7602,
+     "gt": 371
+    },
+    "bus": {
+     "ap50": 0.7324,
+     "gt": 122
+    },
+    "trailer": {
+     "ap50": 0.417,
+     "gt": 27
+    },
+    "construction vehicle": {
+     "ap50": 0.6884,
+     "gt": 90
+    },
+    "pedestrian": {
+     "ap50": 0.862,
+     "gt": 1944
+    },
+    "bicycle": {
+     "ap50": 0.8361,
+     "gt": 229
+    },
+    "motorcycle": {
+     "ap50": 0.8567,
+     "gt": 189
+    },
+    "traffic cone": {
+     "ap50": 0.8855,
+     "gt": 1013
+    },
+    "barrier": {
+     "ap50": 0.834,
+     "gt": 1135
+    }
+   },
+   "seconds_per_image": 0.076
+  },
+  "yoloe_zero_shot": {
+   "mAP50": 0.405,
+   "images": 1000,
+   "per_class": {
+    "car": {
+     "ap50": 0.6481,
+     "gt": 2879
+    },
+    "truck": {
+     "ap50": 0.4546,
+     "gt": 371
+    },
+    "bus": {
+     "ap50": 0.4677,
+     "gt": 122
+    },
+    "trailer": {
+     "ap50": 0.0,
+     "gt": 27
+    },
+    "construction vehicle": {
+     "ap50": 0.1441,
+     "gt": 90
+    },
+    "pedestrian": {
+     "ap50": 0.5659,
+     "gt": 1944
+    },
+    "bicycle": {
+     "ap50": 0.5636,
+     "gt": 229
+    },
+    "motorcycle": {
+     "ap50": 0.615,
+     "gt": 189
+    },
+    "traffic cone": {
+     "ap50": 0.5593,
+     "gt": 1013
+    },
+    "barrier": {
+     "ap50": 0.032,
+     "gt": 1135
+    }
+   },
+   "seconds_per_image": 0.081
+  }
+ }
+}

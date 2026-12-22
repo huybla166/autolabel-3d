@@ -1,0 +1,338 @@
+{
+ "CenterPoint voxel + track | greedy (mặc định)": {
+  "track_sec": 3.1,
+  "id_switches": 1206,
+  "matched": 23099,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.5729,
+   "NDS": 0.5834
+  },
+  "heldout": {
+   "mAP": 0.6164,
+   "NDS": 0.6885
+  }
+ },
+ "CenterPoint voxel + track | hungarian": {
+  "track_sec": 5.37,
+  "id_switches": 1786,
+  "matched": 23072,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.572,
+   "NDS": 0.5845
+  },
+  "heldout": {
+   "mAP": 0.6113,
+   "NDS": 0.6838
+  }
+ },
+ "CenterPoint voxel + track | greedy, 2 lượt": {
+  "track_sec": 3.29,
+  "id_switches": 1206,
+  "matched": 23099,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.5729,
+   "NDS": 0.5834
+  },
+  "heldout": {
+   "mAP": 0.6164,
+   "NDS": 0.6885
+  }
+ },
+ "CenterPoint voxel + track | hungarian, 2 lượt": {
+  "track_sec": 2.84,
+  "id_switches": 1247,
+  "matched": 23136,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.5772,
+   "NDS": 0.5857
+  },
+  "heldout": {
+   "mAP": 0.6147,
+   "NDS": 0.6872
+  }
+ },
+ "Gộp 4 mô hình LiDAR + track | greedy (mặc định)": {
+  "track_sec": 4.07,
+  "id_switches": 893,
+  "matched": 20606,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.6539,
+   "NDS": 0.6471
+  },
+  "heldout": {
+   "mAP": 0.6736,
+   "NDS": 0.7171
+  }
+ },
+ "Gộp 4 mô hình LiDAR + track | hungarian": {
+  "track_sec": 6.3,
+  "id_switches": 1633,
+  "matched": 20419,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.6444,
+   "NDS": 0.6423
+  },
+  "heldout": {
+   "mAP": 0.6661,
+   "NDS": 0.7091
+  }
+ },
+ "Gộp 4 mô hình LiDAR + track | greedy, 2 lượt": {
+  "track_sec": 4.25,
+  "id_switches": 893,
+  "matched": 20606,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.6539,
+   "NDS": 0.6471
+  },
+  "heldout": {
+   "mAP": 0.6736,
+   "NDS": 0.7171
+  }
+ },
+ "Gộp 4 mô hình LiDAR + track | hungarian, 2 lượt": {
+  "track_sec": 3.85,
+  "id_switches": 903,
+  "matched": 20608,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.6479,
+   "NDS": 0.6445
+  },
+  "heldout": {
+   "mAP": 0.6716,
+   "NDS": 0.7156
+  }
+ },
+ "CenterPoint voxel + track | chờ 1 keyframe": {
+  "track_sec": 2.25,
+  "id_switches": 1314,
+  "matched": 23012,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.5445,
+   "NDS": 0.5689
+  },
+  "heldout": {
+   "mAP": 0.6064,
+   "NDS": 0.6839
+  }
+ },
+ "CenterPoint voxel + track | chờ 2 keyframe": {
+  "track_sec": 2.66,
+  "id_switches": 1218,
+  "matched": 23067,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.5661,
+   "NDS": 0.5804
+  },
+  "heldout": {
+   "mAP": 0.6135,
+   "NDS": 0.6864
+  }
+ },
+ "CenterPoint voxel + track | chờ 3 keyframe (mặc định)": {
+  "track_sec": 2.68,
+  "id_switches": 1206,
+  "matched": 23099,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.5729,
+   "NDS": 0.5834
+  },
+  "heldout": {
+   "mAP": 0.6164,
+   "NDS": 0.6885
+  }
+ },
+ "CenterPoint voxel + track | chờ 5 keyframe": {
+  "track_sec": 2.84,
+  "id_switches": 1228,
+  "matched": 23110,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.5819,
+   "NDS": 0.5885
+  },
+  "heldout": {
+   "mAP": 0.6225,
+   "NDS": 0.6914
+  }
+ },
+ "CenterPoint voxel + track | chờ 8 keyframe": {
+  "track_sec": 3.14,
+  "id_switches": 1238,
+  "matched": 23115,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.588,
+   "NDS": 0.5916
+  },
+  "heldout": {
+   "mAP": 0.6261,
+   "NDS": 0.6932
+  }
+ },
+ "Gộp 4 mô hình LiDAR + track | chờ 1 keyframe": {
+  "track_sec": 3.3,
+  "id_switches": 898,
+  "matched": 20733,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.652,
+   "NDS": 0.6461
+  },
+  "heldout": {
+   "mAP": 0.67,
+   "NDS": 0.7141
+  }
+ },
+ "Gộp 4 mô hình LiDAR + track | chờ 2 keyframe": {
+  "track_sec": 3.43,
+  "id_switches": 874,
+  "matched": 20637,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.6518,
+   "NDS": 0.646
+  },
+  "heldout": {
+   "mAP": 0.6719,
+   "NDS": 0.7152
+  }
+ },
+ "Gộp 4 mô hình LiDAR + track | chờ 3 keyframe (mặc định)": {
+  "track_sec": 3.35,
+  "id_switches": 893,
+  "matched": 20606,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.6538,
+   "NDS": 0.647
+  },
+  "heldout": {
+   "mAP": 0.6736,
+   "NDS": 0.7172
+  }
+ },
+ "Gộp 4 mô hình LiDAR + track | chờ 5 keyframe": {
+  "track_sec": 5.63,
+  "id_switches": 901,
+  "matched": 20598,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.6542,
+   "NDS": 0.6473
+  },
+  "heldout": {
+   "mAP": 0.6758,
+   "NDS": 0.7184
+  }
+ },
+ "Gộp 4 mô hình LiDAR + track | chờ 8 keyframe": {
+  "track_sec": 3.47,
+  "id_switches": 917,
+  "matched": 20588,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.6566,
+   "NDS": 0.6484
+  },
+  "heldout": {
+   "mAP": 0.6762,
+   "NDS": 0.7185
+  }
+ },
+ "CenterPoint voxel + track | chờ 12 keyframe": {
+  "track_sec": 3.59,
+  "id_switches": 1238,
+  "matched": 23112,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.5894,
+   "NDS": 0.5924
+  },
+  "heldout": {
+   "mAP": 0.627,
+   "NDS": 0.6936
+  }
+ },
+ "CenterPoint voxel + track | chờ 16 keyframe": {
+  "track_sec": 4.0,
+  "id_switches": 1237,
+  "matched": 23112,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.5896,
+   "NDS": 0.5927
+  },
+  "heldout": {
+   "mAP": 0.6274,
+   "NDS": 0.6937
+  }
+ },
+ "CenterPoint voxel + track | chờ 24 keyframe": {
+  "track_sec": 3.81,
+  "id_switches": 1239,
+  "matched": 23109,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.5899,
+   "NDS": 0.5928
+  },
+  "heldout": {
+   "mAP": 0.6281,
+   "NDS": 0.6941
+  }
+ },
+ "Gộp 4 mô hình LiDAR + track | chờ 12 keyframe": {
+  "track_sec": 4.12,
+  "id_switches": 918,
+  "matched": 20577,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.656,
+   "NDS": 0.648
+  },
+  "heldout": {
+   "mAP": 0.677,
+   "NDS": 0.7188
+  }
+ },
+ "Gộp 4 mô hình LiDAR + track | chờ 16 keyframe": {
+  "track_sec": 4.47,
+  "id_switches": 918,
+  "matched": 20567,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.6559,
+   "NDS": 0.6479
+  },
+  "heldout": {
+   "mAP": 0.677,
+   "NDS": 0.7188
+  }
+ },
+ "Gộp 4 mô hình LiDAR + track | chờ 24 keyframe": {
+  "track_sec": 6.73,
+  "id_switches": 920,
+  "matched": 20570,
+  "n_gt": 31937,
+  "dev": {
+   "mAP": 0.6562,
+   "NDS": 0.6481
+  },
+  "heldout": {
+   "mAP": 0.6769,
+   "NDS": 0.7188
+  }
+ }
+}

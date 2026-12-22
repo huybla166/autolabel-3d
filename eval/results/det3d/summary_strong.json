@@ -1,0 +1,911 @@
+{
+ "scenes": [
+  "scene-0003",
+  "scene-0012",
+  "scene-0013",
+  "scene-0014",
+  "scene-0015",
+  "scene-0016",
+  "scene-0017",
+  "scene-0018",
+  "scene-0035",
+  "scene-0036",
+  "scene-0038",
+  "scene-0039",
+  "scene-0092",
+  "scene-0093",
+  "scene-0094",
+  "scene-0095",
+  "scene-0096",
+  "scene-0097",
+  "scene-0098",
+  "scene-0099",
+  "scene-0100",
+  "scene-0101",
+  "scene-0102",
+  "scene-0103",
+  "scene-0796",
+  "scene-0916"
+ ],
+ "n_samples": 1035,
+ "dev_scenes": [
+  "scene-0035",
+  "scene-0097",
+  "scene-0101"
+ ],
+ "models": {
+  "pointpillars": {
+   "model": "pointpillars",
+   "label": "PointPillars (FPN)",
+   "sensor": "LiDAR",
+   "paper": {
+    "mAP": 39.7,
+    "NDS": 53.2
+   },
+   "results": "<HOME>\\Desktop\\Final\\P-130-kien\\tools3d\\work26\\preds\\pointpillars\\pred_instances_3d\\results_nusc.json",
+   "seconds": 332.7,
+   "n_samples": 1035,
+   "s_per_sample": 0.321,
+   "peak_gpu_gb": 1.91,
+   "mAP": 0.43468003677297296,
+   "NDS": 0.5529421046187173,
+   "ap": {
+    "car": 0.8363216643578847,
+    "truck": 0.3671606692634101,
+    "bus": 0.5483501187038702,
+    "trailer": 0.21816768737572234,
+    "construction_vehicle": 0.21243873184036743,
+    "pedestrian": 0.7630235942950757,
+    "motorcycle": 0.12863871308342917,
+    "bicycle": 0.2709318908394654,
+    "traffic_cone": 0.5772826341806128,
+    "barrier": 0.42448466378989175
+   },
+   "tp_errors": {
+    "trans_err": 0.38103491696368874,
+    "scale_err": 0.2576275647894002,
+    "orient_err": 0.5355002779281848,
+    "vel_err": 0.34450562230690845,
+    "attr_err": 0.1253107556895092
+   },
+   "pr": {
+    "thresholds": [
+     0.05,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6
+    ],
+    "precision": [
+     0.1228,
+     0.2973,
+     0.5945,
+     0.7696,
+     0.8784,
+     0.9344,
+     0.9648
+    ],
+    "recall": [
+     0.9431,
+     0.8979,
+     0.7753,
+     0.6373,
+     0.4986,
+     0.3685,
+     0.264
+    ],
+    "n_gt": 24591
+   },
+   "splits": {
+    "dev": {
+     "mAP": 0.394,
+     "NDS": 0.503
+    },
+    "heldout": {
+     "mAP": 0.4381,
+     "NDS": 0.5501
+    }
+   }
+  },
+  "ssn": {
+   "model": "ssn",
+   "label": "SSN (SECFPN)",
+   "sensor": "LiDAR",
+   "paper": {
+    "mAP": 40.9,
+    "NDS": 54.4
+   },
+   "results": "<HOME>\\Desktop\\Final\\P-130-kien\\tools3d\\work26\\preds\\ssn\\pred_instances_3d\\results_nusc.json",
+   "seconds": 280.1,
+   "n_samples": 1035,
+   "s_per_sample": 0.271,
+   "peak_gpu_gb": 0.65,
+   "mAP": 0.4157303240116758,
+   "NDS": 0.5520430333828141,
+   "ap": {
+    "car": 0.8335356759865562,
+    "truck": 0.433513061097626,
+    "bus": 0.6879228029618871,
+    "trailer": 0.01592325777359404,
+    "construction_vehicle": 0.340788996807747,
+    "pedestrian": 0.6975666071972696,
+    "motorcycle": 0.09093358269899271,
+    "bicycle": 0.2201158693538961,
+    "traffic_cone": 0.43460311491572856,
+    "barrier": 0.4024002713234611
+   },
+   "tp_errors": {
+    "trans_err": 0.3774423228860474,
+    "scale_err": 0.25394885655542865,
+    "orient_err": 0.42140957002751755,
+    "vel_err": 0.3852908555122874,
+    "attr_err": 0.12012968124895687
+   },
+   "pr": {
+    "thresholds": [
+     0.05,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6
+    ],
+    "precision": [
+     0.138,
+     0.3196,
+     0.6222,
+     0.8144,
+     0.9,
+     0.9431,
+     0.9656
+    ],
+    "recall": [
+     0.9312,
+     0.8521,
+     0.682,
+     0.5199,
+     0.3701,
+     0.2594,
+     0.179
+    ],
+    "n_gt": 24591
+   },
+   "splits": {
+    "dev": {
+     "mAP": 0.4507,
+     "NDS": 0.5096
+    },
+    "heldout": {
+     "mAP": 0.406,
+     "NDS": 0.5516
+    }
+   }
+  },
+  "centerpoint_pillar": {
+   "model": "centerpoint_pillar",
+   "label": "CenterPoint (pillar 0.2)",
+   "sensor": "LiDAR",
+   "paper": {
+    "mAP": 48.7,
+    "NDS": 59.6
+   },
+   "results": "<HOME>\\Desktop\\Final\\P-130-kien\\tools3d\\work26\\preds\\centerpoint_pillar\\pred_instances_3d\\results_nusc.json",
+   "seconds": 194.4,
+   "n_samples": 1035,
+   "s_per_sample": 0.188,
+   "peak_gpu_gb": 0.55,
+   "mAP": 0.49844952594884084,
+   "NDS": 0.5967370374089069,
+   "ap": {
+    "car": 0.862097675439602,
+    "truck": 0.5054740949802768,
+    "bus": 0.7400064668800087,
+    "trailer": 0.1960809357499736,
+    "construction_vehicle": 0.28588207491468487,
+    "pedestrian": 0.8362510651671308,
+    "motorcycle": 0.2523733401018034,
+    "bicycle": 0.23810285037013962,
+    "traffic_cone": 0.7094378673747501,
+    "barrier": 0.3587888885100382
+   },
+   "tp_errors": {
+    "trans_err": 0.29796201705384556,
+    "scale_err": 0.2507825656332406,
+    "orient_err": 0.4330464726390167,
+    "vel_err": 0.3860113611916004,
+    "attr_err": 0.1570748391374313
+   },
+   "pr": {
+    "thresholds": [
+     0.05,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6
+    ],
+    "precision": [
+     0.1843,
+     0.1843,
+     0.3992,
+     0.5716,
+     0.7012,
+     0.7936,
+     0.8617
+    ],
+    "recall": [
+     0.9406,
+     0.9406,
+     0.9026,
+     0.8564,
+     0.799,
+     0.7211,
+     0.6022
+    ],
+    "n_gt": 24591
+   },
+   "splits": {
+    "dev": {
+     "mAP": 0.4274,
+     "NDS": 0.5202
+    },
+    "heldout": {
+     "mAP": 0.5078,
+     "NDS": 0.6025
+    }
+   }
+  },
+  "centerpoint_voxel": {
+   "model": "centerpoint_voxel",
+   "label": "CenterPoint (voxel 0.075, backbone SECOND)",
+   "sensor": "LiDAR",
+   "paper": {
+    "mAP": 56.5,
+    "NDS": 65.2
+   },
+   "results": "<HOME>\\Desktop\\Final\\P-130-kien\\tools3d\\work26\\preds\\centerpoint_voxel\\pred_instances_3d\\results_nusc.json",
+   "seconds": 296.2,
+   "n_samples": 1035,
+   "s_per_sample": 0.286,
+   "peak_gpu_gb": 0.5,
+   "mAP": 0.5752968474864295,
+   "NDS": 0.6495417565137666,
+   "ap": {
+    "car": 0.8697909346304367,
+    "truck": 0.5175382506449169,
+    "bus": 0.7431645909070788,
+    "trailer": 0.24212377594989593,
+    "construction_vehicle": 0.3178326462446366,
+    "pedestrian": 0.8754144044177418,
+    "motorcycle": 0.4934864469722282,
+    "bicycle": 0.45867348162106214,
+    "traffic_cone": 0.8119387532544746,
+    "barrier": 0.4230051902218231
+   },
+   "tp_errors": {
+    "trans_err": 0.26838966006426584,
+    "scale_err": 0.23847283807583497,
+    "orient_err": 0.35600715771443486,
+    "vel_err": 0.38882310793535335,
+    "attr_err": 0.12937390850459263
+   },
+   "pr": {
+    "thresholds": [
+     0.05,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6
+    ],
+    "precision": [
+     0.2517,
+     0.2517,
+     0.4796,
+     0.6369,
+     0.7376,
+     0.809,
+     0.8655
+    ],
+    "recall": [
+     0.9483,
+     0.9483,
+     0.9133,
+     0.8771,
+     0.8296,
+     0.7601,
+     0.6373
+    ],
+    "n_gt": 24591
+   },
+   "splits": {
+    "dev": {
+     "mAP": 0.5266,
+     "NDS": 0.5662
+    },
+    "heldout": {
+     "mAP": 0.582,
+     "NDS": 0.6585
+    }
+   }
+  },
+  "fcos3d": {
+   "model": "fcos3d",
+   "label": "FCOS3D (camera)",
+   "sensor": "Camera",
+   "paper": {
+    "mAP": 32.1,
+    "NDS": 39.3
+   },
+   "results": "<HOME>\\Desktop\\Final\\P-130-kien\\tools3d\\work26\\preds\\fcos3d\\pred_instances_3d\\results_nusc.json",
+   "seconds": 849.8,
+   "n_samples": 1035,
+   "s_per_sample": 0.821,
+   "peak_gpu_gb": 0.56,
+   "mAP": 0.32209946944060397,
+   "NDS": 0.406975950920135,
+   "ap": {
+    "car": 0.4944189195638484,
+    "truck": 0.2366935408711102,
+    "bus": 0.44442933143615093,
+    "trailer": 0.048632061556227416,
+    "construction_vehicle": 0.15839924122052007,
+    "pedestrian": 0.4293577252802768,
+    "motorcycle": 0.2633404061838215,
+    "bicycle": 0.25740631890534005,
+    "traffic_cone": 0.6446355254806958,
+    "barrier": 0.24368162390804776
+   },
+   "tp_errors": {
+    "trans_err": 0.696358710038157,
+    "scale_err": 0.23359939153057238,
+    "orient_err": 0.5188338446141223,
+    "vel_err": 1.7422137365365016,
+    "attr_err": 0.0919458918188182
+   },
+   "pr": {
+    "thresholds": [
+     0.05,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6
+    ],
+    "precision": [
+     0.2302,
+     0.4041,
+     0.6595,
+     0.8275,
+     0.9246,
+     0.9718,
+     0.9884
+    ],
+    "recall": [
+     0.8325,
+     0.7808,
+     0.6561,
+     0.4498,
+     0.1951,
+     0.0561,
+     0.0104
+    ],
+    "n_gt": 24591
+   },
+   "splits": {
+    "dev": {
+     "mAP": 0.2807,
+     "NDS": 0.3295
+    },
+    "heldout": {
+     "mAP": 0.3294,
+     "NDS": 0.4176
+    }
+   }
+  },
+  "pgd": {
+   "model": "pgd",
+   "label": "PGD (camera)",
+   "sensor": "Camera",
+   "paper": {
+    "mAP": 35.8,
+    "NDS": 42.5
+   },
+   "results": "<HOME>\\Desktop\\Final\\P-130-kien\\tools3d\\work26\\preds\\pgd\\pred_instances_3d\\results_nusc.json",
+   "seconds": 993.9,
+   "n_samples": 1035,
+   "s_per_sample": 0.96,
+   "peak_gpu_gb": 0.76,
+   "mAP": 0.36490791014376756,
+   "NDS": 0.43070941943023466,
+   "ap": {
+    "car": 0.5433194216810003,
+    "truck": 0.30304150607170943,
+    "bus": 0.4607867848472822,
+    "trailer": 0.11136763289761173,
+    "construction_vehicle": 0.20439836979084947,
+    "pedestrian": 0.4512243616403181,
+    "motorcycle": 0.3319510256520874,
+    "bicycle": 0.3214910501126204,
+    "traffic_cone": 0.6877160869622051,
+    "barrier": 0.23378286178199192
+   },
+   "tp_errors": {
+    "trans_err": 0.6263234616047492,
+    "scale_err": 0.24552939808264998,
+    "orient_err": 0.5296203089121237,
+    "vel_err": 1.4714523478284092,
+    "attr_err": 0.1159721878169678
+   },
+   "pr": {
+    "thresholds": [
+     0.05,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6
+    ],
+    "precision": [
+     0.5506,
+     0.7586,
+     0.9139,
+     0.9967,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "recall": [
+     0.7557,
+     0.6007,
+     0.1765,
+     0.0122,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n_gt": 24591
+   },
+   "splits": {
+    "dev": {
+     "mAP": 0.3241,
+     "NDS": 0.3556
+    },
+    "heldout": {
+     "mAP": 0.3722,
+     "NDS": 0.4429
+    }
+   }
+  },
+  "transfusion_l": {
+   "model": "transfusion_l",
+   "label": "TransFusion-L (BEVFusion LiDAR-only, voxel 0.075)",
+   "sensor": "LiDAR",
+   "paper": {
+    "mAP": 64.9,
+    "NDS": 69.6
+   },
+   "results": "<HOME>\\Desktop\\Final\\P-130-kien\\tools3d\\work26\\preds\\transfusion_l\\pred_instances_3d\\results_nusc.json",
+   "seconds": 256.4,
+   "n_samples": 1035,
+   "s_per_sample": 0.248,
+   "peak_gpu_gb": 0.63,
+   "mAP": 0.6230072709585407,
+   "NDS": 0.6841834233207253,
+   "ap": {
+    "car": 0.8889318367955144,
+    "truck": 0.5991692157598404,
+    "bus": 0.7568617209875358,
+    "trailer": 0.19133411518874935,
+    "construction_vehicle": 0.3896667982391032,
+    "pedestrian": 0.9017662884852343,
+    "motorcycle": 0.6033124809882987,
+    "bicycle": 0.5932317819500986,
+    "traffic_cone": 0.8596248061861574,
+    "barrier": 0.44617366500487554
+   },
+   "tp_errors": {
+    "trans_err": 0.24800071329015,
+    "scale_err": 0.2324984557163281,
+    "orient_err": 0.3150259074406068,
+    "vel_err": 0.35555591801624264,
+    "attr_err": 0.12212112712212317
+   },
+   "pr": {
+    "thresholds": [
+     0.05,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6
+    ],
+    "precision": [
+     0.6106,
+     0.719,
+     0.822,
+     0.8721,
+     0.9001,
+     0.9203,
+     0.9339
+    ],
+    "recall": [
+     0.9159,
+     0.8805,
+     0.8043,
+     0.7168,
+     0.614,
+     0.4963,
+     0.3622
+    ],
+    "n_gt": 24591
+   },
+   "splits": {
+    "dev": {
+     "mAP": 0.5951,
+     "NDS": 0.6026
+    },
+    "heldout": {
+     "mAP": 0.6321,
+     "NDS": 0.6952
+    }
+   }
+  },
+  "bevfusion": {
+   "model": "bevfusion",
+   "label": "BEVFusion (LiDAR + 6 camera, Swin-T)",
+   "sensor": "LiDAR + Camera",
+   "paper": {
+    "mAP": 68.6,
+    "NDS": 71.4
+   },
+   "results": "<HOME>\\Desktop\\Final\\P-130-kien\\tools3d\\work26\\preds\\bevfusion\\pred_instances_3d\\results_nusc.json",
+   "seconds": 556.2,
+   "n_samples": 1035,
+   "s_per_sample": 0.537,
+   "peak_gpu_gb": 2.11,
+   "mAP": 0.6527763862077316,
+   "NDS": 0.6997750003813641,
+   "ap": {
+    "car": 0.9108768024599053,
+    "truck": 0.6502687029133765,
+    "bus": 0.7943598665689311,
+    "trailer": 0.18737145079683037,
+    "construction_vehicle": 0.4572988162530488,
+    "pedestrian": 0.9095101566539721,
+    "motorcycle": 0.6709370025755704,
+    "bicycle": 0.6385730048377342,
+    "traffic_cone": 0.8720783248858677,
+    "barrier": 0.4364897341320786
+   },
+   "tp_errors": {
+    "trans_err": 0.24184441000742987,
+    "scale_err": 0.23578289663349503,
+    "orient_err": 0.3111057519815747,
+    "vel_err": 0.35679893368208904,
+    "attr_err": 0.12059993492042884
+   },
+   "pr": {
+    "thresholds": [
+     0.05,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6
+    ],
+    "precision": [
+     0.6359,
+     0.7322,
+     0.8266,
+     0.8724,
+     0.8977,
+     0.9155,
+     0.9278
+    ],
+    "recall": [
+     0.9252,
+     0.895,
+     0.828,
+     0.7443,
+     0.6518,
+     0.5432,
+     0.4149
+    ],
+    "n_gt": 24591
+   },
+   "splits": {
+    "dev": {
+     "mAP": 0.6296,
+     "NDS": 0.6208
+    },
+    "heldout": {
+     "mAP": 0.6604,
+     "NDS": 0.7097
+    }
+   }
+  },
+  "centerpoint_voxel_track": {
+   "model": "centerpoint_voxel_track",
+   "label": "CenterPoint (voxel 0.075, backbone SECOND) + track",
+   "sensor": "LiDAR",
+   "mAP": 0.6072628282070166,
+   "NDS": 0.6804595188576019,
+   "ap": {
+    "car": 0.8830396307137699,
+    "truck": 0.5727553984398502,
+    "bus": 0.7607762574583145,
+    "trailer": 0.2142246330558201,
+    "construction_vehicle": 0.36907728594261313,
+    "pedestrian": 0.8911141743546523,
+    "motorcycle": 0.5865001319259043,
+    "bicycle": 0.5447981136354618,
+    "traffic_cone": 0.8260849768282961,
+    "barrier": 0.4242576797154839
+   },
+   "tp_errors": {
+    "trans_err": 0.2701777299744822,
+    "scale_err": 0.22173596382677965,
+    "orient_err": 0.28969712816832194,
+    "vel_err": 0.32153257400873747,
+    "attr_err": 0.12857555648074342
+   },
+   "pr": {
+    "thresholds": [
+     0.05,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6
+    ],
+    "precision": [
+     0.2179,
+     0.2435,
+     0.4542,
+     0.6267,
+     0.7449,
+     0.8294,
+     0.8867
+    ],
+    "recall": [
+     0.9603,
+     0.9573,
+     0.9357,
+     0.9045,
+     0.8487,
+     0.7617,
+     0.6006
+    ],
+    "n_gt": 24591
+   },
+   "splits": {
+    "dev": {
+     "mAP": 0.5617,
+     "NDS": 0.594
+    },
+    "heldout": {
+     "mAP": 0.6152,
+     "NDS": 0.6915
+    }
+   }
+  },
+  "transfusion_l_track": {
+   "model": "transfusion_l_track",
+   "label": "TransFusion-L (BEVFusion chỉ LiDAR) + track",
+   "sensor": "LiDAR",
+   "mAP": 0.6433858796250002,
+   "NDS": 0.7072719152062195,
+   "ap": {
+    "car": 0.8977057432649389,
+    "truck": 0.6397584483482099,
+    "bus": 0.7734372947991836,
+    "trailer": 0.19661413054777344,
+    "construction_vehicle": 0.42026788645162283,
+    "pedestrian": 0.9096354119747865,
+    "motorcycle": 0.6547824241063941,
+    "bicycle": 0.6270574647514626,
+    "traffic_cone": 0.857455577202433,
+    "barrier": 0.457144414803197
+   },
+   "tp_errors": {
+    "trans_err": 0.24752725164940298,
+    "scale_err": 0.21945688223739226,
+    "orient_err": 0.27532168454737554,
+    "vel_err": 0.28008530651073593,
+    "attr_err": 0.12181912111789987
+   },
+   "pr": {
+    "thresholds": [
+     0.05,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6
+    ],
+    "precision": [
+     0.583,
+     0.6662,
+     0.7853,
+     0.8594,
+     0.9056,
+     0.9293,
+     0.9286
+    ],
+    "recall": [
+     0.9285,
+     0.911,
+     0.849,
+     0.7604,
+     0.6327,
+     0.4723,
+     0.2829
+    ],
+    "n_gt": 24591
+   },
+   "splits": {
+    "dev": {
+     "mAP": 0.613,
+     "NDS": 0.6275
+    },
+    "heldout": {
+     "mAP": 0.6527,
+     "NDS": 0.7181
+    }
+   }
+  },
+  "ensemble": {
+   "model": "ensemble",
+   "label": "BEVFusion (LiDAR + 6 camera) + track",
+   "sensor": "LiDAR + Camera",
+   "models": [
+    "bevfusion"
+   ],
+   "mAP": 0.6701299241018734,
+   "NDS": 0.7216768501830362,
+   "ap": {
+    "car": 0.9127998664204973,
+    "truck": 0.6850203556332177,
+    "bus": 0.8045603217599191,
+    "trailer": 0.18669996426595606,
+    "construction_vehicle": 0.483778005929119,
+    "pedestrian": 0.917544078594839,
+    "motorcycle": 0.7341105979441852,
+    "bicycle": 0.6672733906539996,
+    "traffic_cone": 0.8665117905622839,
+    "barrier": 0.4430008692547179
+   },
+   "tp_errors": {
+    "trans_err": 0.24268070045823054,
+    "scale_err": 0.22333948308862794,
+    "orient_err": 0.25403968738965094,
+    "vel_err": 0.29133143672845563,
+    "attr_err": 0.12248981101404077
+   },
+   "pr": {
+    "thresholds": [
+     0.05,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6
+    ],
+    "precision": [
+     0.6069,
+     0.6773,
+     0.7835,
+     0.8548,
+     0.901,
+     0.9225,
+     0.93
+    ],
+    "recall": [
+     0.9365,
+     0.9251,
+     0.8733,
+     0.7889,
+     0.6733,
+     0.5259,
+     0.3425
+    ],
+    "n_gt": 24591
+   },
+   "splits": {
+    "dev": {
+     "mAP": 0.6464,
+     "NDS": 0.653
+    },
+    "heldout": {
+     "mAP": 0.6772,
+     "NDS": 0.7294
+    }
+   }
+  },
+  "ensemble4": {
+   "model": "ensemble4",
+   "label": "Gộp centerpoint_voxel + centerpoint_pillar + ssn + pointpillars + track",
+   "sensor": "LiDAR",
+   "models": [
+    "centerpoint_voxel",
+    "centerpoint_pillar",
+    "ssn",
+    "pointpillars"
+   ],
+   "mAP": 0.6416236988869379,
+   "NDS": 0.699666633720852,
+   "ap": {
+    "car": 0.8976273441151273,
+    "truck": 0.6056734267388586,
+    "bus": 0.8065991152312684,
+    "trailer": 0.21468373220273024,
+    "construction_vehicle": 0.5098260786813376,
+    "pedestrian": 0.8938780500093721,
+    "motorcycle": 0.5660346812454967,
+    "bicycle": 0.6200534502400733,
+    "traffic_cone": 0.819731109849346,
+    "barrier": 0.4821300005557683
+   },
+   "tp_errors": {
+    "trans_err": 0.26231565884463837,
+    "scale_err": 0.22763314254177897,
+    "orient_err": 0.27095221562203187,
+    "vel_err": 0.321633225984953,
+    "attr_err": 0.12891791423276758
+   },
+   "pr": {
+    "thresholds": [
+     0.05,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6
+    ],
+    "precision": [
+     0.1965,
+     0.3556,
+     0.6497,
+     0.7901,
+     0.8782,
+     0.9433,
+     0.9838
+    ],
+    "recall": [
+     0.9696,
+     0.9606,
+     0.9048,
+     0.8084,
+     0.6559,
+     0.445,
+     0.2522
+    ],
+    "n_gt": 24591
+   },
+   "splits": {
+    "dev": {
+     "mAP": 0.6534,
+     "NDS": 0.6474
+    },
+    "heldout": {
+     "mAP": 0.6411,
+     "NDS": 0.7033
+    }
+   }
+  }
+ }
+}

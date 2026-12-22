@@ -1,0 +1,254 @@
+{
+ "base100": {
+  "mAP50": 0.5388,
+  "images": 100,
+  "per_class": {
+   "car": {
+    "ap50": 0.7271,
+    "gt": 340
+   },
+   "truck": {
+    "ap50": 0.7088,
+    "gt": 38
+   },
+   "bus": {
+    "ap50": 0.5937,
+    "gt": 10
+   },
+   "construction vehicle": {
+    "ap50": 0.0962,
+    "gt": 7
+   },
+   "pedestrian": {
+    "ap50": 0.5299,
+    "gt": 240
+   },
+   "bicycle": {
+    "ap50": 0.7727,
+    "gt": 21
+   },
+   "motorcycle": {
+    "ap50": 0.5597,
+    "gt": 13
+   },
+   "traffic cone": {
+    "ap50": 0.4903,
+    "gt": 101
+   },
+   "barrier": {
+    "ap50": 0.3706,
+    "gt": 110
+   }
+  },
+  "seconds_per_image": 1.739,
+  "vram_gb": 6.32,
+  "ckpt": "<HOME>\\Desktop\\Final\\P-130-kien\\weights\\sam3.1_multiplex.pt",
+  "tag": "base100",
+  "at_best": {
+   "score": 0.43,
+   "P": 0.6589,
+   "R": 0.5773,
+   "F1": 0.6154,
+   "boxes": 771
+  },
+  "at_030": {
+   "score": 0.3,
+   "P": 0.4868,
+   "R": 0.6477,
+   "F1": 0.5558,
+   "boxes": 1171
+  }
+ },
+ "base": {
+  "mAP50": 0.5101,
+  "images": 1000,
+  "per_class": {
+   "car": {
+    "ap50": 0.7313,
+    "gt": 2879
+   },
+   "truck": {
+    "ap50": 0.6473,
+    "gt": 371
+   },
+   "bus": {
+    "ap50": 0.6091,
+    "gt": 122
+   },
+   "trailer": {
+    "ap50": 0.0648,
+    "gt": 27
+   },
+   "construction vehicle": {
+    "ap50": 0.1177,
+    "gt": 90
+   },
+   "pedestrian": {
+    "ap50": 0.6033,
+    "gt": 1944
+   },
+   "bicycle": {
+    "ap50": 0.5579,
+    "gt": 229
+   },
+   "motorcycle": {
+    "ap50": 0.6829,
+    "gt": 189
+   },
+   "traffic cone": {
+    "ap50": 0.6099,
+    "gt": 1013
+   },
+   "barrier": {
+    "ap50": 0.4772,
+    "gt": 1135
+   }
+  },
+  "seconds_per_image": 3.577,
+  "vram_gb": 6.75,
+  "ckpt": "<HOME>\\Desktop\\Final\\P-130-kien\\weights\\sam3.1_multiplex.pt",
+  "tag": "base",
+  "at_best": {
+   "score": 0.43,
+   "P": 0.6904,
+   "R": 0.6005,
+   "F1": 0.6423,
+   "boxes": 6957
+  },
+  "at_030": {
+   "score": 0.3,
+   "P": 0.5147,
+   "R": 0.6753,
+   "F1": 0.5842,
+   "boxes": 10496
+  }
+ },
+ "ft1": {
+  "mAP50": 0.636,
+  "images": 1000,
+  "per_class": {
+   "car": {
+    "ap50": 0.8486,
+    "gt": 2879
+   },
+   "truck": {
+    "ap50": 0.6957,
+    "gt": 371
+   },
+   "bus": {
+    "ap50": 0.6611,
+    "gt": 122
+   },
+   "trailer": {
+    "ap50": 0.1607,
+    "gt": 27
+   },
+   "construction vehicle": {
+    "ap50": 0.3079,
+    "gt": 90
+   },
+   "pedestrian": {
+    "ap50": 0.7231,
+    "gt": 1944
+   },
+   "bicycle": {
+    "ap50": 0.6878,
+    "gt": 229
+   },
+   "motorcycle": {
+    "ap50": 0.8286,
+    "gt": 189
+   },
+   "traffic cone": {
+    "ap50": 0.7681,
+    "gt": 1013
+   },
+   "barrier": {
+    "ap50": 0.6785,
+    "gt": 1135
+   }
+  },
+  "seconds_per_image": 3.573,
+  "vram_gb": 6.91,
+  "ckpt": "<HOME>\\Desktop\\Final\\sam3ft\\logs_ft1\\checkpoints\\checkpoint.pt",
+  "tag": "ft1",
+  "at_best": {
+   "score": 0.55,
+   "P": 0.7849,
+   "R": 0.7012,
+   "F1": 0.7407,
+   "boxes": 7146
+  },
+  "at_030": {
+   "score": 0.3,
+   "P": 0.4545,
+   "R": 0.8221,
+   "F1": 0.5853,
+   "boxes": 14470
+  }
+ },
+ "ft2": {
+  "mAP50": 0.6588,
+  "images": 1000,
+  "per_class": {
+   "car": {
+    "ap50": 0.8611,
+    "gt": 2879
+   },
+   "truck": {
+    "ap50": 0.6967,
+    "gt": 371
+   },
+   "bus": {
+    "ap50": 0.6467,
+    "gt": 122
+   },
+   "trailer": {
+    "ap50": 0.225,
+    "gt": 27
+   },
+   "construction vehicle": {
+    "ap50": 0.4051,
+    "gt": 90
+   },
+   "pedestrian": {
+    "ap50": 0.7384,
+    "gt": 1944
+   },
+   "bicycle": {
+    "ap50": 0.6952,
+    "gt": 229
+   },
+   "motorcycle": {
+    "ap50": 0.8319,
+    "gt": 189
+   },
+   "traffic cone": {
+    "ap50": 0.7706,
+    "gt": 1013
+   },
+   "barrier": {
+    "ap50": 0.7175,
+    "gt": 1135
+   }
+  },
+  "seconds_per_image": 3.751,
+  "vram_gb": 6.98,
+  "ckpt": "<HOME>\\Desktop\\Final\\sam3ft\\logs_ft2\\checkpoints\\checkpoint.pt",
+  "tag": "ft2",
+  "at_best": {
+   "score": 0.57,
+   "P": 0.8096,
+   "R": 0.7042,
+   "F1": 0.7532,
+   "boxes": 6958
+  },
+  "at_030": {
+   "score": 0.3,
+   "P": 0.4506,
+   "R": 0.8365,
+   "F1": 0.5857,
+   "boxes": 14848
+  }
+ }
+}

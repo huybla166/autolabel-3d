@@ -1,0 +1,629 @@
+{
+ "images": 2000,
+ "tag": "",
+ "overrides": [],
+ "weights": "weights/yoloe-26l-multidomain-1280.pt",
+ "score_threshold": 0.1,
+ "min_score": 0.3,
+ "suggest_min_score": 0.15,
+ "tiles": 1,
+ "seconds_per_image": 0.052,
+ "config_levels": [
+  0.17,
+  0.4
+ ],
+ "rows": [
+  {
+   "medium": 0.17,
+   "high": 0.4,
+   "gt": 15756,
+   "boxes": 14274,
+   "suggestions": 2578,
+   "level_medium": 5634,
+   "looked": 8671,
+   "level_low": 8181,
+   "act_accept_suggestion": 833,
+   "act_add_box": 2349,
+   "leak_missed_unhinted": 2068,
+   "act_delete": 1495,
+   "act_edit_box": 1012,
+   "leak_loose_box": 230,
+   "leak_wrong_box": 205,
+   "level_high": 459,
+   "act_change_class": 193,
+   "work": 5049,
+   "WR": 0.6796,
+   "WR_with_accept": 0.6267,
+   "review_load": 0.5145,
+   "leak_rate": 0.1443,
+   "leak_loose_rate": 0.0146,
+   "per_class": {
+    "barrier": {
+     "gt": 2172,
+     "edit_box": 180,
+     "delete": 278,
+     "accept": 181,
+     "add": 406,
+     "unhinted": 357,
+     "leak": 37,
+     "change_class": 9
+    },
+    "bicycle": {
+     "gt": 470,
+     "add": 99,
+     "unhinted": 86,
+     "delete": 64,
+     "edit_box": 24,
+     "accept": 26,
+     "change_class": 4,
+     "leak": 13
+    },
+    "bus": {
+     "gt": 229,
+     "delete": 31,
+     "change_class": 16,
+     "accept": 8,
+     "add": 39,
+     "unhinted": 31,
+     "edit_box": 6,
+     "leak": 4
+    },
+    "car": {
+     "gt": 5500,
+     "delete": 486,
+     "accept": 242,
+     "edit_box": 251,
+     "add": 580,
+     "unhinted": 508,
+     "leak": 69,
+     "change_class": 67
+    },
+    "construction_vehicle": {
+     "gt": 167,
+     "accept": 14,
+     "edit_box": 18,
+     "add": 48,
+     "unhinted": 42,
+     "change_class": 9,
+     "delete": 16,
+     "leak": 4
+    },
+    "motorcycle": {
+     "gt": 371,
+     "add": 67,
+     "unhinted": 53,
+     "delete": 31,
+     "accept": 18,
+     "change_class": 10,
+     "edit_box": 17,
+     "leak": 8
+    },
+    "pedestrian": {
+     "gt": 3915,
+     "add": 703,
+     "unhinted": 669,
+     "delete": 353,
+     "accept": 205,
+     "edit_box": 311,
+     "leak": 23,
+     "change_class": 4
+    },
+    "traffic_cone": {
+     "gt": 2102,
+     "accept": 110,
+     "leak": 16,
+     "add": 258,
+     "edit_box": 180,
+     "unhinted": 226,
+     "delete": 184,
+     "change_class": 3
+    },
+    "trailer": {
+     "gt": 61,
+     "add": 25,
+     "accept": 7,
+     "unhinted": 18,
+     "edit_box": 5,
+     "change_class": 4,
+     "leak": 2,
+     "delete": 5
+    },
+    "truck": {
+     "gt": 769,
+     "edit_box": 20,
+     "accept": 22,
+     "add": 124,
+     "unhinted": 78,
+     "change_class": 67,
+     "delete": 47,
+     "leak": 29
+    }
+   },
+   "per_size": {
+    "0-16": {
+     "gt": 352,
+     "add": 128,
+     "unhinted": 111
+    },
+    "16-32": {
+     "gt": 3612,
+     "add": 841,
+     "unhinted": 754
+    },
+    "32-64": {
+     "gt": 5562,
+     "add": 824,
+     "unhinted": 732
+    },
+    "64-128": {
+     "gt": 3964,
+     "add": 408,
+     "unhinted": 345
+    },
+    "128+": {
+     "gt": 2266,
+     "add": 148,
+     "unhinted": 126
+    }
+   }
+  },
+  {
+   "medium": 0.1,
+   "high": 0.3,
+   "gt": 15756,
+   "boxes": 14274,
+   "suggestions": 2578,
+   "level_high": 2516,
+   "looked": 12143,
+   "level_low": 4709,
+   "level_medium": 7049,
+   "act_accept_suggestion": 833,
+   "act_add_box": 2307,
+   "leak_missed_unhinted": 2068,
+   "act_delete": 1606,
+   "act_edit_box": 1206,
+   "leak_loose_box": 36,
+   "leak_wrong_box": 52,
+   "act_change_class": 235,
+   "work": 5354,
+   "WR": 0.6602,
+   "WR_with_accept": 0.6073,
+   "review_load": 0.7206,
+   "leak_rate": 0.1346,
+   "leak_loose_rate": 0.0023,
+   "per_class": {
+    "barrier": {
+     "gt": 2172,
+     "edit_box": 204,
+     "delete": 301,
+     "accept": 181,
+     "add": 402,
+     "unhinted": 357,
+     "change_class": 13,
+     "leak": 10
+    },
+    "bicycle": {
+     "gt": 470,
+     "add": 96,
+     "unhinted": 86,
+     "delete": 69,
+     "edit_box": 27,
+     "accept": 26,
+     "change_class": 7,
+     "leak": 5
+    },
+    "bus": {
+     "gt": 229,
+     "delete": 33,
+     "change_class": 18,
+     "accept": 8,
+     "add": 37,
+     "unhinted": 31,
+     "edit_box": 8
+    },
+    "car": {
+     "gt": 5500,
+     "delete": 526,
+     "accept": 242,
+     "edit_box": 283,
+     "add": 569,
+     "unhinted": 508,
+     "change_class": 78,
+     "leak": 18
+    },
+    "construction_vehicle": {
+     "gt": 167,
+     "accept": 14,
+     "edit_box": 21,
+     "add": 48,
+     "unhinted": 42,
+     "change_class": 9,
+     "delete": 20
+    },
+    "motorcycle": {
+     "gt": 371,
+     "add": 65,
+     "unhinted": 53,
+     "delete": 37,
+     "accept": 18,
+     "change_class": 12,
+     "edit_box": 23
+    },
+    "pedestrian": {
+     "gt": 3915,
+     "add": 703,
+     "unhinted": 669,
+     "delete": 372,
+     "accept": 205,
+     "edit_box": 393,
+     "change_class": 4,
+     "leak": 4
+    },
+    "traffic_cone": {
+     "gt": 2102,
+     "accept": 110,
+     "leak": 6,
+     "add": 256,
+     "edit_box": 215,
+     "unhinted": 226,
+     "delete": 192,
+     "change_class": 5
+    },
+    "trailer": {
+     "gt": 61,
+     "add": 24,
+     "accept": 7,
+     "unhinted": 18,
+     "edit_box": 6,
+     "change_class": 5,
+     "leak": 1,
+     "delete": 5
+    },
+    "truck": {
+     "gt": 769,
+     "edit_box": 26,
+     "accept": 22,
+     "add": 107,
+     "unhinted": 78,
+     "change_class": 84,
+     "delete": 51,
+     "leak": 8
+    }
+   },
+   "per_size": {
+    "0-16": {
+     "gt": 352,
+     "add": 128,
+     "unhinted": 111
+    },
+    "16-32": {
+     "gt": 3612,
+     "add": 833,
+     "unhinted": 754
+    },
+    "32-64": {
+     "gt": 5562,
+     "add": 802,
+     "unhinted": 732
+    },
+    "64-128": {
+     "gt": 3964,
+     "add": 402,
+     "unhinted": 345
+    },
+    "128+": {
+     "gt": 2266,
+     "add": 142,
+     "unhinted": 126
+    }
+   }
+  },
+  {
+   "medium": 0.25,
+   "high": 0.5,
+   "gt": 15756,
+   "boxes": 14274,
+   "suggestions": 2578,
+   "level_medium": 3674,
+   "looked": 6256,
+   "level_low": 10596,
+   "act_accept_suggestion": 833,
+   "act_add_box": 2412,
+   "leak_missed_unhinted": 2068,
+   "act_delete": 1271,
+   "act_edit_box": 684,
+   "leak_loose_box": 558,
+   "leak_wrong_box": 492,
+   "level_high": 4,
+   "act_change_class": 130,
+   "work": 4497,
+   "WR": 0.7146,
+   "WR_with_accept": 0.6617,
+   "review_load": 0.3712,
+   "leak_rate": 0.1625,
+   "leak_loose_rate": 0.0354,
+   "per_class": {
+    "barrier": {
+     "gt": 2172,
+     "edit_box": 135,
+     "delete": 231,
+     "accept": 181,
+     "add": 411,
+     "unhinted": 357,
+     "leak": 89,
+     "change_class": 4
+    },
+    "bicycle": {
+     "gt": 470,
+     "add": 99,
+     "unhinted": 86,
+     "delete": 49,
+     "edit_box": 19,
+     "leak": 28,
+     "accept": 26,
+     "change_class": 4
+    },
+    "bus": {
+     "gt": 229,
+     "delete": 29,
+     "change_class": 10,
+     "accept": 8,
+     "add": 45,
+     "unhinted": 31,
+     "leak": 12,
+     "edit_box": 5
+    },
+    "car": {
+     "gt": 5500,
+     "delete": 409,
+     "accept": 242,
+     "edit_box": 171,
+     "add": 606,
+     "unhinted": 508,
+     "leak": 172,
+     "change_class": 41
+    },
+    "construction_vehicle": {
+     "gt": 167,
+     "accept": 14,
+     "add": 50,
+     "unhinted": 42,
+     "change_class": 7,
+     "edit_box": 14,
+     "delete": 16,
+     "leak": 6
+    },
+    "motorcycle": {
+     "gt": 371,
+     "add": 68,
+     "unhinted": 53,
+     "delete": 26,
+     "accept": 18,
+     "change_class": 9,
+     "leak": 14,
+     "edit_box": 9
+    },
+    "pedestrian": {
+     "gt": 3915,
+     "add": 706,
+     "unhinted": 669,
+     "delete": 311,
+     "accept": 205,
+     "edit_box": 209,
+     "leak": 68,
+     "change_class": 1
+    },
+    "traffic_cone": {
+     "gt": 2102,
+     "accept": 110,
+     "leak": 48,
+     "add": 259,
+     "edit_box": 103,
+     "unhinted": 226,
+     "delete": 153,
+     "change_class": 2
+    },
+    "trailer": {
+     "gt": 61,
+     "add": 25,
+     "accept": 7,
+     "unhinted": 18,
+     "edit_box": 3,
+     "change_class": 4,
+     "leak": 3,
+     "delete": 4
+    },
+    "truck": {
+     "gt": 769,
+     "edit_box": 16,
+     "accept": 22,
+     "add": 143,
+     "unhinted": 78,
+     "change_class": 48,
+     "leak": 52,
+     "delete": 43
+    }
+   },
+   "per_size": {
+    "0-16": {
+     "gt": 352,
+     "add": 128,
+     "unhinted": 111
+    },
+    "16-32": {
+     "gt": 3612,
+     "add": 864,
+     "unhinted": 754
+    },
+    "32-64": {
+     "gt": 5562,
+     "add": 845,
+     "unhinted": 732
+    },
+    "64-128": {
+     "gt": 3964,
+     "add": 419,
+     "unhinted": 345
+    },
+    "128+": {
+     "gt": 2266,
+     "add": 156,
+     "unhinted": 126
+    }
+   }
+  },
+  {
+   "medium": 0.35,
+   "high": 0.6,
+   "gt": 15756,
+   "boxes": 14274,
+   "suggestions": 2578,
+   "level_low": 12798,
+   "looked": 4054,
+   "act_accept_suggestion": 833,
+   "act_add_box": 2489,
+   "leak_missed_unhinted": 2068,
+   "level_medium": 1476,
+   "act_delete": 685,
+   "leak_wrong_box": 1155,
+   "act_edit_box": 277,
+   "leak_loose_box": 965,
+   "act_change_class": 53,
+   "level_high": 0,
+   "work": 3504,
+   "WR": 0.7776,
+   "WR_with_accept": 0.7247,
+   "review_load": 0.2406,
+   "leak_rate": 0.2046,
+   "leak_loose_rate": 0.0612,
+   "per_class": {
+    "barrier": {
+     "gt": 2172,
+     "edit_box": 62,
+     "delete": 121,
+     "leak": 200,
+     "accept": 181,
+     "add": 412,
+     "unhinted": 357,
+     "change_class": 3
+    },
+    "bicycle": {
+     "gt": 470,
+     "add": 100,
+     "unhinted": 86,
+     "leak": 56,
+     "delete": 22,
+     "accept": 26,
+     "change_class": 3,
+     "edit_box": 1
+    },
+    "bus": {
+     "gt": 229,
+     "leak": 29,
+     "change_class": 5,
+     "delete": 17,
+     "add": 50,
+     "accept": 8,
+     "unhinted": 31,
+     "edit_box": 1
+    },
+    "car": {
+     "gt": 5500,
+     "leak": 416,
+     "accept": 242,
+     "delete": 194,
+     "add": 635,
+     "unhinted": 508,
+     "edit_box": 70,
+     "change_class": 12
+    },
+    "construction_vehicle": {
+     "gt": 167,
+     "accept": 14,
+     "add": 54,
+     "unhinted": 42,
+     "change_class": 3,
+     "delete": 10,
+     "leak": 16,
+     "edit_box": 4
+    },
+    "motorcycle": {
+     "gt": 371,
+     "add": 73,
+     "unhinted": 53,
+     "leak": 35,
+     "accept": 18,
+     "delete": 10,
+     "change_class": 4,
+     "edit_box": 4
+    },
+    "pedestrian": {
+     "gt": 3915,
+     "add": 707,
+     "unhinted": 669,
+     "delete": 203,
+     "leak": 177,
+     "accept": 205,
+     "edit_box": 82
+    },
+    "traffic_cone": {
+     "gt": 2102,
+     "accept": 110,
+     "leak": 120,
+     "add": 259,
+     "edit_box": 44,
+     "unhinted": 226,
+     "delete": 81,
+     "change_class": 2
+    },
+    "trailer": {
+     "gt": 61,
+     "add": 26,
+     "accept": 7,
+     "unhinted": 18,
+     "edit_box": 3,
+     "leak": 5,
+     "change_class": 3,
+     "delete": 3
+    },
+    "truck": {
+     "gt": 769,
+     "accept": 22,
+     "add": 173,
+     "unhinted": 78,
+     "leak": 101,
+     "edit_box": 6,
+     "delete": 24,
+     "change_class": 18
+    }
+   },
+   "per_size": {
+    "0-16": {
+     "gt": 352,
+     "add": 129,
+     "unhinted": 111
+    },
+    "16-32": {
+     "gt": 3612,
+     "add": 895,
+     "unhinted": 754
+    },
+    "32-64": {
+     "gt": 5562,
+     "add": 876,
+     "unhinted": 732
+    },
+    "64-128": {
+     "gt": 3964,
+     "add": 429,
+     "unhinted": 345
+    },
+    "128+": {
+     "gt": 2266,
+     "add": 160,
+     "unhinted": 126
+    }
+   }
+  }
+ ]
+}

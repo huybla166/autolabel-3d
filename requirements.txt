@@ -1,0 +1,27 @@
+# -*- coding: utf-8 -*-
+# Core (API, QA Agent, review UI) — đủ để chạy server, test và CI, không cần GPU
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+python-dotenv>=1.0.0
+numpy>=1.26
+pillow>=10.0
+pyyaml>=6.0
+# Chế độ Video: cắt frame mp4, nhận file tải lên (không cần GPU)
+opencv-python-headless>=4.9
+python-multipart>=0.0.9
+
+# Agent
+langgraph>=0.2.0
+
+# Dev tools
+ruff>=0.8.0
+pytest>=8.0.0
+pytest-asyncio>=0.24.0
+httpx>=0.28.0
+
+# Model 2D (YOLO-World, Grounding DINO, Florence-2) nằm ở requirements-ml.txt
+scipy>=1.10           # ghép box 3D với box 2D (Hungarian) ở phần kiểm chứng 3D
+onnxruntime>=1.17     # SAM 2.1 ONNX cho công cụ "Chọn vật" (CPU; có GPU thì thay bằng onnxruntime-gpu)
+pyarrow>=15           # xuất nhãn 3D định dạng Waymo Open Dataset v2 (parquet)

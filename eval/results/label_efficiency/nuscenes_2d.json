@@ -1,0 +1,436 @@
+{
+ "yoloe-26l-seg.pt@1280:dev": {
+  "mAP50": 0.3912,
+  "P": 0.564,
+  "R": 0.5771,
+  "F1": 0.5705,
+  "ap": {
+   "barrier": 0.118,
+   "bicycle": 0.192,
+   "bus": 0.775,
+   "car": 0.77,
+   "construction_vehicle": 0.0,
+   "motorcycle": 0.287,
+   "pedestrian": 0.241,
+   "traffic_cone": 0.486,
+   "truck": 0.652
+  },
+  "n_gt": {
+   "car": 440,
+   "pedestrian": 173,
+   "bicycle": 13,
+   "truck": 46,
+   "motorcycle": 8,
+   "bus": 22,
+   "traffic_cone": 203,
+   "barrier": 157,
+   "construction_vehicle": 14
+  },
+  "images": 119,
+  "sec": 12.7
+ },
+ "yoloe-26l-seg.pt@1280:heldout": {
+  "mAP50": 0.2656,
+  "P": 0.4998,
+  "R": 0.4784,
+  "F1": 0.4888,
+  "ap": {
+   "barrier": 0.064,
+   "bicycle": 0.207,
+   "bus": 0.594,
+   "car": 0.636,
+   "construction_vehicle": 0.102,
+   "motorcycle": 0.124,
+   "pedestrian": 0.175,
+   "traffic_cone": 0.319,
+   "trailer": 0.001,
+   "truck": 0.433
+  },
+  "n_gt": {
+   "pedestrian": 5076,
+   "traffic_cone": 1770,
+   "car": 12225,
+   "bus": 791,
+   "truck": 2609,
+   "bicycle": 317,
+   "construction_vehicle": 285,
+   "barrier": 3834,
+   "motorcycle": 651,
+   "trailer": 401
+  },
+  "images": 4852,
+  "sec": 177.3
+ },
+ "yoloe-26l-nuimages-lp-1280.pt@1280:dev": {
+  "mAP50": 0.4284,
+  "P": 0.5243,
+  "R": 0.632,
+  "F1": 0.5731,
+  "ap": {
+   "barrier": 0.272,
+   "bicycle": 0.206,
+   "bus": 0.624,
+   "car": 0.782,
+   "construction_vehicle": 0.0,
+   "motorcycle": 0.458,
+   "pedestrian": 0.264,
+   "traffic_cone": 0.614,
+   "truck": 0.635
+  },
+  "n_gt": {
+   "car": 440,
+   "pedestrian": 173,
+   "bicycle": 13,
+   "truck": 46,
+   "motorcycle": 8,
+   "bus": 22,
+   "traffic_cone": 203,
+   "barrier": 157,
+   "construction_vehicle": 14
+  },
+  "images": 119,
+  "sec": 3.2
+ },
+ "yoloe-26l-nuimages-lp-1280.pt@1280:heldout": {
+  "mAP50": 0.3051,
+  "P": 0.5026,
+  "R": 0.5296,
+  "F1": 0.5158,
+  "ap": {
+   "barrier": 0.219,
+   "bicycle": 0.278,
+   "bus": 0.542,
+   "car": 0.671,
+   "construction_vehicle": 0.012,
+   "motorcycle": 0.242,
+   "pedestrian": 0.219,
+   "traffic_cone": 0.421,
+   "trailer": 0.031,
+   "truck": 0.416
+  },
+  "n_gt": {
+   "pedestrian": 5076,
+   "traffic_cone": 1770,
+   "car": 12225,
+   "bus": 791,
+   "truck": 2609,
+   "bicycle": 317,
+   "construction_vehicle": 285,
+   "barrier": 3834,
+   "motorcycle": 651,
+   "trailer": 401
+  },
+  "images": 4852,
+  "sec": 113.9
+ },
+ "yoloe-26l-nuimages-full-1280.pt@1280:dev": {
+  "mAP50": 0.6158,
+  "P": 0.4718,
+  "R": 0.8253,
+  "F1": 0.6004,
+  "ap": {
+   "barrier": 0.679,
+   "bicycle": 0.314,
+   "bus": 0.846,
+   "car": 0.858,
+   "construction_vehicle": 0.0,
+   "motorcycle": 0.838,
+   "pedestrian": 0.551,
+   "traffic_cone": 0.819,
+   "truck": 0.638
+  },
+  "n_gt": {
+   "car": 440,
+   "pedestrian": 173,
+   "bicycle": 13,
+   "truck": 46,
+   "motorcycle": 8,
+   "bus": 22,
+   "traffic_cone": 203,
+   "barrier": 157,
+   "construction_vehicle": 14
+  },
+  "images": 119,
+  "sec": 3.2
+ },
+ "yoloe-26l-nuimages-full-1280.pt@1280:heldout": {
+  "mAP50": 0.5849,
+  "P": 0.5298,
+  "R": 0.7821,
+  "F1": 0.6317,
+  "ap": {
+   "barrier": 0.743,
+   "bicycle": 0.628,
+   "bus": 0.796,
+   "car": 0.8,
+   "construction_vehicle": 0.104,
+   "motorcycle": 0.634,
+   "pedestrian": 0.524,
+   "traffic_cone": 0.746,
+   "trailer": 0.244,
+   "truck": 0.629
+  },
+  "n_gt": {
+   "pedestrian": 5076,
+   "traffic_cone": 1770,
+   "car": 12225,
+   "bus": 791,
+   "truck": 2609,
+   "bicycle": 317,
+   "construction_vehicle": 285,
+   "barrier": 3834,
+   "motorcycle": 651,
+   "trailer": 401
+  },
+  "images": 4852,
+  "sec": 114.2
+ },
+ "al-random-8000.pt@1280:dev": {
+  "mAP50": 0.5561,
+  "P": 0.4932,
+  "R": 0.8132,
+  "F1": 0.614,
+  "ap": {
+   "barrier": 0.603,
+   "bicycle": 0.279,
+   "bus": 0.679,
+   "car": 0.857,
+   "construction_vehicle": 0.0,
+   "motorcycle": 0.661,
+   "pedestrian": 0.554,
+   "traffic_cone": 0.81,
+   "truck": 0.562
+  },
+  "n_gt": {
+   "car": 440,
+   "pedestrian": 173,
+   "bicycle": 13,
+   "truck": 46,
+   "motorcycle": 8,
+   "bus": 22,
+   "traffic_cone": 203,
+   "barrier": 157,
+   "construction_vehicle": 14
+  },
+  "images": 119,
+  "sec": 15.7
+ },
+ "al-random-8000.pt@1280:heldout": {
+  "mAP50": 0.5244,
+  "P": 0.5391,
+  "R": 0.7432,
+  "F1": 0.6249,
+  "ap": {
+   "barrier": 0.655,
+   "bicycle": 0.554,
+   "bus": 0.715,
+   "car": 0.785,
+   "construction_vehicle": 0.088,
+   "motorcycle": 0.536,
+   "pedestrian": 0.514,
+   "traffic_cone": 0.715,
+   "trailer": 0.138,
+   "truck": 0.545
+  },
+  "n_gt": {
+   "pedestrian": 5076,
+   "traffic_cone": 1770,
+   "car": 12225,
+   "bus": 791,
+   "truck": 2609,
+   "bicycle": 317,
+   "construction_vehicle": 285,
+   "barrier": 3834,
+   "motorcycle": 651,
+   "trailer": 401
+  },
+  "images": 4852,
+  "sec": 135.3
+ },
+ "al-weak-8000.pt@1280:dev": {
+  "mAP50": 0.6119,
+  "P": 0.4952,
+  "R": 0.8188,
+  "F1": 0.6172,
+  "ap": {
+   "barrier": 0.67,
+   "bicycle": 0.349,
+   "bus": 0.816,
+   "car": 0.863,
+   "construction_vehicle": 0.0,
+   "motorcycle": 0.843,
+   "pedestrian": 0.532,
+   "traffic_cone": 0.817,
+   "truck": 0.617
+  },
+  "n_gt": {
+   "car": 440,
+   "pedestrian": 173,
+   "bicycle": 13,
+   "truck": 46,
+   "motorcycle": 8,
+   "bus": 22,
+   "traffic_cone": 203,
+   "barrier": 157,
+   "construction_vehicle": 14
+  },
+  "images": 119,
+  "sec": 2.8
+ },
+ "al-weak-8000.pt@1280:heldout": {
+  "mAP50": 0.563,
+  "P": 0.5408,
+  "R": 0.7565,
+  "F1": 0.6307,
+  "ap": {
+   "barrier": 0.691,
+   "bicycle": 0.56,
+   "bus": 0.805,
+   "car": 0.783,
+   "construction_vehicle": 0.118,
+   "motorcycle": 0.544,
+   "pedestrian": 0.507,
+   "traffic_cone": 0.733,
+   "trailer": 0.31,
+   "truck": 0.58
+  },
+  "n_gt": {
+   "pedestrian": 5076,
+   "traffic_cone": 1770,
+   "car": 12225,
+   "bus": 791,
+   "truck": 2609,
+   "bicycle": 317,
+   "construction_vehicle": 285,
+   "barrier": 3834,
+   "motorcycle": 651,
+   "trailer": 401
+  },
+  "images": 4852,
+  "sec": 101.4
+ },
+ "al-weak-8000-repeat.pt@1280:dev": {
+  "mAP50": 0.5841,
+  "P": 0.4782,
+  "R": 0.8271,
+  "F1": 0.6061,
+  "ap": {
+   "barrier": 0.605,
+   "bicycle": 0.302,
+   "bus": 0.763,
+   "car": 0.861,
+   "construction_vehicle": 0.0,
+   "motorcycle": 0.745,
+   "pedestrian": 0.564,
+   "traffic_cone": 0.819,
+   "truck": 0.599
+  },
+  "n_gt": {
+   "car": 440,
+   "pedestrian": 173,
+   "bicycle": 13,
+   "truck": 46,
+   "motorcycle": 8,
+   "bus": 22,
+   "traffic_cone": 203,
+   "barrier": 157,
+   "construction_vehicle": 14
+  },
+  "images": 119,
+  "sec": 2.9
+ },
+ "al-weak-8000-repeat.pt@1280:heldout": {
+  "mAP50": 0.5733,
+  "P": 0.5244,
+  "R": 0.7722,
+  "F1": 0.6246,
+  "ap": {
+   "barrier": 0.704,
+   "bicycle": 0.567,
+   "bus": 0.8,
+   "car": 0.784,
+   "construction_vehicle": 0.117,
+   "motorcycle": 0.568,
+   "pedestrian": 0.514,
+   "traffic_cone": 0.731,
+   "trailer": 0.335,
+   "truck": 0.613
+  },
+  "n_gt": {
+   "pedestrian": 5076,
+   "traffic_cone": 1770,
+   "car": 12225,
+   "bus": 791,
+   "truck": 2609,
+   "bicycle": 317,
+   "construction_vehicle": 285,
+   "barrier": 3834,
+   "motorcycle": 651,
+   "trailer": 401
+  },
+  "images": 4852,
+  "sec": 102.6
+ },
+ "al-weak-8000-epochs13.pt@1280:dev": {
+  "mAP50": 0.5906,
+  "P": 0.4821,
+  "R": 0.8141,
+  "F1": 0.6056,
+  "ap": {
+   "barrier": 0.654,
+   "bicycle": 0.205,
+   "bus": 0.741,
+   "car": 0.861,
+   "construction_vehicle": 0.0,
+   "motorcycle": 0.814,
+   "pedestrian": 0.547,
+   "traffic_cone": 0.83,
+   "truck": 0.663
+  },
+  "n_gt": {
+   "car": 440,
+   "pedestrian": 173,
+   "bicycle": 13,
+   "truck": 46,
+   "motorcycle": 8,
+   "bus": 22,
+   "traffic_cone": 203,
+   "barrier": 157,
+   "construction_vehicle": 14
+  },
+  "images": 119,
+  "sec": 19.6
+ },
+ "al-weak-8000-epochs13.pt@1280:heldout": {
+  "mAP50": 0.5716,
+  "P": 0.5287,
+  "R": 0.7669,
+  "F1": 0.6259,
+  "ap": {
+   "barrier": 0.704,
+   "bicycle": 0.579,
+   "bus": 0.808,
+   "car": 0.783,
+   "construction_vehicle": 0.114,
+   "motorcycle": 0.548,
+   "pedestrian": 0.504,
+   "traffic_cone": 0.734,
+   "trailer": 0.33,
+   "truck": 0.611
+  },
+  "n_gt": {
+   "pedestrian": 5076,
+   "traffic_cone": 1770,
+   "car": 12225,
+   "bus": 791,
+   "truck": 2609,
+   "bicycle": 317,
+   "construction_vehicle": 285,
+   "barrier": 3834,
+   "motorcycle": 651,
+   "trailer": 401
+  },
+  "images": 4852,
+  "sec": 164.6
+ }
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xuất dữ liệu — AutoLabel</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="ui-flow.css?v=3d74">
+</head>
+
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="header">
+    <div class="header-left">
+      <a href="projects.html" class="logo">
+        <i class="ri-box-3-fill logo-icon"></i>
+        <span>AutoLabel</span>
+      </a>
+      <nav class="nav">
+        <a href="projects.html" class="nav-item">Dự án</a>
+        <a href="frames.html" class="nav-item">Frame</a>
+        <a href="export.html" class="nav-item active">Xuất dữ liệu</a>
+        <a href="audit.html" class="nav-item hidden" id="navAudit">Nhật ký</a>
+      </nav>
+    </div>
+
+    <div class="header-right">
+      <div class="user-profile" id="userBox"></div>
+    </div>
+  </header>
+
+  <main class="page-wrap" style="max-width: 820px;">
+    <div class="back-bar">
+      <a href="frames.html" class="back-link" id="backLink"><i class="ri-arrow-left-s-line"></i><span>Frame của dự án</span></a>
+    </div>
+    <div class="project-header-card" id="exportCard">
+      <div class="modal-header" style="font-size: 18px; margin-bottom: 4px;">Xuất dữ liệu: <span id="projectName">…</span></div>
+      <div class="modal-sub" id="exportSub">Chỉ xuất frame đã duyệt.</div>
+
+      <div class="form-item">
+        <label class="form-label" for="exportFormat">Định dạng</label>
+        <select id="exportFormat" class="form-control">
+          <option value="coco">COCO · 2D</option>
+          <option value="yolo">YOLO · 2D</option>
+          <option value="yolo_seg">YOLO Segmentation · 2D</option>
+          <option value="voc">Pascal VOC · 2D</option>
+          <option value="cvat">CVAT XML · 2D</option>
+          <option value="nuscenes">nuScenes · 3D</option>
+          <option value="kitti">KITTI · 3D</option>
+          <option value="waymo">Waymo v2 · 3D</option>
+        </select>
+      </div>
+      <label class="ex-check" id="pendingRow"><input type="checkbox" id="includePending"> Kèm box chưa duyệt</label>
+
+      <div style="margin-top: 20px; display: flex; gap: 12px;">
+        <button id="btnDoExport" class="btn-primary" style="padding: 0 20px; height: 36px;">
+          <i class="ri-download-cloud-2-line"></i> <span>Xuất</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="project-header-card" style="margin-top: 16px;">
+      <div class="modal-header" style="font-size: 15px;">File đã xuất</div>
+      <div id="exportList" class="ex-list"><span class="muted">Chưa có file nào</span></div>
+    </div>
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="common.js?v=3d74"></script>
+  <script src="export.js?v=3d74"></script>
+</body>
+
+</html>

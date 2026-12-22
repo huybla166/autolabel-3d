@@ -1,0 +1,26 @@
+.git
+.gitignore
+.env
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+docs/
+presentation/
+eval/
+*.md
+!requirements.txt
+.dockerignore
+Dockerfile
+docker-compose.yml
+
+v1.0-mini*
+*.tgz
+**/*.pt
+# Trọng số mô hình: máy chủ web không chạy model (chế độ remote), worker GPU dùng bản trong repo của nó
+weights/
+tools3d/
+UI Flow.png
+data/
+.venv/

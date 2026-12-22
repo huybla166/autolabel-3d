@@ -1,0 +1,649 @@
+{
+ "images": 1000,
+ "threshold": 0.05,
+ "order": [
+  "yoloe-26l",
+  "yoloe-26m",
+  "yolo-world-x",
+  "yolo-world-l",
+  "gdino-tiny",
+  "gdino-base",
+  "owlv2-base",
+  "florence2-large-ft",
+  "sam3",
+  "sam3.1"
+ ],
+ "models": {
+  "yoloe-26l": {
+   "mAP50": 0.4255,
+   "images": 1000,
+   "per_class": {
+    "car": {
+     "ap50": 0.698,
+     "gt": 2879
+    },
+    "truck": {
+     "ap50": 0.4866,
+     "gt": 371
+    },
+    "bus": {
+     "ap50": 0.4836,
+     "gt": 122
+    },
+    "trailer": {
+     "ap50": 0.0,
+     "gt": 27
+    },
+    "construction vehicle": {
+     "ap50": 0.1497,
+     "gt": 90
+    },
+    "pedestrian": {
+     "ap50": 0.5989,
+     "gt": 1944
+    },
+    "bicycle": {
+     "ap50": 0.573,
+     "gt": 229
+    },
+    "motorcycle": {
+     "ap50": 0.6108,
+     "gt": 189
+    },
+    "traffic cone": {
+     "ap50": 0.5879,
+     "gt": 1013
+    },
+    "barrier": {
+     "ap50": 0.0662,
+     "gt": 1135
+    }
+   },
+   "seconds_per_image": 0.044,
+   "vram_gb": 1.67,
+   "at_best": {
+    "score": 0.27,
+    "P": 0.6636,
+    "R": 0.4394,
+    "F1": 0.5287,
+    "boxes": 5297
+   },
+   "at_030": {
+    "score": 0.3,
+    "P": 0.6829,
+    "R": 0.4288,
+    "F1": 0.5268,
+    "boxes": 5023
+   }
+  },
+  "yoloe-26m": {
+   "mAP50": 0.4038,
+   "images": 1000,
+   "per_class": {
+    "car": {
+     "ap50": 0.6878,
+     "gt": 2879
+    },
+    "truck": {
+     "ap50": 0.4522,
+     "gt": 371
+    },
+    "bus": {
+     "ap50": 0.4314,
+     "gt": 122
+    },
+    "trailer": {
+     "ap50": 0.0137,
+     "gt": 27
+    },
+    "construction vehicle": {
+     "ap50": 0.1344,
+     "gt": 90
+    },
+    "pedestrian": {
+     "ap50": 0.5818,
+     "gt": 1944
+    },
+    "bicycle": {
+     "ap50": 0.5464,
+     "gt": 229
+    },
+    "motorcycle": {
+     "ap50": 0.586,
+     "gt": 189
+    },
+    "traffic cone": {
+     "ap50": 0.5559,
+     "gt": 1013
+    },
+    "barrier": {
+     "ap50": 0.0488,
+     "gt": 1135
+    }
+   },
+   "seconds_per_image": 0.035,
+   "vram_gb": 1.73,
+   "at_best": {
+    "score": 0.29,
+    "P": 0.6296,
+    "R": 0.4224,
+    "F1": 0.5056,
+    "boxes": 5367
+   },
+   "at_030": {
+    "score": 0.3,
+    "P": 0.6372,
+    "R": 0.4194,
+    "F1": 0.5059,
+    "boxes": 5265
+   }
+  },
+  "yolo-world-x": {
+   "mAP50": 0.495,
+   "images": 1000,
+   "per_class": {
+    "car": {
+     "ap50": 0.7318,
+     "gt": 2879
+    },
+    "truck": {
+     "ap50": 0.5872,
+     "gt": 371
+    },
+    "bus": {
+     "ap50": 0.5255,
+     "gt": 122
+    },
+    "trailer": {
+     "ap50": 0.0,
+     "gt": 27
+    },
+    "construction vehicle": {
+     "ap50": 0.089,
+     "gt": 90
+    },
+    "pedestrian": {
+     "ap50": 0.6555,
+     "gt": 1944
+    },
+    "bicycle": {
+     "ap50": 0.6834,
+     "gt": 229
+    },
+    "motorcycle": {
+     "ap50": 0.7872,
+     "gt": 189
+    },
+    "traffic cone": {
+     "ap50": 0.6807,
+     "gt": 1013
+    },
+    "barrier": {
+     "ap50": 0.2099,
+     "gt": 1135
+    }
+   },
+   "seconds_per_image": 0.033,
+   "vram_gb": 1.49,
+   "at_best": {
+    "score": 0.13,
+    "P": 0.6699,
+    "R": 0.5329,
+    "F1": 0.5936,
+    "boxes": 6364
+   },
+   "at_030": {
+    "score": 0.3,
+    "P": 0.7999,
+    "R": 0.4398,
+    "F1": 0.5676,
+    "boxes": 4398
+   }
+  },
+  "yolo-world-l": {
+   "mAP50": 0.4781,
+   "images": 1000,
+   "per_class": {
+    "car": {
+     "ap50": 0.729,
+     "gt": 2879
+    },
+    "truck": {
+     "ap50": 0.5306,
+     "gt": 371
+    },
+    "bus": {
+     "ap50": 0.4857,
+     "gt": 122
+    },
+    "trailer": {
+     "ap50": 0.0,
+     "gt": 27
+    },
+    "construction vehicle": {
+     "ap50": 0.1117,
+     "gt": 90
+    },
+    "pedestrian": {
+     "ap50": 0.6504,
+     "gt": 1944
+    },
+    "bicycle": {
+     "ap50": 0.6643,
+     "gt": 229
+    },
+    "motorcycle": {
+     "ap50": 0.7361,
+     "gt": 189
+    },
+    "traffic cone": {
+     "ap50": 0.6872,
+     "gt": 1013
+    },
+    "barrier": {
+     "ap50": 0.1864,
+     "gt": 1135
+    }
+   },
+   "seconds_per_image": 0.027,
+   "vram_gb": 1.38,
+   "at_best": {
+    "score": 0.13,
+    "P": 0.6769,
+    "R": 0.5203,
+    "F1": 0.5884,
+    "boxes": 6149
+   },
+   "at_030": {
+    "score": 0.3,
+    "P": 0.8027,
+    "R": 0.4267,
+    "F1": 0.5572,
+    "boxes": 4252
+   }
+  },
+  "gdino-tiny": {
+   "mAP50": 0.4015,
+   "images": 1000,
+   "per_class": {
+    "car": {
+     "ap50": 0.7018,
+     "gt": 2879
+    },
+    "truck": {
+     "ap50": 0.3165,
+     "gt": 371
+    },
+    "bus": {
+     "ap50": 0.3908,
+     "gt": 122
+    },
+    "trailer": {
+     "ap50": 0.0021,
+     "gt": 27
+    },
+    "construction vehicle": {
+     "ap50": 0.0468,
+     "gt": 90
+    },
+    "pedestrian": {
+     "ap50": 0.5747,
+     "gt": 1944
+    },
+    "bicycle": {
+     "ap50": 0.5873,
+     "gt": 229
+    },
+    "motorcycle": {
+     "ap50": 0.6456,
+     "gt": 189
+    },
+    "traffic cone": {
+     "ap50": 0.7278,
+     "gt": 1013
+    },
+    "barrier": {
+     "ap50": 0.0216,
+     "gt": 1135
+    }
+   },
+   "seconds_per_image": 0.305,
+   "vram_gb": 2.01,
+   "at_best": {
+    "score": 0.33,
+    "P": 0.5861,
+    "R": 0.4899,
+    "F1": 0.5337,
+    "boxes": 6687
+   },
+   "at_030": {
+    "score": 0.3,
+    "P": 0.5208,
+    "R": 0.5301,
+    "F1": 0.5254,
+    "boxes": 8142
+   },
+   "method": "tok"
+  },
+  "gdino-base": {
+   "mAP50": 0.3975,
+   "images": 1000,
+   "per_class": {
+    "car": {
+     "ap50": 0.6766,
+     "gt": 2879
+    },
+    "truck": {
+     "ap50": 0.4637,
+     "gt": 371
+    },
+    "bus": {
+     "ap50": 0.4249,
+     "gt": 122
+    },
+    "trailer": {
+     "ap50": 0.02,
+     "gt": 27
+    },
+    "construction vehicle": {
+     "ap50": 0.0709,
+     "gt": 90
+    },
+    "pedestrian": {
+     "ap50": 0.5975,
+     "gt": 1944
+    },
+    "bicycle": {
+     "ap50": 0.4517,
+     "gt": 229
+    },
+    "motorcycle": {
+     "ap50": 0.5651,
+     "gt": 189
+    },
+    "traffic cone": {
+     "ap50": 0.6652,
+     "gt": 1013
+    },
+    "barrier": {
+     "ap50": 0.0392,
+     "gt": 1135
+    }
+   },
+   "seconds_per_image": 0.463,
+   "vram_gb": 2.24,
+   "at_best": {
+    "score": 0.23,
+    "P": 0.5615,
+    "R": 0.4839,
+    "F1": 0.5198,
+    "boxes": 6894
+   },
+   "at_030": {
+    "score": 0.3,
+    "P": 0.7255,
+    "R": 0.3644,
+    "F1": 0.4851,
+    "boxes": 4018
+   },
+   "method": "tok"
+  },
+  "owlv2-base": {
+   "mAP50": 0.4272,
+   "images": 1000,
+   "per_class": {
+    "car": {
+     "ap50": 0.6603,
+     "gt": 2879
+    },
+    "truck": {
+     "ap50": 0.4333,
+     "gt": 371
+    },
+    "bus": {
+     "ap50": 0.4844,
+     "gt": 122
+    },
+    "trailer": {
+     "ap50": 0.0181,
+     "gt": 27
+    },
+    "construction vehicle": {
+     "ap50": 0.1574,
+     "gt": 90
+    },
+    "pedestrian": {
+     "ap50": 0.4984,
+     "gt": 1944
+    },
+    "bicycle": {
+     "ap50": 0.5926,
+     "gt": 229
+    },
+    "motorcycle": {
+     "ap50": 0.6941,
+     "gt": 189
+    },
+    "traffic cone": {
+     "ap50": 0.6741,
+     "gt": 1013
+    },
+    "barrier": {
+     "ap50": 0.0591,
+     "gt": 1135
+    }
+   },
+   "seconds_per_image": 0.269,
+   "vram_gb": 0.79,
+   "at_best": {
+    "score": 0.27,
+    "P": 0.5718,
+    "R": 0.4582,
+    "F1": 0.5087,
+    "boxes": 6410
+   },
+   "at_030": {
+    "score": 0.3,
+    "P": 0.6295,
+    "R": 0.4082,
+    "F1": 0.4952,
+    "boxes": 5187
+   },
+   "method": ""
+  },
+  "florence2-large-ft": {
+   "mAP50": 0.1007,
+   "images": 1000,
+   "per_class": {
+    "car": {
+     "ap50": 0.2105,
+     "gt": 2879
+    },
+    "truck": {
+     "ap50": 0.1056,
+     "gt": 371
+    },
+    "bus": {
+     "ap50": 0.0582,
+     "gt": 122
+    },
+    "trailer": {
+     "ap50": 0.0,
+     "gt": 27
+    },
+    "construction vehicle": {
+     "ap50": 0.0116,
+     "gt": 90
+    },
+    "pedestrian": {
+     "ap50": 0.1924,
+     "gt": 1944
+    },
+    "bicycle": {
+     "ap50": 0.1133,
+     "gt": 229
+    },
+    "motorcycle": {
+     "ap50": 0.0681,
+     "gt": 189
+    },
+    "traffic cone": {
+     "ap50": 0.2419,
+     "gt": 1013
+    },
+    "barrier": {
+     "ap50": 0.0057,
+     "gt": 1135
+    }
+   },
+   "seconds_per_image": 0.89,
+   "vram_gb": 1.77,
+   "at_best": {
+    "score": 0.01,
+    "P": 0.1719,
+    "R": 0.2334,
+    "F1": 0.198,
+    "boxes": 10861
+   },
+   "at_030": {
+    "score": 0.3,
+    "P": 0.1719,
+    "R": 0.2334,
+    "F1": 0.198,
+    "boxes": 10861
+   },
+   "method": "",
+   "no_score": true
+  },
+  "sam3": {
+   "missing": "FileNotFoundError: weights/sam3.pt"
+  },
+  "sam3.1": {
+   "mAP50": 0.4823,
+   "images": 1000,
+   "per_class": {
+    "car": {
+     "ap50": 0.7279,
+     "gt": 2879
+    },
+    "truck": {
+     "ap50": 0.6007,
+     "gt": 371
+    },
+    "bus": {
+     "ap50": 0.5702,
+     "gt": 122
+    },
+    "trailer": {
+     "ap50": 0.0582,
+     "gt": 27
+    },
+    "construction vehicle": {
+     "ap50": 0.1246,
+     "gt": 90
+    },
+    "pedestrian": {
+     "ap50": 0.5953,
+     "gt": 1944
+    },
+    "bicycle": {
+     "ap50": 0.556,
+     "gt": 229
+    },
+    "motorcycle": {
+     "ap50": 0.6594,
+     "gt": 189
+    },
+    "traffic cone": {
+     "ap50": 0.5854,
+     "gt": 1013
+    },
+    "barrier": {
+     "ap50": 0.345,
+     "gt": 1135
+    }
+   },
+   "seconds_per_image": 7.155,
+   "vram_gb": 7.76,
+   "at_best": {
+    "score": 0.57,
+    "P": 0.6805,
+    "R": 0.5612,
+    "F1": 0.6151,
+    "boxes": 6597
+   },
+   "at_030": {
+    "score": 0.3,
+    "P": 0.3768,
+    "R": 0.692,
+    "F1": 0.4879,
+    "boxes": 14688
+   },
+   "method": ""
+  }
+ },
+ "reference": {
+  "v2 (fine-tune, tham chiếu)": {
+   "mAP50": 0.788,
+   "images": 1000,
+   "per_class": {
+    "car": {
+     "ap50": 0.9118,
+     "gt": 2879
+    },
+    "truck": {
+     "ap50": 0.7756,
+     "gt": 371
+    },
+    "bus": {
+     "ap50": 0.7493,
+     "gt": 122
+    },
+    "trailer": {
+     "ap50": 0.44,
+     "gt": 27
+    },
+    "construction vehicle": {
+     "ap50": 0.7051,
+     "gt": 90
+    },
+    "pedestrian": {
+     "ap50": 0.8675,
+     "gt": 1944
+    },
+    "bicycle": {
+     "ap50": 0.84,
+     "gt": 229
+    },
+    "motorcycle": {
+     "ap50": 0.8644,
+     "gt": 189
+    },
+    "traffic cone": {
+     "ap50": 0.8896,
+     "gt": 1013
+    },
+    "barrier": {
+     "ap50": 0.8371,
+     "gt": 1135
+    }
+   },
+   "seconds_per_image": 0.04,
+   "vram_gb": 0.91,
+   "at_best": {
+    "score": 0.29,
+    "P": 0.8503,
+    "R": 0.7956,
+    "F1": 0.8221,
+    "boxes": 7484
+   },
+   "at_030": {
+    "score": 0.3,
+    "P": 0.8552,
+    "R": 0.7912,
+    "F1": 0.8219,
+    "boxes": 7401
+   }
+  }
+ }
+}

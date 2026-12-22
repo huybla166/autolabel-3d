@@ -1,0 +1,458 @@
+{
+ "images": 1000,
+ "conf": 0.3,
+ "guard": 0.5,
+ "by_sam": {
+  "sam2.1_t": {
+   "box": {
+    "raw": {
+     "boxes": 6290,
+     "iou_mean_before": 0.8556,
+     "iou_mean_after": 0.7962,
+     "below_0.7_before": 0.0946,
+     "below_0.7_after": 0.2267,
+     "below_0.5_after": 0.0291,
+     "improved": 0.1472,
+     "worsened": 0.6278
+    },
+    "guarded": {
+     "boxes": 6290,
+     "iou_mean_before": 0.8556,
+     "iou_mean_after": 0.8017,
+     "below_0.7_before": 0.0946,
+     "below_0.7_after": 0.217,
+     "below_0.5_after": 0.018,
+     "improved": 0.1472,
+     "worsened": 0.6157
+    },
+    "per_class_guarded": {
+     "barrier": {
+      "boxes": 831,
+      "iou_mean_before": 0.8444,
+      "iou_mean_after": 0.8072,
+      "below_0.7_before": 0.1288,
+      "below_0.7_after": 0.201,
+      "below_0.5_after": 0.0229,
+      "improved": 0.1781,
+      "worsened": 0.574
+     },
+     "bicycle": {
+      "boxes": 173,
+      "iou_mean_before": 0.8622,
+      "iou_mean_after": 0.793,
+      "below_0.7_before": 0.104,
+      "below_0.7_after": 0.2081,
+      "below_0.5_after": 0.0116,
+      "improved": 0.0925,
+      "worsened": 0.6994
+     },
+     "bus": {
+      "boxes": 85,
+      "iou_mean_before": 0.8789,
+      "iou_mean_after": 0.8413,
+      "below_0.7_before": 0.0588,
+      "below_0.7_after": 0.2,
+      "below_0.5_after": 0.0588,
+      "improved": 0.1294,
+      "worsened": 0.4588
+     },
+     "car": {
+      "boxes": 2416,
+      "iou_mean_before": 0.8773,
+      "iou_mean_after": 0.8291,
+      "below_0.7_before": 0.0642,
+      "below_0.7_after": 0.1664,
+      "below_0.5_after": 0.0099,
+      "improved": 0.1308,
+      "worsened": 0.5791
+     },
+     "construction vehicle": {
+      "boxes": 47,
+      "iou_mean_before": 0.8479,
+      "iou_mean_after": 0.8162,
+      "below_0.7_before": 0.1489,
+      "below_0.7_after": 0.2128,
+      "below_0.5_after": 0.0213,
+      "improved": 0.234,
+      "worsened": 0.4043
+     },
+     "motorcycle": {
+      "boxes": 147,
+      "iou_mean_before": 0.8722,
+      "iou_mean_after": 0.833,
+      "below_0.7_before": 0.068,
+      "below_0.7_after": 0.1224,
+      "below_0.5_after": 0.0136,
+      "improved": 0.1837,
+      "worsened": 0.6054
+     },
+     "pedestrian": {
+      "boxes": 1495,
+      "iou_mean_before": 0.8305,
+      "iou_mean_after": 0.7658,
+      "below_0.7_before": 0.1164,
+      "below_0.7_after": 0.2823,
+      "below_0.5_after": 0.0254,
+      "improved": 0.1552,
+      "worsened": 0.6662
+     },
+     "traffic cone": {
+      "boxes": 813,
+      "iou_mean_before": 0.8316,
+      "iou_mean_after": 0.7515,
+      "below_0.7_before": 0.1218,
+      "below_0.7_after": 0.3149,
+      "below_0.5_after": 0.0234,
+      "improved": 0.1427,
+      "worsened": 0.7368
+     },
+     "trailer": {
+      "boxes": 10,
+      "iou_mean_before": 0.7435,
+      "iou_mean_after": 0.7085,
+      "below_0.7_before": 0.4,
+      "below_0.7_after": 0.6,
+      "below_0.5_after": 0.1,
+      "improved": 0.1,
+      "worsened": 0.6
+     },
+     "truck": {
+      "boxes": 273,
+      "iou_mean_before": 0.8923,
+      "iou_mean_after": 0.864,
+      "below_0.7_before": 0.0586,
+      "below_0.7_after": 0.1136,
+      "below_0.5_after": 0.0073,
+      "improved": 0.1758,
+      "worsened": 0.4689
+     }
+    },
+    "prompts": 6290,
+    "seconds_per_image": 0.112,
+    "seconds_per_box": 0.0178
+   },
+   "point": {
+    "objects": 7788,
+    "iou_mean": 0.4533,
+    "iou_ge_0.5": 0.4778,
+    "iou_ge_0.7": 0.3012,
+    "per_class_iou_mean": {
+     "barrier": 0.3277,
+     "bicycle": 0.4239,
+     "bus": 0.582,
+     "car": 0.5187,
+     "construction vehicle": 0.3733,
+     "motorcycle": 0.5763,
+     "pedestrian": 0.4262,
+     "traffic cone": 0.3932,
+     "trailer": 0.4343,
+     "truck": 0.5534
+    },
+    "seconds_per_object": 0.0155
+   }
+  },
+  "sam2.1_l": {
+   "box": {
+    "raw": {
+     "boxes": 6290,
+     "iou_mean_before": 0.8556,
+     "iou_mean_after": 0.7923,
+     "below_0.7_before": 0.0946,
+     "below_0.7_after": 0.2463,
+     "below_0.5_after": 0.0347,
+     "improved": 0.1477,
+     "worsened": 0.6281
+    },
+    "guarded": {
+     "boxes": 6290,
+     "iou_mean_before": 0.8556,
+     "iou_mean_after": 0.7981,
+     "below_0.7_before": 0.0946,
+     "below_0.7_after": 0.2345,
+     "below_0.5_after": 0.0224,
+     "improved": 0.1475,
+     "worsened": 0.6132
+    },
+    "per_class_guarded": {
+     "barrier": {
+      "boxes": 831,
+      "iou_mean_before": 0.8444,
+      "iou_mean_after": 0.8011,
+      "below_0.7_before": 0.1288,
+      "below_0.7_after": 0.225,
+      "below_0.5_after": 0.0325,
+      "improved": 0.1721,
+      "worsened": 0.5848
+     },
+     "bicycle": {
+      "boxes": 173,
+      "iou_mean_before": 0.8622,
+      "iou_mean_after": 0.7992,
+      "below_0.7_before": 0.104,
+      "below_0.7_after": 0.1965,
+      "below_0.5_after": 0.0231,
+      "improved": 0.1098,
+      "worsened": 0.6474
+     },
+     "bus": {
+      "boxes": 85,
+      "iou_mean_before": 0.8789,
+      "iou_mean_after": 0.8454,
+      "below_0.7_before": 0.0588,
+      "below_0.7_after": 0.1882,
+      "below_0.5_after": 0.0353,
+      "improved": 0.1765,
+      "worsened": 0.4588
+     },
+     "car": {
+      "boxes": 2416,
+      "iou_mean_before": 0.8773,
+      "iou_mean_after": 0.8271,
+      "below_0.7_before": 0.0642,
+      "below_0.7_after": 0.1755,
+      "below_0.5_after": 0.0141,
+      "improved": 0.1395,
+      "worsened": 0.5708
+     },
+     "construction vehicle": {
+      "boxes": 47,
+      "iou_mean_before": 0.8479,
+      "iou_mean_after": 0.8024,
+      "below_0.7_before": 0.1489,
+      "below_0.7_after": 0.1915,
+      "below_0.5_after": 0.0213,
+      "improved": 0.1702,
+      "worsened": 0.4894
+     },
+     "motorcycle": {
+      "boxes": 147,
+      "iou_mean_before": 0.8722,
+      "iou_mean_after": 0.8402,
+      "below_0.7_before": 0.068,
+      "below_0.7_after": 0.1293,
+      "below_0.5_after": 0.0068,
+      "improved": 0.1769,
+      "worsened": 0.5374
+     },
+     "pedestrian": {
+      "boxes": 1495,
+      "iou_mean_before": 0.8305,
+      "iou_mean_after": 0.767,
+      "below_0.7_before": 0.1164,
+      "below_0.7_after": 0.2863,
+      "below_0.5_after": 0.0268,
+      "improved": 0.1592,
+      "worsened": 0.6649
+     },
+     "traffic cone": {
+      "boxes": 813,
+      "iou_mean_before": 0.8316,
+      "iou_mean_after": 0.7311,
+      "below_0.7_before": 0.1218,
+      "below_0.7_after": 0.3948,
+      "below_0.5_after": 0.0344,
+      "improved": 0.1205,
+      "worsened": 0.7651
+     },
+     "trailer": {
+      "boxes": 10,
+      "iou_mean_before": 0.7435,
+      "iou_mean_after": 0.7095,
+      "below_0.7_before": 0.4,
+      "below_0.7_after": 0.6,
+      "below_0.5_after": 0.0,
+      "improved": 0.1,
+      "worsened": 0.6
+     },
+     "truck": {
+      "boxes": 273,
+      "iou_mean_before": 0.8923,
+      "iou_mean_after": 0.8672,
+      "below_0.7_before": 0.0586,
+      "below_0.7_after": 0.1136,
+      "below_0.5_after": 0.011,
+      "improved": 0.1575,
+      "worsened": 0.4286
+     }
+    },
+    "prompts": 6290,
+    "seconds_per_image": 0.318,
+    "seconds_per_box": 0.0506
+   },
+   "point": {
+    "objects": 7788,
+    "iou_mean": 0.5045,
+    "iou_ge_0.5": 0.5447,
+    "iou_ge_0.7": 0.3537,
+    "per_class_iou_mean": {
+     "barrier": 0.3783,
+     "bicycle": 0.4673,
+     "bus": 0.5821,
+     "car": 0.5735,
+     "construction vehicle": 0.4293,
+     "motorcycle": 0.6189,
+     "pedestrian": 0.483,
+     "traffic cone": 0.4381,
+     "trailer": 0.4702,
+     "truck": 0.5924
+    },
+    "seconds_per_object": 0.0386
+   }
+  },
+  "sam3.1_multiplex": {
+   "missing": true,
+   "box": {
+    "raw": {
+     "boxes": 6290,
+     "iou_mean_before": 0.8556,
+     "iou_mean_after": 0.7797,
+     "below_0.7_before": 0.0946,
+     "below_0.7_after": 0.2677,
+     "below_0.5_after": 0.035,
+     "improved": 0.1137,
+     "worsened": 0.7032
+    },
+    "guarded": {
+     "boxes": 6290,
+     "iou_mean_before": 0.8556,
+     "iou_mean_after": 0.7845,
+     "below_0.7_before": 0.0946,
+     "below_0.7_after": 0.258,
+     "below_0.5_after": 0.0235,
+     "improved": 0.1134,
+     "worsened": 0.6905
+    },
+    "per_class_guarded": {
+     "barrier": {
+      "boxes": 831,
+      "iou_mean_before": 0.8444,
+      "iou_mean_after": 0.7861,
+      "below_0.7_before": 0.1288,
+      "below_0.7_after": 0.2659,
+      "below_0.5_after": 0.0337,
+      "improved": 0.1276,
+      "worsened": 0.6667
+     },
+     "bicycle": {
+      "boxes": 173,
+      "iou_mean_before": 0.8622,
+      "iou_mean_after": 0.8032,
+      "below_0.7_before": 0.104,
+      "below_0.7_after": 0.2081,
+      "below_0.5_after": 0.0173,
+      "improved": 0.1098,
+      "worsened": 0.6705
+     },
+     "bus": {
+      "boxes": 85,
+      "iou_mean_before": 0.8789,
+      "iou_mean_after": 0.8216,
+      "below_0.7_before": 0.0588,
+      "below_0.7_after": 0.1529,
+      "below_0.5_after": 0.0235,
+      "improved": 0.1294,
+      "worsened": 0.5882
+     },
+     "car": {
+      "boxes": 2416,
+      "iou_mean_before": 0.8773,
+      "iou_mean_after": 0.8065,
+      "below_0.7_before": 0.0642,
+      "below_0.7_after": 0.2061,
+      "below_0.5_after": 0.0157,
+      "improved": 0.0906,
+      "worsened": 0.7028
+     },
+     "construction vehicle": {
+      "boxes": 47,
+      "iou_mean_before": 0.8479,
+      "iou_mean_after": 0.8237,
+      "below_0.7_before": 0.1489,
+      "below_0.7_after": 0.1702,
+      "below_0.5_after": 0.0,
+      "improved": 0.2128,
+      "worsened": 0.4468
+     },
+     "motorcycle": {
+      "boxes": 147,
+      "iou_mean_before": 0.8722,
+      "iou_mean_after": 0.8289,
+      "below_0.7_before": 0.068,
+      "below_0.7_after": 0.102,
+      "below_0.5_after": 0.0136,
+      "improved": 0.1361,
+      "worsened": 0.6463
+     },
+     "pedestrian": {
+      "boxes": 1495,
+      "iou_mean_before": 0.8305,
+      "iou_mean_after": 0.7629,
+      "below_0.7_before": 0.1164,
+      "below_0.7_after": 0.2876,
+      "below_0.5_after": 0.0281,
+      "improved": 0.1445,
+      "worsened": 0.6682
+     },
+     "traffic cone": {
+      "boxes": 813,
+      "iou_mean_before": 0.8316,
+      "iou_mean_after": 0.7182,
+      "below_0.7_before": 0.1218,
+      "below_0.7_after": 0.4416,
+      "below_0.5_after": 0.0357,
+      "improved": 0.0812,
+      "worsened": 0.7995
+     },
+     "trailer": {
+      "boxes": 10,
+      "iou_mean_before": 0.7435,
+      "iou_mean_after": 0.7164,
+      "below_0.7_before": 0.4,
+      "below_0.7_after": 0.6,
+      "below_0.5_after": 0.1,
+      "improved": 0.2,
+      "worsened": 0.4
+     },
+     "truck": {
+      "boxes": 273,
+      "iou_mean_before": 0.8923,
+      "iou_mean_after": 0.8491,
+      "below_0.7_before": 0.0586,
+      "below_0.7_after": 0.1355,
+      "below_0.5_after": 0.011,
+      "improved": 0.1612,
+      "worsened": 0.5714
+     }
+    },
+    "prompts": 6290,
+    "seconds_per_image": 1.256,
+    "seconds_per_box": 0.1998
+   },
+   "point": {
+    "objects": 7788,
+    "iou_mean": 0.5143,
+    "iou_ge_0.5": 0.588,
+    "iou_ge_0.7": 0.3403,
+    "per_class_iou_mean": {
+     "barrier": 0.4128,
+     "bicycle": 0.5554,
+     "bus": 0.5541,
+     "car": 0.5579,
+     "construction vehicle": 0.3667,
+     "motorcycle": 0.5567,
+     "pedestrian": 0.5279,
+     "traffic cone": 0.4566,
+     "trailer": 0.3342,
+     "truck": 0.551
+    },
+    "seconds_per_object": 0.1532
+   }
+  },
+  "sam3": {
+   "missing": true
+  }
+ },
+ "yoloe_seconds_per_image": 0.101,
+ "matched_boxes": 6326,
+ "gt_boxes": 7999
+}

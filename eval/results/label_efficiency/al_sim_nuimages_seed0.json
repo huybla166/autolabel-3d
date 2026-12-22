@@ -1,0 +1,664 @@
+{
+ "config": {
+  "data": "D:\\Data\\nuimages_yolo\\data.yaml",
+  "out": "<HOME>\\Desktop\\Final\\results\\al_sim",
+  "weights": "yoloe-26l-seg.pt",
+  "strategies": [
+   "random",
+   "weak"
+  ],
+  "seed_size": 2000,
+  "add": 2000,
+  "rounds": 3,
+  "candidates": 30000,
+  "epochs": 8,
+  "imgsz": 1280,
+  "batch": 4,
+  "workers": 8,
+  "device": "0",
+  "seed": 0,
+  "val_limit": 0,
+  "smoke": false,
+  "step": null,
+  "tag": null
+ },
+ "rounds": [
+  {
+   "strategy": "random",
+   "round": 0,
+   "tag": "r0",
+   "labeled": 2000,
+   "mAP50": 0.6404,
+   "mAP50_95": 0.4296,
+   "per_class": {
+    "car": {
+     "ap50": 0.8571,
+     "ap": 0.6216,
+     "p": 0.7995,
+     "r": 0.7968
+    },
+    "truck": {
+     "ap50": 0.6253,
+     "ap": 0.4512,
+     "p": 0.6463,
+     "r": 0.572
+    },
+    "bus": {
+     "ap50": 0.6115,
+     "ap": 0.4659,
+     "p": 0.7185,
+     "r": 0.5364
+    },
+    "trailer": {
+     "ap50": 0.1413,
+     "ap": 0.0788,
+     "p": 0.408,
+     "r": 0.1218
+    },
+    "construction vehicle": {
+     "ap50": 0.3296,
+     "ap": 0.1569,
+     "p": 0.5474,
+     "r": 0.2566
+    },
+    "pedestrian": {
+     "ap50": 0.7952,
+     "ap": 0.5003,
+     "p": 0.8322,
+     "r": 0.7101
+    },
+    "bicycle": {
+     "ap50": 0.7072,
+     "ap": 0.4937,
+     "p": 0.6585,
+     "r": 0.6922
+    },
+    "motorcycle": {
+     "ap50": 0.7943,
+     "ap": 0.5518,
+     "p": 0.7858,
+     "r": 0.7318
+    },
+    "traffic cone": {
+     "ap50": 0.834,
+     "ap": 0.5152,
+     "p": 0.8107,
+     "r": 0.7808
+    },
+    "barrier": {
+     "ap50": 0.7079,
+     "ap": 0.4609,
+     "p": 0.7184,
+     "r": 0.6551
+    }
+   },
+   "boxes_labeled": {
+    "car": 5982,
+    "truck": 812,
+    "bus": 205,
+    "trailer": 99,
+    "construction vehicle": 128,
+    "pedestrian": 3942,
+    "bicycle": 361,
+    "motorcycle": 412,
+    "traffic cone": 2025,
+    "barrier": 2077
+   },
+   "added_cameras": {
+    "CAM_BACK": 362,
+    "CAM_BACK_LEFT": 320,
+    "CAM_BACK_RIGHT": 282,
+    "CAM_FRONT": 362,
+    "CAM_FRONT_LEFT": 341,
+    "CAM_FRONT_RIGHT": 333
+   },
+   "added_logs": 277
+  },
+  {
+   "strategy": "random",
+   "round": 1,
+   "tag": "random-r1",
+   "labeled": 4000,
+   "mAP50": 0.6757,
+   "mAP50_95": 0.457,
+   "per_class": {
+    "car": {
+     "ap50": 0.8751,
+     "ap": 0.6467,
+     "p": 0.8181,
+     "r": 0.8134
+    },
+    "truck": {
+     "ap50": 0.6661,
+     "ap": 0.4879,
+     "p": 0.6581,
+     "r": 0.6153
+    },
+    "bus": {
+     "ap50": 0.6439,
+     "ap": 0.4896,
+     "p": 0.7693,
+     "r": 0.5364
+    },
+    "trailer": {
+     "ap50": 0.1695,
+     "ap": 0.0982,
+     "p": 0.4466,
+     "r": 0.1259
+    },
+    "construction vehicle": {
+     "ap50": 0.4176,
+     "ap": 0.1995,
+     "p": 0.5764,
+     "r": 0.3642
+    },
+    "pedestrian": {
+     "ap50": 0.8151,
+     "ap": 0.5169,
+     "p": 0.834,
+     "r": 0.7323
+    },
+    "bicycle": {
+     "ap50": 0.7433,
+     "ap": 0.5237,
+     "p": 0.7591,
+     "r": 0.6795
+    },
+    "motorcycle": {
+     "ap50": 0.8171,
+     "ap": 0.5727,
+     "p": 0.8098,
+     "r": 0.7537
+    },
+    "traffic cone": {
+     "ap50": 0.8629,
+     "ap": 0.5416,
+     "p": 0.8267,
+     "r": 0.8127
+    },
+    "barrier": {
+     "ap50": 0.7466,
+     "ap": 0.4929,
+     "p": 0.7344,
+     "r": 0.6917
+    }
+   },
+   "boxes_labeled": {
+    "car": 12241,
+    "truck": 1712,
+    "bus": 413,
+    "trailer": 186,
+    "construction vehicle": 251,
+    "pedestrian": 7946,
+    "bicycle": 761,
+    "motorcycle": 780,
+    "traffic cone": 3843,
+    "barrier": 4035
+   },
+   "added_cameras": {
+    "CAM_BACK": 333,
+    "CAM_BACK_LEFT": 322,
+    "CAM_BACK_RIGHT": 278,
+    "CAM_FRONT": 376,
+    "CAM_FRONT_LEFT": 347,
+    "CAM_FRONT_RIGHT": 344
+   },
+   "added_logs": 283
+  },
+  {
+   "strategy": "random",
+   "round": 2,
+   "tag": "random-r2",
+   "labeled": 6000,
+   "mAP50": 0.6962,
+   "mAP50_95": 0.4767,
+   "per_class": {
+    "car": {
+     "ap50": 0.8852,
+     "ap": 0.6592,
+     "p": 0.8468,
+     "r": 0.8116
+    },
+    "truck": {
+     "ap50": 0.6862,
+     "ap": 0.5084,
+     "p": 0.6797,
+     "r": 0.6243
+    },
+    "bus": {
+     "ap50": 0.6648,
+     "ap": 0.5109,
+     "p": 0.7537,
+     "r": 0.5631
+    },
+    "trailer": {
+     "ap50": 0.207,
+     "ap": 0.1184,
+     "p": 0.3925,
+     "r": 0.1838
+    },
+    "construction vehicle": {
+     "ap50": 0.4758,
+     "ap": 0.2463,
+     "p": 0.6567,
+     "r": 0.4013
+    },
+    "pedestrian": {
+     "ap50": 0.8276,
+     "ap": 0.5297,
+     "p": 0.8506,
+     "r": 0.743
+    },
+    "bicycle": {
+     "ap50": 0.7555,
+     "ap": 0.5439,
+     "p": 0.7688,
+     "r": 0.6871
+    },
+    "motorcycle": {
+     "ap50": 0.8306,
+     "ap": 0.5937,
+     "p": 0.8135,
+     "r": 0.7641
+    },
+    "traffic cone": {
+     "ap50": 0.868,
+     "ap": 0.5491,
+     "p": 0.8405,
+     "r": 0.8098
+    },
+    "barrier": {
+     "ap50": 0.7611,
+     "ap": 0.5078,
+     "p": 0.7832,
+     "r": 0.6836
+    }
+   },
+   "boxes_labeled": {
+    "car": 18515,
+    "truck": 2641,
+    "bus": 598,
+    "trailer": 300,
+    "construction vehicle": 390,
+    "pedestrian": 12086,
+    "bicycle": 1166,
+    "motorcycle": 1173,
+    "traffic cone": 5888,
+    "barrier": 5979
+   },
+   "added_cameras": {
+    "CAM_BACK": 367,
+    "CAM_BACK_LEFT": 305,
+    "CAM_BACK_RIGHT": 295,
+    "CAM_FRONT": 382,
+    "CAM_FRONT_LEFT": 331,
+    "CAM_FRONT_RIGHT": 320
+   },
+   "added_logs": 288
+  },
+  {
+   "strategy": "random",
+   "round": 3,
+   "tag": "random-r3",
+   "labeled": 8000,
+   "mAP50": 0.7074,
+   "mAP50_95": 0.4868,
+   "per_class": {
+    "car": {
+     "ap50": 0.8885,
+     "ap": 0.6669,
+     "p": 0.851,
+     "r": 0.8117
+    },
+    "truck": {
+     "ap50": 0.7,
+     "ap": 0.5211,
+     "p": 0.6617,
+     "r": 0.6581
+    },
+    "bus": {
+     "ap50": 0.6852,
+     "ap": 0.5289,
+     "p": 0.7545,
+     "r": 0.5828
+    },
+    "trailer": {
+     "ap50": 0.2178,
+     "ap": 0.1275,
+     "p": 0.4079,
+     "r": 0.1838
+    },
+    "construction vehicle": {
+     "ap50": 0.4941,
+     "ap": 0.2547,
+     "p": 0.6314,
+     "r": 0.4347
+    },
+    "pedestrian": {
+     "ap50": 0.8327,
+     "ap": 0.5356,
+     "p": 0.8609,
+     "r": 0.7388
+    },
+    "bicycle": {
+     "ap50": 0.7706,
+     "ap": 0.5565,
+     "p": 0.7723,
+     "r": 0.7019
+    },
+    "motorcycle": {
+     "ap50": 0.8376,
+     "ap": 0.5967,
+     "p": 0.8259,
+     "r": 0.7629
+    },
+    "traffic cone": {
+     "ap50": 0.8772,
+     "ap": 0.5601,
+     "p": 0.8401,
+     "r": 0.8275
+    },
+    "barrier": {
+     "ap50": 0.7705,
+     "ap": 0.5197,
+     "p": 0.7823,
+     "r": 0.6939
+    }
+   },
+   "boxes_labeled": {
+    "car": 24146,
+    "truck": 3459,
+    "bus": 818,
+    "trailer": 389,
+    "construction vehicle": 525,
+    "pedestrian": 16035,
+    "bicycle": 1588,
+    "motorcycle": 1563,
+    "traffic cone": 7781,
+    "barrier": 7942
+   },
+   "added_cameras": {
+    "CAM_BACK": 366,
+    "CAM_BACK_LEFT": 346,
+    "CAM_BACK_RIGHT": 266,
+    "CAM_FRONT": 360,
+    "CAM_FRONT_LEFT": 355,
+    "CAM_FRONT_RIGHT": 307
+   },
+   "added_logs": 286
+  },
+  {
+   "strategy": "weak",
+   "round": 1,
+   "tag": "weak-r1",
+   "labeled": 4000,
+   "mAP50": 0.7143,
+   "mAP50_95": 0.4877,
+   "per_class": {
+    "car": {
+     "ap50": 0.8689,
+     "ap": 0.6426,
+     "p": 0.8567,
+     "r": 0.7785
+    },
+    "truck": {
+     "ap50": 0.6816,
+     "ap": 0.5047,
+     "p": 0.6967,
+     "r": 0.6102
+    },
+    "bus": {
+     "ap50": 0.6635,
+     "ap": 0.5172,
+     "p": 0.7096,
+     "r": 0.5922
+    },
+    "trailer": {
+     "ap50": 0.3207,
+     "ap": 0.1968,
+     "p": 0.5906,
+     "r": 0.2457
+    },
+    "construction vehicle": {
+     "ap50": 0.5808,
+     "ap": 0.3231,
+     "p": 0.7003,
+     "r": 0.5088
+    },
+    "pedestrian": {
+     "ap50": 0.8206,
+     "ap": 0.5206,
+     "p": 0.8267,
+     "r": 0.7457
+    },
+    "bicycle": {
+     "ap50": 0.7337,
+     "ap": 0.5162,
+     "p": 0.7474,
+     "r": 0.6671
+    },
+    "motorcycle": {
+     "ap50": 0.8191,
+     "ap": 0.5724,
+     "p": 0.8023,
+     "r": 0.7547
+    },
+    "traffic cone": {
+     "ap50": 0.8771,
+     "ap": 0.5597,
+     "p": 0.8585,
+     "r": 0.811
+    },
+    "barrier": {
+     "ap50": 0.7768,
+     "ap": 0.5238,
+     "p": 0.7937,
+     "r": 0.7016
+    }
+   },
+   "boxes_labeled": {
+    "car": 13074,
+    "truck": 3325,
+    "bus": 605,
+    "trailer": 975,
+    "construction vehicle": 1379,
+    "pedestrian": 9344,
+    "bicycle": 611,
+    "motorcycle": 809,
+    "traffic cone": 8525,
+    "barrier": 11531
+   },
+   "added_cameras": {
+    "CAM_BACK": 491,
+    "CAM_BACK_LEFT": 171,
+    "CAM_BACK_RIGHT": 243,
+    "CAM_FRONT": 590,
+    "CAM_FRONT_LEFT": 203,
+    "CAM_FRONT_RIGHT": 302
+   },
+   "added_logs": 267
+  },
+  {
+   "strategy": "weak",
+   "round": 2,
+   "tag": "weak-r2",
+   "labeled": 6000,
+   "mAP50": 0.7395,
+   "mAP50_95": 0.5127,
+   "per_class": {
+    "car": {
+     "ap50": 0.8836,
+     "ap": 0.661,
+     "p": 0.8601,
+     "r": 0.8011
+    },
+    "truck": {
+     "ap50": 0.7166,
+     "ap": 0.5371,
+     "p": 0.7484,
+     "r": 0.6218
+    },
+    "bus": {
+     "ap50": 0.6913,
+     "ap": 0.5412,
+     "p": 0.7432,
+     "r": 0.6179
+    },
+    "trailer": {
+     "ap50": 0.3897,
+     "ap": 0.2548,
+     "p": 0.559,
+     "r": 0.3483
+    },
+    "construction vehicle": {
+     "ap50": 0.6217,
+     "ap": 0.3592,
+     "p": 0.7615,
+     "r": 0.5249
+    },
+    "pedestrian": {
+     "ap50": 0.8284,
+     "ap": 0.5303,
+     "p": 0.8645,
+     "r": 0.7347
+    },
+    "bicycle": {
+     "ap50": 0.7522,
+     "ap": 0.5378,
+     "p": 0.7575,
+     "r": 0.6901
+    },
+    "motorcycle": {
+     "ap50": 0.8327,
+     "ap": 0.5921,
+     "p": 0.8289,
+     "r": 0.7692
+    },
+    "traffic cone": {
+     "ap50": 0.885,
+     "ap": 0.5713,
+     "p": 0.8627,
+     "r": 0.8228
+    },
+    "barrier": {
+     "ap50": 0.7939,
+     "ap": 0.5421,
+     "p": 0.8137,
+     "r": 0.7103
+    }
+   },
+   "boxes_labeled": {
+    "car": 22266,
+    "truck": 6170,
+    "bus": 1130,
+    "trailer": 1600,
+    "construction vehicle": 2190,
+    "pedestrian": 14510,
+    "bicycle": 991,
+    "motorcycle": 1225,
+    "traffic cone": 13670,
+    "barrier": 19269
+   },
+   "added_cameras": {
+    "CAM_BACK": 512,
+    "CAM_BACK_LEFT": 202,
+    "CAM_BACK_RIGHT": 217,
+    "CAM_FRONT": 600,
+    "CAM_FRONT_LEFT": 237,
+    "CAM_FRONT_RIGHT": 232
+   },
+   "added_logs": 272
+  },
+  {
+   "strategy": "weak",
+   "round": 3,
+   "tag": "weak-r3",
+   "labeled": 8000,
+   "mAP50": 0.7542,
+   "mAP50_95": 0.5241,
+   "per_class": {
+    "car": {
+     "ap50": 0.8927,
+     "ap": 0.6696,
+     "p": 0.87,
+     "r": 0.8055
+    },
+    "truck": {
+     "ap50": 0.7319,
+     "ap": 0.5562,
+     "p": 0.7506,
+     "r": 0.6445
+    },
+    "bus": {
+     "ap50": 0.7122,
+     "ap": 0.5601,
+     "p": 0.7371,
+     "r": 0.6422
+    },
+    "trailer": {
+     "ap50": 0.4124,
+     "ap": 0.2698,
+     "p": 0.6068,
+     "r": 0.3654
+    },
+    "construction vehicle": {
+     "ap50": 0.6498,
+     "ap": 0.3746,
+     "p": 0.751,
+     "r": 0.5677
+    },
+    "pedestrian": {
+     "ap50": 0.8346,
+     "ap": 0.5349,
+     "p": 0.8591,
+     "r": 0.7446
+    },
+    "bicycle": {
+     "ap50": 0.7681,
+     "ap": 0.5465,
+     "p": 0.7661,
+     "r": 0.7069
+    },
+    "motorcycle": {
+     "ap50": 0.8443,
+     "ap": 0.6027,
+     "p": 0.8339,
+     "r": 0.7675
+    },
+    "traffic cone": {
+     "ap50": 0.8899,
+     "ap": 0.5762,
+     "p": 0.873,
+     "r": 0.8277
+    },
+    "barrier": {
+     "ap50": 0.8061,
+     "ap": 0.5503,
+     "p": 0.8283,
+     "r": 0.7079
+    }
+   },
+   "boxes_labeled": {
+    "car": 31472,
+    "truck": 8776,
+    "bus": 1678,
+    "trailer": 2057,
+    "construction vehicle": 2792,
+    "pedestrian": 19759,
+    "bicycle": 1544,
+    "motorcycle": 1637,
+    "traffic cone": 18102,
+    "barrier": 25581
+   },
+   "added_cameras": {
+    "CAM_BACK": 527,
+    "CAM_BACK_LEFT": 181,
+    "CAM_BACK_RIGHT": 206,
+    "CAM_FRONT": 600,
+    "CAM_FRONT_LEFT": 256,
+    "CAM_FRONT_RIGHT": 230
+   },
+   "added_logs": 274
+  }
+ ]
+}

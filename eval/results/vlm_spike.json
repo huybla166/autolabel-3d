@@ -1,0 +1,1368 @@
+{
+ "florence-community/Florence-2-base": {
+  "load_sec": 19.7,
+  "A_grounding": {
+   "P": 0.2175,
+   "R": 0.2677,
+   "F1": 0.24,
+   "n_gt": {
+    "car": 440,
+    "pedestrian": 173,
+    "bicycle": 13,
+    "truck": 46,
+    "motorcycle": 8,
+    "bus": 22,
+    "traffic_cone": 203,
+    "barrier": 157,
+    "construction_vehicle": 14
+   },
+   "images": 119,
+   "sec_per_img": 0.85,
+   "boxes_per_img": 11.3,
+   "raw_top": [
+    [
+     "concrete barrier",
+     141
+    ],
+    [
+     "construction vehicle",
+     130
+    ],
+    [
+     "traffic cone",
+     129
+    ],
+    [
+     "suv",
+     121
+    ],
+    [
+     "pickup truck",
+     120
+    ],
+    [
+     "trailer",
+     119
+    ],
+    [
+     "car",
+     107
+    ],
+    [
+     "scooter",
+     91
+    ],
+    [
+     "bicycle",
+     89
+    ],
+    [
+     "person",
+     81
+    ],
+    [
+     "bulldozer",
+     67
+    ],
+    [
+     "excavator",
+     41
+    ],
+    [
+     "van",
+     40
+    ],
+    [
+     "road barrier",
+     38
+    ],
+    [
+     "motorcycle",
+     13
+    ],
+    [
+     "bus",
+     11
+    ],
+    [
+     "concrete barriers",
+     5
+    ],
+    [
+     "truck",
+     4
+    ],
+    [
+     "pedestrian",
+     1
+    ],
+    [
+     "conveyor",
+     1
+    ]
+   ]
+  },
+  "A_od": {
+   "P": 0.6375,
+   "R": 0.3188,
+   "F1": 0.425,
+   "n_gt": {
+    "car": 440,
+    "pedestrian": 173,
+    "bicycle": 13,
+    "truck": 46,
+    "motorcycle": 8,
+    "bus": 22,
+    "traffic_cone": 203,
+    "barrier": 157,
+    "construction_vehicle": 14
+   },
+   "images": 119,
+   "sec_per_img": 0.68,
+   "boxes_per_img": 4.7,
+   "raw_top": [
+    [
+     "wheel",
+     475
+    ],
+    [
+     "car",
+     400
+    ],
+    [
+     "skyscraper",
+     390
+    ],
+    [
+     "building",
+     113
+    ],
+    [
+     "land vehicle",
+     69
+    ],
+    [
+     "vehicle",
+     37
+    ],
+    [
+     "traffic light",
+     22
+    ],
+    [
+     "truck",
+     16
+    ],
+    [
+     "traffic sign",
+     4
+    ],
+    [
+     "bus",
+     4
+    ],
+    [
+     "street light",
+     4
+    ],
+    [
+     "person",
+     2
+    ]
+   ]
+  },
+  "A_ovd": {
+   "P": 0.2704,
+   "R": 0.4535,
+   "F1": 0.3388,
+   "n_gt": {
+    "car": 440,
+    "pedestrian": 173,
+    "bicycle": 13,
+    "truck": 46,
+    "motorcycle": 8,
+    "bus": 22,
+    "traffic_cone": 203,
+    "barrier": 157,
+    "construction_vehicle": 14
+   },
+   "images": 119,
+   "sec_per_img": 2.23,
+   "boxes_per_img": 15.5,
+   "raw_top": [
+    [
+     "car",
+     452
+    ],
+    [
+     "traffic cone",
+     231
+    ],
+    [
+     "road barrier",
+     229
+    ],
+    [
+     "trailer",
+     172
+    ],
+    [
+     "excavator",
+     158
+    ],
+    [
+     "motorcycle",
+     126
+    ],
+    [
+     "person",
+     123
+    ],
+    [
+     "truck",
+     119
+    ],
+    [
+     "bus",
+     119
+    ],
+    [
+     "bicycle",
+     119
+    ]
+   ]
+  },
+  "B_class": {
+   "acc": 0.4948,
+   "n": 382,
+   "per_class": {
+    "barrier": [
+     0,
+     40
+    ],
+    "bicycle": [
+     28,
+     40
+    ],
+    "bus": [
+     36,
+     40
+    ],
+    "car": [
+     32,
+     40
+    ],
+    "construction_vehicle": [
+     0,
+     40
+    ],
+    "motorcycle": [
+     17,
+     40
+    ],
+    "pedestrian": [
+     38,
+     40
+    ],
+    "traffic_cone": [
+     0,
+     40
+    ],
+    "trailer": [
+     0,
+     22
+    ],
+    "truck": [
+     38,
+     40
+    ]
+   },
+   "sec_per_crop": 0.191,
+   "confusion_top": [
+    [
+     "traffic_cone",
+     "none",
+     38
+    ],
+    [
+     "barrier",
+     "none",
+     34
+    ],
+    [
+     "construction_vehicle",
+     "truck",
+     18
+    ],
+    [
+     "motorcycle",
+     "pedestrian",
+     18
+    ],
+    [
+     "trailer",
+     "truck",
+     16
+    ],
+    [
+     "construction_vehicle",
+     "car",
+     14
+    ],
+    [
+     "bicycle",
+     "pedestrian",
+     12
+    ],
+    [
+     "car",
+     "truck",
+     8
+    ],
+    [
+     "barrier",
+     "pedestrian",
+     5
+    ],
+    [
+     "construction_vehicle",
+     "none",
+     4
+    ],
+    [
+     "bus",
+     "truck",
+     3
+    ],
+    [
+     "motorcycle",
+     "bicycle",
+     3
+    ],
+    [
+     "construction_vehicle",
+     "pedestrian",
+     2
+    ],
+    [
+     "pedestrian",
+     "none",
+     2
+    ],
+    [
+     "trailer",
+     "pedestrian",
+     2
+    ],
+    [
+     "trailer",
+     "bicycle",
+     2
+    ],
+    [
+     "barrier",
+     "car",
+     1
+    ],
+    [
+     "bus",
+     "none",
+     1
+    ],
+    [
+     "construction_vehicle",
+     "bus",
+     1
+    ],
+    [
+     "construction_vehicle",
+     "motorcycle",
+     1
+    ]
+   ],
+   "raw_top": {
+    "barrier": [
+     [
+      "bench",
+      10
+     ],
+     [
+      "person",
+      5
+     ],
+     [
+      "toilet",
+      5
+     ],
+     [
+      "trash bin/can",
+      4
+     ],
+     [
+      "chair",
+      3
+     ],
+     [
+      "suitcase",
+      3
+     ]
+    ],
+    "bicycle": [
+     [
+      "bicycle",
+      28
+     ],
+     [
+      "person",
+      12
+     ]
+    ],
+    "bus": [
+     [
+      "bus",
+      36
+     ],
+     [
+      "truck",
+      3
+     ],
+     [
+      "cat",
+      1
+     ]
+    ],
+    "car": [
+     [
+      "car",
+      32
+     ],
+     [
+      "truck",
+      8
+     ]
+    ],
+    "construction_vehicle": [
+     [
+      "truck",
+      18
+     ],
+     [
+      "car",
+      12
+     ],
+     [
+      "train",
+      3
+     ],
+     [
+      "person",
+      2
+     ],
+     [
+      "land vehicle",
+      2
+     ],
+     [
+      "building",
+      1
+     ]
+    ],
+    "motorcycle": [
+     [
+      "person",
+      18
+     ],
+     [
+      "motorcycle",
+      17
+     ],
+     [
+      "bicycle",
+      3
+     ],
+     [
+      "horse",
+      1
+     ],
+     [
+      "car",
+      1
+     ]
+    ],
+    "pedestrian": [
+     [
+      "person",
+      38
+     ],
+     [
+      "houseplant",
+      1
+     ],
+     [
+      "house",
+      1
+     ]
+    ],
+    "traffic_cone": [
+     [
+      "scone",
+      34
+     ],
+     [
+      "bottle",
+      2
+     ],
+     [
+      "person",
+      1
+     ],
+     [
+      "flagpole",
+      1
+     ],
+     [
+      "bench",
+      1
+     ],
+     [
+      "bicycle",
+      1
+     ]
+    ],
+    "trailer": [
+     [
+      "truck",
+      16
+     ],
+     [
+      "person",
+      2
+     ],
+     [
+      "bicycle",
+      2
+     ],
+     [
+      "car",
+      1
+     ],
+     [
+      "traffic light",
+      1
+     ]
+    ],
+    "truck": [
+     [
+      "truck",
+      38
+     ],
+     [
+      "car",
+      1
+     ],
+     [
+      "bicycle",
+      1
+     ]
+    ]
+   }
+  },
+  "C_rider": {
+   "acc": 0.6408,
+   "n": 142,
+   "tp": 41,
+   "fp": 21,
+   "fn": 30,
+   "tn": 50,
+   "sec_per_crop": 0.212,
+   "examples": [
+    [
+     true,
+     false,
+     "motorcycle"
+    ],
+    [
+     true,
+     true,
+     "person"
+    ],
+    [
+     true,
+     true,
+     "person"
+    ],
+    [
+     true,
+     false,
+     "bicycle"
+    ],
+    [
+     true,
+     false,
+     "bicycle"
+    ],
+    [
+     true,
+     true,
+     "person"
+    ],
+    [
+     true,
+     false,
+     "bicycle"
+    ],
+    [
+     true,
+     false,
+     "bicycle"
+    ],
+    [
+     true,
+     true,
+     "man riding bicycle on street"
+    ],
+    [
+     true,
+     false,
+     "motorcycle"
+    ],
+    [
+     true,
+     true,
+     "person"
+    ],
+    [
+     true,
+     true,
+     "person"
+    ]
+   ]
+  },
+  "vram_peak_gb": 0.61
+ },
+ "florence-community/Florence-2-large-ft": {
+  "load_sec": 43.6,
+  "A_grounding": {
+   "P": 0.2135,
+   "R": 0.3411,
+   "F1": 0.2626,
+   "n_gt": {
+    "car": 440,
+    "pedestrian": 173,
+    "bicycle": 13,
+    "truck": 46,
+    "motorcycle": 8,
+    "bus": 22,
+    "traffic_cone": 203,
+    "barrier": 157,
+    "construction_vehicle": 14
+   },
+   "images": 119,
+   "sec_per_img": 1.71,
+   "boxes_per_img": 14.7,
+   "raw_top": [
+    [
+     "construction vehicle",
+     151
+    ],
+    [
+     "traffic cone",
+     151
+    ],
+    [
+     "car",
+     147
+    ],
+    [
+     "concrete barrier",
+     144
+    ],
+    [
+     "pickup truck",
+     127
+    ],
+    [
+     "van",
+     126
+    ],
+    [
+     "suv",
+     124
+    ],
+    [
+     "road barrier",
+     123
+    ],
+    [
+     "person",
+     118
+    ],
+    [
+     "motorcycle",
+     116
+    ],
+    [
+     "bicycle",
+     109
+    ],
+    [
+     "scooter",
+     90
+    ],
+    [
+     "bus",
+     88
+    ],
+    [
+     "excavator",
+     50
+    ],
+    [
+     "truck",
+     31
+    ],
+    [
+     "bulldozer",
+     27
+    ],
+    [
+     "pedestrian",
+     12
+    ],
+    [
+     "bicycles",
+     5
+    ],
+    [
+     "trailer",
+     5
+    ],
+    [
+     "traffic barrier",
+     4
+    ],
+    [
+     "van. suv. truck. pickup truck. bus. excavator. construction vehicle. bulldozer. person. pedestrian. bicycle. motorcycle. scooter. traffic cone. road barrier. concrete barrier.",
+     1
+    ],
+    [
+     "van. suv. truck. pickup truck. bus. trailer. excavator. construction vehicle. bulldozer. person. pedestrian. bicycle. motorcycle. scooter. traffic cone. road barrier. concrete barrier.",
+     1
+    ],
+    [
+     "concrete barriers",
+     1
+    ],
+    [
+     "van. suv. truck. pickup truck. excavator",
+     1
+    ],
+    [
+     "van. truck",
+     1
+    ]
+   ]
+  },
+  "A_od": {
+   "P": 0.4139,
+   "R": 0.4981,
+   "F1": 0.4521,
+   "n_gt": {
+    "car": 440,
+    "pedestrian": 173,
+    "bicycle": 13,
+    "truck": 46,
+    "motorcycle": 8,
+    "bus": 22,
+    "traffic_cone": 203,
+    "barrier": 157,
+    "construction_vehicle": 14
+   },
+   "images": 119,
+   "sec_per_img": 4.07,
+   "boxes_per_img": 11.2,
+   "raw_top": [
+    [
+     "car",
+     525
+    ],
+    [
+     "wheel",
+     437
+    ],
+    [
+     "skyscraper",
+     351
+    ],
+    [
+     "street light",
+     320
+    ],
+    [
+     "traffic light",
+     242
+    ],
+    [
+     "person",
+     136
+    ],
+    [
+     "traffic cone",
+     105
+    ],
+    [
+     "building",
+     101
+    ],
+    [
+     "suv",
+     65
+    ],
+    [
+     "traffic sign",
+     44
+    ],
+    [
+     "traffic wheel",
+     37
+    ],
+    [
+     "van",
+     32
+    ],
+    [
+     "crane",
+     31
+    ],
+    [
+     "truck",
+     26
+    ],
+    [
+     "machinery vehicle",
+     21
+    ],
+    [
+     "bus",
+     18
+    ],
+    [
+     "car tire",
+     17
+    ],
+    [
+     "walking shoe",
+     12
+    ],
+    [
+     "bicycle",
+     9
+    ],
+    [
+     "backpack",
+     9
+    ],
+    [
+     "trash bin/can",
+     8
+    ],
+    [
+     "motorcycle",
+     8
+    ],
+    [
+     "vehicle registration plate",
+     8
+    ],
+    [
+     "handbag",
+     7
+    ],
+    [
+     "fire hydrant",
+     3
+    ]
+   ]
+  },
+  "A_ovd": {
+   "P": 0.2996,
+   "R": 0.4461,
+   "F1": 0.3585,
+   "n_gt": {
+    "car": 440,
+    "pedestrian": 173,
+    "bicycle": 13,
+    "truck": 46,
+    "motorcycle": 8,
+    "bus": 22,
+    "traffic_cone": 203,
+    "barrier": 157,
+    "construction_vehicle": 14
+   },
+   "images": 119,
+   "sec_per_img": 6.59,
+   "boxes_per_img": 13.7,
+   "raw_top": [
+    [
+     "car",
+     470
+    ],
+    [
+     "traffic cone",
+     186
+    ],
+    [
+     "person",
+     172
+    ],
+    [
+     "truck",
+     126
+    ],
+    [
+     "bicycle",
+     120
+    ],
+    [
+     "bus",
+     119
+    ],
+    [
+     "motorcycle",
+     119
+    ],
+    [
+     "road barrier",
+     119
+    ],
+    [
+     "excavator",
+     114
+    ],
+    [
+     "trailer",
+     89
+    ]
+   ]
+  },
+  "B_class": {
+   "acc": 0.589,
+   "n": 382,
+   "per_class": {
+    "barrier": [
+     0,
+     40
+    ],
+    "bicycle": [
+     28,
+     40
+    ],
+    "bus": [
+     34,
+     40
+    ],
+    "car": [
+     36,
+     40
+    ],
+    "construction_vehicle": [
+     0,
+     40
+    ],
+    "motorcycle": [
+     26,
+     40
+    ],
+    "pedestrian": [
+     39,
+     40
+    ],
+    "traffic_cone": [
+     25,
+     40
+    ],
+    "trailer": [
+     0,
+     22
+    ],
+    "truck": [
+     37,
+     40
+    ]
+   },
+   "sec_per_crop": 0.531,
+   "confusion_top": [
+    [
+     "barrier",
+     "none",
+     38
+    ],
+    [
+     "construction_vehicle",
+     "truck",
+     17
+    ],
+    [
+     "trailer",
+     "truck",
+     14
+    ],
+    [
+     "traffic_cone",
+     "none",
+     13
+    ],
+    [
+     "bicycle",
+     "pedestrian",
+     12
+    ],
+    [
+     "construction_vehicle",
+     "car",
+     11
+    ],
+    [
+     "construction_vehicle",
+     "none",
+     9
+    ],
+    [
+     "motorcycle",
+     "pedestrian",
+     8
+    ],
+    [
+     "bus",
+     "truck",
+     5
+    ],
+    [
+     "motorcycle",
+     "none",
+     5
+    ],
+    [
+     "car",
+     "truck",
+     4
+    ],
+    [
+     "trailer",
+     "none",
+     4
+    ],
+    [
+     "truck",
+     "car",
+     3
+    ],
+    [
+     "traffic_cone",
+     "pedestrian",
+     2
+    ],
+    [
+     "trailer",
+     "traffic_cone",
+     2
+    ],
+    [
+     "barrier",
+     "pedestrian",
+     1
+    ],
+    [
+     "barrier",
+     "truck",
+     1
+    ],
+    [
+     "bus",
+     "none",
+     1
+    ],
+    [
+     "construction_vehicle",
+     "traffic_cone",
+     1
+    ],
+    [
+     "construction_vehicle",
+     "bus",
+     1
+    ]
+   ],
+   "raw_top": {
+    "barrier": [
+     [
+      "bench",
+      13
+     ],
+     [
+      "toilet",
+      12
+     ],
+     [
+      "chair",
+      4
+     ],
+     [
+      "trash bin/can",
+      3
+     ],
+     [
+      "train",
+      2
+     ],
+     [
+      "refrigerator",
+      2
+     ]
+    ],
+    "bicycle": [
+     [
+      "bicycle",
+      28
+     ],
+     [
+      "person",
+      12
+     ]
+    ],
+    "bus": [
+     [
+      "bus",
+      34
+     ],
+     [
+      "truck",
+      5
+     ],
+     [
+      "toilet",
+      1
+     ]
+    ],
+    "car": [
+     [
+      "car",
+      31
+     ],
+     [
+      "truck",
+      4
+     ],
+     [
+      "van",
+      3
+     ],
+     [
+      "land vehicle",
+      1
+     ],
+     [
+      "suv",
+      1
+     ]
+    ],
+    "construction_vehicle": [
+     [
+      "truck",
+      17
+     ],
+     [
+      "building",
+      7
+     ],
+     [
+      "land vehicle",
+      5
+     ],
+     [
+      "machinery vehicle",
+      5
+     ],
+     [
+      "car",
+      1
+     ],
+     [
+      "train",
+      1
+     ]
+    ],
+    "motorcycle": [
+     [
+      "motorcycle",
+      26
+     ],
+     [
+      "person",
+      8
+     ],
+     [
+      "cattle",
+      3
+     ],
+     [
+      "dog",
+      2
+     ],
+     [
+      "car",
+      1
+     ]
+    ],
+    "pedestrian": [
+     [
+      "person",
+      39
+     ],
+     [
+      "bench",
+      1
+     ]
+    ],
+    "traffic_cone": [
+     [
+      "traffic cone",
+      25
+     ],
+     [
+      "scone",
+      5
+     ],
+     [
+      "fire hydrant",
+      4
+     ],
+     [
+      "person",
+      2
+     ],
+     [
+      "bottle",
+      2
+     ],
+     [
+      "flagpole",
+      1
+     ]
+    ],
+    "trailer": [
+     [
+      "truck",
+      14
+     ],
+     [
+      "tricycle",
+      4
+     ],
+     [
+      "traffic light",
+      2
+     ],
+     [
+      "motorcycle",
+      1
+     ],
+     [
+      "car",
+      1
+     ]
+    ],
+    "truck": [
+     [
+      "truck",
+      36
+     ],
+     [
+      "car",
+      2
+     ],
+     [
+      "pickup truck",
+      1
+     ],
+     [
+      "machinery vehicle",
+      1
+     ]
+    ]
+   }
+  },
+  "C_rider": {
+   "acc": 0.7887,
+   "n": 142,
+   "tp": 48,
+   "fp": 7,
+   "fn": 23,
+   "tn": 64,
+   "sec_per_crop": 0.406,
+   "examples": [
+    [
+     true,
+     false,
+     "motorcycle"
+    ],
+    [
+     true,
+     true,
+     "person"
+    ],
+    [
+     true,
+     true,
+     "person"
+    ],
+    [
+     true,
+     true,
+     "person"
+    ],
+    [
+     true,
+     true,
+     "person"
+    ],
+    [
+     true,
+     true,
+     "person"
+    ],
+    [
+     true,
+     false,
+     "bicycle"
+    ],
+    [
+     true,
+     false,
+     "bicycle"
+    ],
+    [
+     true,
+     true,
+     "person"
+    ],
+    [
+     true,
+     false,
+     "motorcycle"
+    ],
+    [
+     true,
+     true,
+     "person"
+    ],
+    [
+     true,
+     true,
+     "person"
+    ]
+   ]
+  },
+  "vram_peak_gb": 1.77
+ }
+}

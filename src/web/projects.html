@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dự án — AutoLabel</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="ui-flow.css?v=3d74">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="header">
+    <div class="header-left">
+      <a href="projects.html" class="logo">
+        <i class="ri-box-3-fill logo-icon"></i>
+        <span>AutoLabel</span>
+      </a>
+      <nav class="nav">
+        <a href="landing.html" class="nav-item">Giới thiệu</a>
+        <a href="projects.html" class="nav-item active">Dự án</a>
+        <a href="frames.html" class="nav-item">Frame</a>
+        <a href="export.html" class="nav-item">Xuất dữ liệu</a>
+        <a href="audit.html" class="nav-item hidden" id="navAudit">Nhật ký</a>
+      </nav>
+    </div>
+
+    <div class="header-right">
+      <!-- projects.js (loadMe) điền tên người đang đăng nhập + nút Đăng xuất, hoặc link Đăng nhập -->
+      <div class="user-profile pj-user" id="pj-user" title="Tài khoản">
+        <i class="ri-user-line avatar-icon"></i>
+        <a class="user-name" href="login.html">Đăng nhập</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-wrap">
+    <!-- Environment Warning Banner -->
+    <div id="pj-env" class="pj-env hidden" role="alert"></div>
+
+    <!-- Controls Toolbar -->
+    <div class="toolbar-row">
+      <div class="search-box">
+        <input type="text" id="projectSearchInput" placeholder="Tìm dự án">
+        <button class="search-btn" title="Tìm" type="button">
+          <i class="ri-search-line"></i>
+        </button>
+      </div>
+
+      <div style="position: relative;">
+        <button class="filter-btn" id="projectSortBtn" type="button" title="Sắp xếp">
+          <span id="projectSortLabel">Sắp xếp: Mới nhất</span>
+          <i class="ri-list-check"></i>
+        </button>
+        <div id="projectSortMenu" class="dropdown-menu" style="display: none;">
+          <a href="javascript:void(0)" data-sort="newest">Mới nhất</a>
+          <a href="javascript:void(0)" data-sort="oldest">Cũ nhất</a>
+          <a href="javascript:void(0)" data-sort="name">Tên (A-Z)</a>
+          <a href="javascript:void(0)" data-sort="frames">Số frame</a>
+        </div>
+      </div>
+
+      <div style="position: relative;">
+        <button class="filter-btn" id="projectFilterBtn" type="button" title="Lọc theo trạng thái">
+          <span id="projectFilterLabel">Lọc: Tất cả</span>
+          <i class="ri-filter-3-line"></i>
+        </button>
+        <div id="projectFilterMenu" class="dropdown-menu" style="display: none;">
+          <a href="javascript:void(0)" data-filter="all">Tất cả</a>
+          <a href="javascript:void(0)" data-filter="ready">Sẵn sàng</a>
+          <a href="javascript:void(0)" data-filter="processing">Đang xử lý</a>
+          <a href="javascript:void(0)" data-filter="error">Có lỗi</a>
+        </div>
+      </div>
+
+      <button class="clear-filters" id="btnClearProjectFilters" type="button">
+        Xoá bộ lọc
+      </button>
+
+      <button class="btn-primary" id="btnOpenCreateProject" type="button" style="margin-left: auto; display: inline-flex; align-items: center; gap: 6px;">
+        <i class="ri-add-line" style="font-size: 16px;"></i>
+        <span>Tạo dự án</span>
+      </button>
+    </div>
+
+    <!-- Lời mời vào dự án gửi tới email của người đang đăng nhập (projects.js: loadInvites) -->
+    <div id="pj-invites" class="pj-invites hidden"></div>
+
+    <!-- Projects Section Header -->
+    <div class="projects-section-header">
+      <h2>Dự án của bạn <span class="muted" id="pj-count" style="font-size: 13px; font-weight: normal; margin-left: 8px;"></span></h2>
+    </div>
+
+    <!-- Projects List -->
+    <div id="pj-items" class="projects-list-container"></div>
+
+    <!-- Empty State -->
+    <div class="empty-state-card hidden" id="pj-empty">
+      <div class="empty-icon"><i class="ri-folder-open-line"></i></div>
+      <h3>Chưa có dự án nào</h3>
+      <p class="muted">Tải lên video, ảnh, nuScenes, KITTI hoặc LiDAR + camera để bắt đầu gán nhãn tự động.</p>
+      <button type="button" class="btn-primary" id="btnEmptyCreate" style="margin-top: 14px; display: inline-flex; align-items: center; gap: 6px;">
+        <i class="ri-upload-cloud-2-line"></i>
+        <span>Tạo dự án</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Create Project / Upload Modal -->
+  <div id="createProjectModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card modal-lg">
+      <div class="modal-header-row">
+        <div>
+          <div class="modal-header">Tạo dự án</div>
+          <div class="modal-sub">Video, ảnh hoặc file nén (nuScenes, KITTI, LiDAR + camera).</div>
+        </div>
+        <button type="button" class="modal-close-btn" id="btnCloseCreateProject" title="Đóng">&times;</button>
+      </div>
+
+      <form id="pj-form">
+        <div class="form-item">
+          <label class="form-label" for="pj-name">Tên dự án</label>
+          <input id="pj-name" type="text" class="form-control" maxlength="60" placeholder="Ví dụ: Dashcam Hà Nội tháng 9">
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">Dữ liệu</label>
+          <ul id="pj-file-list" class="pj-file-list hidden" aria-label="File đã chọn"></ul>
+          <div id="pj-drop" class="pj-drop-zone" tabindex="0">
+            <input id="pj-files" type="file" multiple hidden
+                   accept=".zip,.tar,.tgz,.gz,.mp4,.mov,.avi,.mkv,.webm,.jpg,.jpeg,.png,.bmp">
+            <div class="drop-icon"><i class="ri-upload-cloud-line"></i></div>
+            <div class="drop-text" id="pj-drop-text">Kéo thả file vào đây hoặc <button type="button" id="pj-pick" class="link-btn">chọn file</button></div>
+            <div class="drop-hint" id="pj-picked">Video (.mp4, .mov), tệp nén (.zip), ảnh (.jpg, .png). Chọn được nhiều file</div>
+          </div>
+        </div>
+
+        <div class="form-item options-box">
+          <div class="option-row">
+            <label class="checkbox-option"><input type="checkbox" id="pj-tta"><span>3D TTA</span></label>
+            <span class="opt-tip" tabindex="0" data-tip="Chậm hơn 4 lần, chính xác hơn"><i class="ri-question-line"></i></span>
+          </div>
+        </div>
+
+        <div class="pj-upload-progress hidden" id="pj-upload">
+          <div class="progress-bar-wrap">
+            <div id="pj-upload-bar" class="progress-bar-fill"></div>
+          </div>
+          <span id="pj-upload-text" class="progress-text"></span>
+        </div>
+
+        <details class="help-details">
+          <summary><i class="ri-information-line"></i> Định dạng hỗ trợ</summary>
+          <div class="help-content">
+            <ul>
+              <li><b>Video</b> (mp4/mov/avi/mkv/webm): cắt 10 fps, gán nhãn keyframe 2 fps, lan truyền sang các frame còn lại.</li>
+              <li><b>Ảnh</b> (jpg/png hoặc .zip): gán nhãn từng ảnh.</li>
+              <li><b>nuScenes</b> (.zip): gồm <code>v1.0-*/</code>, <code>samples/</code>, <code>sweeps/</code>.</li>
+              <li><b>KITTI</b> (.zip): object hoặc tracking, gồm <code>velodyne/</code>, <code>image_2/</code>, <code>calib/</code>.</li>
+              <li><b>LiDAR + camera</b> (.zip): gồm <code>calib.json</code>, <code>lidar/*.bin|.pcd</code> và ảnh các camera.</li>
+            </ul>
+          </div>
+        </details>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-default" id="btnCancelCreateProject">Huỷ</button>
+          <button id="pj-submit" class="btn-primary" type="submit">
+            <i class="ri-check-line"></i>
+            <span>Tạo và xử lý</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="common.js?v=3d74"></script>
+  <script src="dialog.js?v=3d74"></script>
+  <script src="projects.js?v=3d74"></script>
+</body>
+</html>
